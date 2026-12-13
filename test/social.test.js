@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { Readable } from 'node:stream';
+process.env.PUBLIC_URL='https://media.example.com';
 process.env.DATA_DIR=fs.mkdtempSync(path.join(os.tmpdir(),'kang-social-'));
 const social=await import('../src/social/index.js');
 const db=await import('../src/store.js');
@@ -65,6 +66,18 @@ test('deduplicate schedule, snapshot source, process once and reconcile actual p
  assert.ok(fs.existsSync(stored.file));
  db.put('social_posts',{...stored,checked_at:0});await social.tick();stored=db.get('social_posts',p.id);assert.equal(stored.state,'published');assert.equal(stored.actual_privacy,'private');assert.ok(!fs.existsSync(stored.file));
  assert.equal(requests.filter(r=>r.url.includes('upload/youtube')).length,1);
+});
+test('local manual scheduler skips old queue and processes only explicitly admitted posts',async()=>{
+ const old=social.schedule(user,{...body(),title:'old queue',scheduled_at:new Date().toISOString(),local_manual:true});
+ const manual=social.schedule(user,{...body(),title:'manual local',scheduled_at:new Date().toISOString()},{localManual:true});
+ await social.tick({localManualOnly:true});
+ assert.equal(db.get('social_posts',old.id).state,'queued');
+ assert.equal(db.get('social_posts',manual.id).state,'processing');
+ db.put('social_posts',{...db.get('social_posts',manual.id),checked_at:0});
+ await social.tick({localManualOnly:true});
+ assert.equal(db.get('social_posts',manual.id).state,'published');
+ assert.equal(db.get('social_posts',old.id).state,'queued');
+ social.cancel(user,old.id);
 });
 test('ambiguous upload fails to review, never automatically retries',async()=>{
  mode='network';const p=social.schedule(user,{...body(),title:'network test',scheduled_at:new Date().toISOString()});await social.tick();assert.equal(db.get('social_posts',p.id).state,'review');const count=requests.length;await social.tick();assert.equal(requests.length,count);assert.throws(()=>social.retry(user,p.id,false),/ตรวจปลายทาง/);social.cancel(user,p.id);mode='ok';
@@ -204,4 +217,22 @@ test('token check asks Meta for the expiry, stores it on the channel, and clears
   const saved=social.dashboard(user).channels.find(c=>c.id===ig.id);assert.ok(saved.token?.checked_at);assert.ok(!JSON.stringify(saved).includes('EAAG'));
   social.disconnect(user,ig.id);assert.equal(social.dashboard(user).channels.find(c=>c.id===ig.id).token,undefined);
  }finally{globalThis.fetch=orig;}
+});
+
+test('Instagram rejects localhost media before making a platform request',async()=>{
+ const count=requests.length;
+ const f=path.join(db.jobDir(job.id),'video.mp4');
+ await assert.rejects(providers.publish({platform:'instagram',external_id:'ig'}, {access_token:'fake'}, {}, f, ()=>{}, 'http://localhost:8787/sm/test.mp4'),/local/);
+ assert.equal(requests.length,count);
+});
+test('scheduler preserves Instagram failure reason',async()=>{
+ const [c]=social.createChannels(user,{name:'failure fixture',platform:'instagram'});
+ await social.connect(user,c.id,{access_token:'EAAG-page-token',ig_user_id:'17841400000000001'});
+ const p=social.schedule(user,{...body(),channel:c.id,privacy:'public',title:'failure reason',scheduled_at:new Date().toISOString()});
+ await tickUntil(p.id,x=>x.state==='processing');
+ igStatus='ERROR';db.put('social_posts',{...db.get('social_posts',p.id),checked_at:0});
+ await social.tick();
+ assert.equal(db.get('social_posts',p.id).state,'failed');
+ assert.match(db.get('social_posts',p.id).error,/Instagram ERROR/);
+ igStatus='IN_PROGRESS';
 });

@@ -9,6 +9,7 @@ import * as db from '../store.js';
 import { run } from '../render/proc.js';
 import * as providers from './providers.js';
 import { nextSlot } from './matching.js';
+import { helper } from '../helper.js';
 
 let publicationAllowed=()=>true;
 export function setPublicationGuard(fn){publicationAllowed=fn;}
@@ -103,7 +104,7 @@ export async function upload(user,req){
 }
 export function removeAsset(user,id){own('social_assets',user,id);fs.rmSync(assetPath(id),{force:true});db.del('social_assets',id);return {ok:true};}
 export function media(user,id){own('social_assets',user,id);return assetPath(id);}
-export function schedule(user,b){
+export function schedule(user,b,{localManual=false}={}){
   assertNewsPublish(user.id,b);
   must(publicationAllowed(user.id),409,'เจ้าของหยุดระบบโพสต์อยู่');const c=own('social_channels',user,b.channel);must(c.credentials,409,'เชื่อมช่องก่อนตั้งเวลา');
   must(b.consent===true,400,'ยืนยันสิทธิ์และการโพสต์ก่อนตั้งเวลา');
@@ -126,17 +127,17 @@ export function schedule(user,b){
   const id=db.id('sp'),file=assetPath(id);
   // Independent snapshot: source video expiry/deletion must not break scheduled posts.
   fs.copyFileSync(source,file,fs.constants.COPYFILE_EXCL);
-  const p={id,source_job:b.job||null,source_asset:b.asset||null,owner:user.id,channel:c.id,platform:c.platform,external_id:c.external_id,title,description,privacy,duration,scheduled_at:at,created:Date.now(),state:'queued',file,fingerprint,
+  const p={id,local_manual:localManual,source_job:b.job||null,source_asset:b.asset||null,owner:user.id,channel:c.id,platform:c.platform,external_id:c.external_id,title,description,privacy,duration,scheduled_at:at,created:Date.now(),state:'queued',file,fingerprint,
     made_for_kids:b.made_for_kids===true,ai_generated:b.ai_generated===true,allow_comment:b.allow_comment===true,allow_duet:b.allow_duet===true,allow_stitch:b.allow_stitch===true,branded:b.branded===true,own_brand:b.own_brand===true,consent_at:Date.now()};
   try{return postView(db.put('social_posts',p));}catch(e){fs.rmSync(file,{force:true});throw e;}
 }
 export function cancel(user,id){const p=own('social_posts',user,id);must(['planned','queued','held','failed','review'].includes(p.state),409,'งานเริ่มส่งแล้ว ยกเลิกผ่านแพลตฟอร์มปลายทาง');p.state='cancelled';db.put('social_posts',p);if(p.file)fs.rmSync(p.file,{force:true});return postView(p);}
-export function retry(user,id,confirmed){must(publicationAllowed(user.id),409,'เจ้าของหยุดระบบโพสต์อยู่');const p=own('social_posts',user,id);assertNewsPublish(user.id,p);must(['failed','review','held'].includes(p.state),409,'งานนี้ส่งใหม่ไม่ได้');must(confirmed===true,400,'ตรวจปลายทางก่อนว่าไม่มีโพสต์เดิม');must(fs.existsSync(p.file),409,'ไฟล์ถูกลบแล้ว');const c=own('social_channels',user,p.channel);must(c.credentials&&c.external_id===p.external_id,409,'ช่องไม่พร้อมหรือเปลี่ยนบัญชีแล้ว');Object.assign(p,{state:'queued',scheduled_at:Date.now(),remote_id:null,error:null,url:null});db.put('social_posts',p);return postView(p);}
+export function retry(user,id,confirmed,{localManual=false}={}){must(publicationAllowed(user.id),409,'เจ้าของหยุดระบบโพสต์อยู่');const p=own('social_posts',user,id);assertNewsPublish(user.id,p);must(['failed','review','held'].includes(p.state),409,'งานนี้ส่งใหม่ไม่ได้');must(confirmed===true,400,'ตรวจปลายทางก่อนว่าไม่มีโพสต์เดิม');must(fs.existsSync(p.file),409,'ไฟล์ถูกลบแล้ว');const c=own('social_channels',user,p.channel);must(c.credentials&&c.external_id===p.external_id,409,'ช่องไม่พร้อมหรือเปลี่ยนบัญชีแล้ว');Object.assign(p,{local_manual:localManual||p.local_manual===true,state:'queued',scheduled_at:Date.now(),remote_id:null,error:null,url:null});db.put('social_posts',p);return postView(p);}
 let busy=false,timer;
-export async function tick(){
+export async function tick({localManualOnly=false}={}){
   if(busy)return;busy=true;
   try{
-    const all=db.list('social_posts');
+    const all=db.list('social_posts',p=>!localManualOnly||p.local_manual===true);
     const p=all.filter(p=>p.state==='queued'&&publicationAllowed(p.owner)&&p.scheduled_at<=Date.now()||p.state==='processing'&&Date.now()-(p.checked_at||0)>60000).sort((a,b)=>(a.checked_at||a.scheduled_at)-(b.checked_at||b.scheduled_at))[0];
     if(!p)return;
     if(p.state==='queued'){try{assertNewsPublish(p.owner,p);}catch(e){db.put('social_posts',{...p,state:'held',error:e.message});return;}}
@@ -146,13 +147,22 @@ export async function tick(){
       const c=db.get('social_channels',p.channel);must(c&&c.credentials&&c.external_id===p.external_id,409,'ช่องถูกตัดการเชื่อมต่อหรือเปลี่ยนบัญชี');
       const cred=await credentials(c);
       if(p.state==='processing'){
-        const result=await providers.check(c,cred,p);save({...result,checked_at:Date.now(),error:null});
+        const result=await providers.check(c,cred,p);save({...result,checked_at:Date.now(),error:result.error||null});
         if(p.state==='published')fs.rmSync(p.file,{force:true});
       }else{
         if(!publicationAllowed(p.owner)||db.get('social_posts',p.id)?.state!=='queued')return;
         must(fs.existsSync(p.file),409,'ไม่พบไฟล์วิดีโอ');
+        let mediaUrl=c.platform==='instagram'&&config.publicUrl?mediaLink(p):null;
+        if(c.platform==='instagram'&&p.local_manual===true&&config.helperUrl){
+          const relay=await (await helper('/social-media',{post_id:p.id},{timeout:660000})).json();
+          must(typeof relay.url==='string'&&relay.url.startsWith('https://')&&relay.expires_at>Date.now()+60000,502,'ลิงก์ไฟล์จาก Droplet ไม่พร้อม');
+          mediaUrl=relay.url;
+          // Relay upload can take time. Honor cancellation/stop before contacting Meta.
+          if(!publicationAllowed(p.owner)||db.get('social_posts',p.id)?.state!=='queued')return;
+          save({media_relay_expires_at:relay.expires_at});
+        }
         save({state:'uploading',started:Date.now(),error:null});
-        const result=await providers.publish(c,cred,p,p.file,remote_id=>save({remote_id}),c.platform==='instagram'&&config.publicUrl?mediaLink(p):null);
+        const result=await providers.publish(c,cred,p,p.file,remote_id=>save({remote_id}),mediaUrl);
         save({...result,checked_at:Date.now()});
       }
     }catch(e){
@@ -170,9 +180,9 @@ export async function tokenStatus(user,id){
 }
 // once a day, re-check every connected channel's token so the page can warn before it runs out
 async function checkTokens(){for(const c of db.list('social_channels',c=>c.credentials&&Date.now()-(c.token?.checked_at||0)>20*3600e3)){try{await tokenStatus(null,c.id);}catch{}}}
-export function start(){
+export function start({localManualOnly=false}={}){
   if(!globalThis.__kangTokenTimer){globalThis.__kangTokenTimer=setInterval(()=>checkTokens().catch(()=>{}),3*3600e3);globalThis.__kangTokenTimer.unref();setTimeout(()=>checkTokens().catch(()=>{}),60e3).unref();}
   // Never blindly resend an upload interrupted by a restart.
-  for(const p of db.list('social_posts',p=>p.state==='uploading'))db.put('social_posts',{...p,state:'review',error:'เซิร์ฟเวอร์หยุดระหว่างส่ง ตรวจปลายทางก่อนส่งซ้ำ'});
-  if(!timer){timer=setInterval(()=>tick().catch(()=>console.error('Social scheduler could not persist status')),15000);timer.unref();}
+  for(const p of db.list('social_posts',p=>p.state==='uploading'&&(!localManualOnly||p.local_manual===true)))db.put('social_posts',{...p,state:'review',error:'เซิร์ฟเวอร์หยุดระหว่างส่ง ตรวจปลายทางก่อนส่งซ้ำ'});
+  if(!timer){timer=setInterval(()=>tick({localManualOnly}).catch(()=>console.error('Social scheduler could not persist status')),15000);timer.unref();}
 }

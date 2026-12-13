@@ -156,6 +156,7 @@ export async function publish(channel, credentials, post, file, checkpoint, medi
     return {remote_id:result.id,url:`https://www.youtube.com/watch?v=${encodeURIComponent(result.id)}`,state:'processing'};
   }
   if(channel.platform==='instagram') {
+    if(mediaUrl){const u=new URL(mediaUrl);if(u.protocol!=='https:'||['localhost','127.0.0.1','[::1]'].includes(u.hostname))throw new Error('Instagram ดาวน์โหลดไฟล์จาก local ไม่ได้ ต้องอัปโหลดไฟล์ไปเซิร์ฟเวอร์ HTTPS ที่ Meta เข้าถึงได้ก่อนโพสต์');}
     const base=igBase(credentials), ig=encodeURIComponent(channel.external_id);
     const lim=(await request(`${base}/${ig}/content_publishing_limit?fields=quota_usage,config`,{headers:auth(token)})).data?.[0];
     if(Number.isFinite(lim?.quota_usage)&&Number.isFinite(lim?.config?.quota_total)&&lim.quota_usage>=lim.config.quota_total) throw new Error('Instagram: ครบโควตาโพสต์ผ่าน API ใน 24 ชั่วโมงแล้ว ส่งใหม่ภายหลัง');

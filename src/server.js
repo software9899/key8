@@ -51,7 +51,8 @@ seedLibrary();
 batch.resume(); // pause auto-create batches that were running when the server stopped
 social.setPublicationGuard(owner=>!automation.globalState({id:owner}).stopped);
 const backgroundJobsEnabled=process.env.BACKGROUND_JOBS_ENABLED!=='false';
-if(backgroundJobsEnabled)social.start();
+const localManualPosts=process.env.LOCAL_MANUAL_POSTS==='true'&&!backgroundJobsEnabled;
+if(backgroundJobsEnabled||localManualPosts)social.start({localManualOnly:localManualPosts});
 if(backgroundJobsEnabled)automation.recover();
 ownerChatgpt.refresh().catch(()=>{});
 try{dailyBackup();}catch(e){console.error('Automation backup:',e.message);}
@@ -193,9 +194,9 @@ app.get('/api/social/channels/:id/token', auth, h(req => social.tokenStatus(req.
 app.post('/api/social/assets', auth, h(req => social.upload(req.user, req)));
 app.get('/api/social/assets/:id/video', auth, h((req,res) => res.sendFile(social.media(req.user,req.params.id))));
 app.delete('/api/social/assets/:id', auth, h(req => social.removeAsset(req.user,req.params.id)));
-app.post('/api/social/posts', auth, h(req => social.schedule(req.user,req.body)));
+app.post('/api/social/posts', auth, h(req => social.schedule(req.user,req.body,{localManual:localManualPosts})));
 app.post('/api/social/posts/:id/cancel', auth, h(req => social.cancel(req.user,req.params.id)));
-app.post('/api/social/posts/:id/retry', auth, h(req => social.retry(req.user,req.params.id,req.body.confirmed)));
+app.post('/api/social/posts/:id/retry', auth, h(req => social.retry(req.user,req.params.id,req.body.confirmed,{localManual:localManualPosts})));
 app.get("/api/me", auth, h((req) => {
   const conns = oauth.connections(req.user);
   return { id: req.user.id, name: req.user.name, email: req.user.email || req.user.profile?.email || null, via: req.user.via || "key", admin: !!req.user.admin, credits: acct.balance(req.user),
