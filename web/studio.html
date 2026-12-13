@@ -766,7 +766,7 @@ async function boot() {
   if (want && ME) {
     try {
       const p = await api("GET", `/api/projects/${encodeURIComponent(want)}`); presenter = p.presenter || null;
-      $("targetChannel").value = p.channel || ""; $("targetChannel").dispatchEvent(new Event("change"));
+      $("targetChannel").value = p.channel || ""; project = p.project_id; $("targetChannel").dispatchEvent(new Event("change"));
       if (p.script) {
         script = { title: p.script.title, shots: p.script.shots.map((s) => ({ ...s, speakers:s.lines.map(l=>l.speaker||""), lines: s.lines.map((l) => l.t) })) };
         $("studioVisual").value=p.style||"stickman"; project = p.project_id; renderEditor(); estimate(); saveDraft(); await restoreVoice();
@@ -784,7 +784,7 @@ async function restoreVoice() {
   try {
     const p = await api("GET", `/api/projects/${project}`); presenter = p.presenter || null;
     const lines = (sc) => JSON.stringify((sc?.shots || []).map((s) => s.lines.map((l) => (typeof l === "string" ? l : l.t))));
-    if (!p.voice || lines(p.script) !== lines(script)) return;
+    if (!p.voice || lines(p.script) !== lines(script)) { estimate(); return; }
     fromVoice({ timeline: p.voice.timeline, duration: p.voice.duration });
     const audio = await fetch(`/api/projects/${project}/audio`, { headers: KEY ? { "x-api-key": KEY } : {} });
     if (!audio.ok) return;
