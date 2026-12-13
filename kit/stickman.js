@@ -21,7 +21,11 @@
     { id:"tum",  shirt:"#6fae6a", hair:"#2b2f3a", hairStyle:"curly", glasses:true, shoes:"#2b2f3a" },
   ];
   const DEMON = {id:"finance-demon",skin:"#e75b50",shirt:"#202b43",hair:"#202b43",hairStyle:"demon",shoes:"#202b43"};
-  const host = data => data?.presenter === "finance-demon" ? DEMON : CAST[0];
+  const host = (data,t) => {
+    if(data?.presenter!=="finance-demon")return CAST[0];
+    const line=data.timeline?.find(l=>t>=l.start&&t<l.end),si=line?.si||0;
+    return {...DEMON,view:t===undefined?"front":["front","three-quarter","back","three-quarter","front"][si%5]};
+  };
   const FONT = "Mitr, 'Noto Sans Thai', 'TLWG Typist', sans-serif";
 
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -78,7 +82,8 @@
     }
 
     function man(x, feet, s, look, face, pose, t, flip, seed) {
-      ctx.save(); ctx.translate(x, feet); ctx.scale(flip ? -s : s, s);
+      if (look.id === "finance-demon" && ["dance","jump","cheer","run","walk","wave"].includes(pose)) pose="present";
+      ctx.save(); ctx.translate(x, feet); ctx.scale((flip ? -s : s)*(look.view==="three-quarter"?.82:1), s);
       const headY = -390, hr = 74, neck = headY + hr, hip = -170;
       const sw = pose === "walk" ? Math.sin(t * 7) : pose === "run" ? Math.sin(t * 13) : 0;
       const hop = pose === "jump" ? Math.abs(Math.sin(t * 5.5)) * 70 : pose === "cheer" ? Math.abs(Math.sin(t * 5)) * 14 : pose === "dance" ? Math.abs(Math.sin(t * 8)) * 10 : 0;
@@ -119,7 +124,7 @@
       if (pose !== "facepalm") arms();
       // body
       ctx.fillStyle = look.shirt; rr(-46, neck + 8, 92, hip - neck + 6, 24); ctx.fill(); stroke(7); ctx.stroke();
-      if (look.id === "finance-demon") {
+      if (look.id === "finance-demon" && look.view!=="back") {
         ctx.fillStyle="#fff4df"; ctx.beginPath(); ctx.moveTo(-28,neck+12); ctx.lineTo(0,hip-20); ctx.lineTo(28,neck+12); ctx.closePath(); ctx.fill();
         ctx.fillStyle="#e8b750"; ctx.beginPath(); ctx.moveTo(0,neck+22); ctx.lineTo(-9,neck+42); ctx.lineTo(0,hip-33); ctx.lineTo(9,neck+42); ctx.closePath(); ctx.fill();
       }
@@ -139,7 +144,7 @@
       if (look.hairStyle === "demon") {
         ctx.fillStyle="#e8b750";
         for (const side of [-1,1]) { ctx.beginPath(); ctx.moveTo(side*27,headY-62); ctx.quadraticCurveTo(side*58,headY-93,side*56,headY-124); ctx.quadraticCurveTo(side*91,headY-77,side*60,headY-39); ctx.closePath(); ctx.fill(); ctx.stroke(); }
-        stroke(5); ctx.beginPath(); ctx.moveTo(65,headY-15); ctx.quadraticCurveTo(80,headY+32,30,headY+34); ctx.stroke(); ctx.fillStyle=OUT; rr(18,headY+27,25,14,6); ctx.fill();
+        if(look.view!=="back"){stroke(5); ctx.beginPath(); ctx.moveTo(65,headY-15); ctx.quadraticCurveTo(80,headY+32,30,headY+34); ctx.stroke(); ctx.fillStyle=OUT; rr(18,headY+27,25,14,6); ctx.fill();}
       } else if (look.hairStyle === "kang") { // swept fringe + three spikes like a fish bone
         ctx.beginPath(); ctx.arc(0, headY, hr, Math.PI * 1.05, Math.PI * 1.95); ctx.quadraticCurveTo(10, headY - 30, -hr * 0.95, headY - 18); ctx.fill(); ctx.stroke();
         [[-26, -118, -40], [2, -128, 0], [28, -116, 40]].forEach(([bx, ty, lean]) => { ctx.beginPath(); ctx.moveTo(bx - 14, headY - 62); ctx.lineTo(bx + lean * 0.5, headY + ty + 34 + Math.sin(t * 3 + bx) * 3); ctx.lineTo(bx + 14, headY - 62); ctx.closePath(); ctx.fill(); ctx.stroke(); });
@@ -150,6 +155,8 @@
         for (let i = 0; i < 7; i++) { const a = Math.PI * (1.02 + i * 0.16); ctx.beginPath(); ctx.arc(Math.cos(a) * (hr - 6), headY + Math.sin(a) * (hr - 6), 24, 0, 7); ctx.fill(); ctx.stroke(); }
       }
       // face
+      if(look.view==="back"){ctx.restore();return;}
+      if(look.view==="three-quarter")ctx.translate(18,0);
       const blink = ((t + seed) % 3.4) < 0.12, ey = headY + 4, up = face === "think" ? -8 : 0;
       ctx.fillStyle = OUT; stroke(6);
       if (blink) { ctx.beginPath(); ctx.moveTo(-36, ey); ctx.lineTo(-14, ey); ctx.moveTo(14, ey); ctx.lineTo(36, ey); ctx.stroke(); }
@@ -324,7 +331,7 @@
       opts = opts || {};
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       const tl = data && data.timeline;
-      if (!tl || !tl.length) { ctx.fillStyle = "#eef2fb"; ctx.fillRect(0, 0, W, H); man(540, 1300, 1.1, host(data), "think", "think", T, false, 0); txt(opts.emptyText || "", 540, 520, 58, "#1d2340"); return; }
+      if (!tl || !tl.length) { ctx.fillStyle = "#eef2fb"; ctx.fillRect(0, 0, W, H); man(540, 1300, 1.1, host(data,T), "think", "think", T, false, 0); txt(opts.emptyText || "", 540, 520, 58, "#1d2340"); return; }
       let idx = tl.findIndex(l => T >= l.start && T < l.end); if (idx < 0) idx = T < tl[0].start ? 0 : tl.length - 1;
       const L = tl[idx], si = L.si, sh = data.script.shots[si], st = T - sh.start, dur = Math.max(0.1, sh.end - sh.start);
       const bg = BGS[sh.bg] || BGS.lemon, k = clamp(st / dur);
@@ -338,10 +345,11 @@
       else if (sh.layout === "duo") { hostX = 270; hostS = 0.95; focus = [540, 950]; }
       else if (sh.layout === "big-prop") { hostX = mirror(220); hostS = 0.72; focus = [mirror(430), 980]; } // between prop and host so zooms keep both
       else { hostX = 540; hostS = 1.0; focus = [540, 960]; }
+      if(data?.presenter==="finance-demon")hostS*=[1.18,.92,.78,1.1,1.28][si%5];
       const head = [hostX, FEET - 390 * hostS];
 
       // camera + entrance (whip from the side or zoom punch, alternating), shake on surprised / angry lines
-      const cam = camOf(sh, si), v = camera(cam, k, focus, head, si);
+      const cam = data?.presenter==="finance-demon"?["wide","push","wide","pan-left","close"][si%5]:camOf(sh, si), v = camera(cam, k, focus, head, si);
       const inT = si === 0 ? 1 : clamp(st / 0.34), inK = 1 - easeOut(inT);
       const whip = si % 2 === 1, dir = si % 4 === 1 ? 1 : -1;
       const sx0 = whip ? dir * 760 * inK : 0, zPunch = whip ? 0 : 0.28 * inK;
@@ -364,10 +372,10 @@
       const img = sh.art ? ART.get(sh.art) : null;
       const pop = (x, y, s, t0) => { const kk = pk(t0); if (kk <= 0) return; const yy = y + Math.sin(st * 2.4) * 8, e = s * easeBack(kk);
         if (img) { const d = 200 * e * (s < 1.5 ? 1.4 : 1); ctx.drawImage(img, x - d / 2, yy - d / 2, d, d); } else prop(sh.prop, x, yy, e, st); };
-      if (sh.layout === "solo") { shadow(hostX, 70); man(hostX, FEET, hostS, host(data), fc, sh.pose, st, side < 0, 0.2); pop(mirror(770), 860, 1.7, 0.35); }
-      else if (sh.layout === "duo") { const fr = CAST[1 + (si % 2)]; shadow(270, 64); shadow(810, 64); man(270, FEET, 0.95, host(data), fc, sh.pose, st, false, 0.2); man(810, FEET, 0.95, fr, fc === "sad" ? "worried" : "happy", sh.pose === "point" ? "shrug" : sh.pose === "present" ? "thumbs" : "stand", st, true, 1.3); pop(540, 760, 1.1, 0.4); }
-      else if (sh.layout === "big-prop") { pop(mirror(610), 860, 2.5, 0.25); shadow(hostX, 50); man(hostX, FEET, 0.72, host(data), fc, sh.pose === "stand" ? "present" : sh.pose, st, side < 0, 0.2); }
-      else { [230, 540, 850].forEach((x) => shadow(x, 60)); man(230, FEET, 0.92, CAST[2], "happy", si % 2 ? "dance" : "cheer", st + .3, false, 2.1); man(540, FEET, 1.0, host(data), fc, sh.pose, st, false, 0.2); man(850, FEET, 0.92, CAST[1], "happy", si % 2 ? "jump" : "wave", st + .7, true, 1.3); pop(540, 700, 1.0, 0.45); }
+      if (sh.layout === "solo") { shadow(hostX, 70); man(hostX, FEET, hostS, host(data,T), fc, sh.pose, st, side < 0, 0.2); pop(mirror(770), 860, 1.7, 0.35); }
+      else if (sh.layout === "duo") { const fr = CAST[1 + (si % 2)]; shadow(270, 64); shadow(810, 64); man(270, FEET, 0.95, host(data,T), fc, sh.pose, st, false, 0.2); man(810, FEET, 0.95, fr, fc === "sad" ? "worried" : "happy", sh.pose === "point" ? "shrug" : sh.pose === "present" ? "thumbs" : "stand", st, true, 1.3); pop(540, 760, 1.1, 0.4); }
+      else if (sh.layout === "big-prop") { pop(mirror(610), 860, 2.5, 0.25); shadow(hostX, 50); man(hostX, FEET, 0.72, host(data,T), fc, sh.pose === "stand" ? "present" : sh.pose, st, side < 0, 0.2); }
+      else { [230, 540, 850].forEach((x) => shadow(x, 60)); man(230, FEET, 0.92, CAST[2], "happy", si % 2 ? "dance" : "cheer", st + .3, false, 2.1); man(540, FEET, 1.0, host(data,T), fc, sh.pose, st, false, 0.2); man(850, FEET, 0.92, CAST[1], "happy", si % 2 ? "jump" : "wave", st + .7, true, 1.3); pop(540, 700, 1.0, 0.45); }
       ctx.restore();
 
       // speed lines while whipping in

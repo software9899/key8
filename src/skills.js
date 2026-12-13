@@ -1,3 +1,4 @@
+import {presenterBrief} from './presenters.js';
 // Skill styles: every installed genhaha-* skill is a clip type on the site. The public server only queues the order;
 // the owner's Mac worker (worker/skill-runner.js) makes the clip with the real skill in Claude Code and uploads it.
 import fs from 'node:fs';
@@ -112,7 +113,7 @@ export function claim(w, b = {}) {
     channel: j.channel ? channelBrief(db.get('social_channels', j.channel) || {}) : null };
 }
 
-function channelBrief(c) {
+export function channelBrief(c) {
   let concept = null, category = null;
   try {
     const tax = JSON.parse(fs.readFileSync(path.join(config.root, 'web', 'channel-taxonomy.json'), 'utf8'));
@@ -120,7 +121,7 @@ function channelBrief(c) {
     concept = cat?.channels.find((x) => x.id === c.concept) || null;
   } catch {}
   const recent = db.list('jobs', (j) => j.channel === c.id && j.state === 'done').sort((a, b) => b.created - a.created).slice(0, 8).map((j) => j.title);
-  return { name: db.get('social_groups', c.group_id)?.name || c.name, category, concept: concept?.concept || c.niche || null, theme: concept?.theme ? (c.skill_style && c.skill_style !== concept.style ? (({ look, ...rest }) => rest)(concept.theme) : concept.theme) : null, audience: c.audience || concept?.audience || null, tone: c.tone || null, recent_titles: recent };
+  return { presenter:presenterBrief(c), description:c.description||null, editorial_style:c.editorial_style||null, name: db.get('social_groups', c.group_id)?.name || c.name, category, concept: concept?.concept || c.niche || null, theme: concept?.theme ? (c.skill_style && c.skill_style !== concept.style ? (({ look, ...rest }) => rest)(concept.theme) : concept.theme) : null, audience: c.audience || concept?.audience || null, tone: c.tone || null, recent_titles: recent };
 }
 
 export function heartbeat(w, id, lease, b = {}) {

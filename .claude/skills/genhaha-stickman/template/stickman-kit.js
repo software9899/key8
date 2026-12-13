@@ -35,6 +35,7 @@
     worker: { shirt: "#ff8a3d", stripe: "#ffe066", pants: "#4a5568", shoes: "#6a4a2a", accessories: ["hat:hardhat"], off: 2.4 },
     teacher: { hair: "ponytail", hairColor: "#5a3a22", shirt: "#7aa7e8", accessories: ["glasses"], hold: { prop: "book", s: 0.55 }, off: 0.3 },
     angel: { hair: "curly", hairColor: "#f2c94c", shirt: "#fff", accessories: ["halo", "wings"], off: 1.3 },
+    "finance-demon": { skin:"#e75b50", shirt:"#202b43", pants:"#202b43", shoes:"#202b43", accessories:["horns:#e8b750","tail:#e75b50","tie:#e8b750","headset"], off:0.7 },
     devil: { hair: "fringe", hairColor: "#7a1018", skin: "#f6b5ad", shirt: "red", accessories: ["horns", "tail"], off: 2.0 },
     "cat-lady": { hair: "curly", hairColor: "#b5651d", shirt: "#f0c36d", scarf: "#e07a5f", accessories: ["glasses"], hold: { prop: "cat", s: 0.5, dx: 8, dy: -6 }, off: 0.1 },
     thief: { shirt: "#fff", stripe: "#141414", pants: "#2b2b33", accessories: ["mask:thief", "hat:beanie:#2b2b33"], hold: { prop: "moneybag", s: 0.55 }, off: 2.7 },
@@ -282,6 +283,15 @@
       if (ACC.hat) { const [type, col] = String(ACC.hat).split(":"); if (!HATS[type]) throw new Error(`stickman: no hat "${type}"`); const an = HATS[type](head, col || undefined); if (an) anims.push(an); }
       if (ACC.halo) { const an = HATS.halo(head, accCol(ACC.halo, YEL)); if (an) anims.push(an); }
 
+      const headset = g(head);
+      if (ACC.headset) { path(headset,"M 83 -18 Q 114 38 35 43","none",OL(6)); rect(headset,24,34,27,17,INK,{rx:7}); }
+      // The back view masks facial details and jacket front while preserving the silhouette/horns.
+      const backHead = g(head,{display:"none", "data-view-layer":"back-head"});
+      circle(backHead,0,0,96,c.skin,OL());
+
+      const backBody = g(body,{display:"none", "data-view-layer":"back-body"});
+      rect(backBody,-sh,-262,2*sh,c.body === "round" ? 138 : 128,shirtFill,OL(LW,{rx:12}));
+      path(backBody,"M 0 -242 L 0 -148","none",OL(2,{stroke:shade(shirtFill,0.8)}));
       const scarf = c.scarf ? g(root) : null;
       if (scarf) { const sc = c.scarf === true ? RED : c.scarf, sd = sc === RED ? "#9c1119" : shade(sc, 0.7); path(scarf, "M 14 -246 L 46 -246 L 58 -170 L 30 -164 Z", sc, OL(4)); rect(scarf, -52, -272, 104, 32, sc, OL(4.5, { rx: 16 })); path(scarf, "M -28 -262 Q 0 -250 28 -262", "none", OL(3, { stroke: sd })); }
       const armsG = g(root), armP = [0, 1].map(() => path(armsG, "", "none", OL(8)));
@@ -292,6 +302,14 @@
       const M = { root, head, held: null, x: 0, y: 0, s: 1, flip: 1, _face: "", off: c.off ?? 0.7, name: given.base || c.name || "", spec: c, _hx: 0, _hy: -355 };
       M.at = (x, y, s = 1, flip = 1) => { Object.assign(M, { x, y, s, flip }); return M; };
       M.face = (name) => { if (!faces[name]) throw new Error(`stickman: no face "${name}"`); if (name !== M._face) { for (const kk in faces) show(faces[kk], kk === name); M._face = name; } return M; };
+      M.view = (view="front") => {
+        if (!["front","three-quarter","back"].includes(view)) throw new Error("stickman: unknown view "+view);
+        M._view=view; root.setAttribute("data-view",view);
+        show(backHead,view==="back"); show(backBody,view==="back"); show(headset,view!=="back");
+        for (const f of Object.values(faces)) f.setAttribute("transform",view==="three-quarter"?"translate(28 0) scale(.76 1)":"");
+        talkG.setAttribute("transform",view==="three-quarter"?"translate(28 0) scale(.76 1)":"");
+        return M;
+      };
       // attach a prop to the hand/chest: pose "hold" puts it in the right hand, "scroll" in front of the chest
       M.hold = (p, ho = {}) => { M.held = p; heldG.appendChild(p.g); show(p.g, true); p.set({ x: ho.dx || 0, y: ho.dy || 0, s: ho.s || 0.7, rot: ho.rot || 0 }); return M; };
       // where the head is on the canvas (for speech-bubble tails): {x, y, r}
@@ -301,6 +319,7 @@
       // pose table — hand targets L/R and feet lf/rf in body space (floor = y 0, shoulders y -247), dy = body lowered, tilt = head tilt (deg), rot = whole body (deg)
       // dir: -1/+1 which way the elbow/knee bends (arms: L 1 / R -1 = elbows out; raised arms: R 1 / L -1)
       const POSES = {
+        present: (t) => ({L:[-56,-126],R:[145,-215+4*Math.sin(t*2)],Rd:-1,tilt:-2}),
         stand: () => ({ L: [-56, -126], R: [56, -126] }),
         wave: (t) => ({ L: [-56, -126], R: [102 + 14 * Math.sin(t * 11), -372], Rd: 1, tilt: 3 }),
         wave2: (t) => ({ L: [-102 - 14 * Math.sin(t * 11 + 1.3), -372], R: [102 + 14 * Math.sin(t * 11), -372], Ld: -1, Rd: 1, tilt: 2 * Math.sin(t * 5.5) }),
@@ -330,7 +349,7 @@
         if (c.hold && name === "stand" && !ov.noHold) name = "hold";
         const P = { L: [-56, -126], R: [56, -126], Ld: 1, Rd: -1, lf: [-22, 0], rf: [22, 0], dy: 0, up: 0, tilt: 0, rot: 0, ry: 0, hd: -1, heldAt: null, chair: 0, talk: 0, ...(POSES[name] || POSES.stand)(t), ...ov };
         const breath = 2 * Math.sin(t * 2.2 + M.off * 5), dy = P.dy + breath * 0.4;
-        tf(root, M.x, M.y + P.ry * M.s * B.bs, P.rot * M.flip, M.s * M.flip * B.bs, M.s * B.bs);
+        tf(root, M.x, M.y + P.ry * M.s * B.bs, P.rot * M.flip, M.s * M.flip * B.bs * (M._view==="three-quarter"?.82:1), M.s * B.bs);
         tf(body, 0, dy);
         // head bobs a little, tilts around the neck (old = stoop forward, kid = big head)
         const hx = B.stoop ? 12 : 0, hy = -355 + dy + P.up + breath * 0.6 + (B.stoop ? 8 : 0);
@@ -342,7 +361,7 @@
         for (const kk in eyes) if (eyes[kk]) eyes[kk].setAttribute("transform", `translate(0 6) scale(1 ${bs}) translate(0 -6)`);
         anims.forEach((f) => f(t));
         show(chairG, !!P.chair);
-        show(talkG, !!P.talk); if (P.talk) set(talkM, { ry: 4 + 9 * Math.abs(Math.sin(t * 12.5 + M.off)), cy: 44 });
+        show(talkG, !!P.talk && M._view!=="back"); if (P.talk) set(talkM, { ry: 4 + 9 * Math.abs(Math.sin(t * 12.5 + M.off)), cy: 44 });
         // legs
         const hipX = c.body === "round" ? 24 : 20;
         [[-hipX, P.lf], [hipX, P.rf]].forEach(([hx2, f], i) => {
@@ -362,6 +381,7 @@
         if (M.held) { const h = P.heldAt; if (h) { show(heldG, true); tf(heldG, h[0], h[1] + dy); } else show(heldG, false); }
         return M;
       };
+      M.view(given.view||"front");
       M.pose("stand", 0);
       return M;
     };

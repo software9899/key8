@@ -13,7 +13,7 @@ test('presenter is owner-scoped and flows from channel brief into project and re
  assert.throws(()=>profiles.update({id:'other'},'finance',{presenter:'finance-demon'}));
  assert.throws(()=>profiles.update(user,'finance',{presenter:'unknown'}));
  profiles.update(user,'finance',{presenter:'finance-demon',editorial_style:'story'});
- assert.match(JSON.parse(profiles.brief(user,'finance')).presenter,/ปีศาจ/);
+ assert.equal(JSON.parse(profiles.brief(user,'finance')).presenter.id,'finance-demon');
  const created=svc.createProject(user,{title:'Saving',channel:'finance'});
  assert.equal(created.presenter,'finance-demon');
  assert.equal(svc.getProject(user,created.project_id).presenter,'finance-demon');
@@ -24,4 +24,15 @@ test('presenter is owner-scoped and flows from channel brief into project and re
  delete p.presenter;assert.equal(svc.renderData(p).presenter,null);
  profiles.update(user,'finance',{presenter:'finance-demon'});
  assert.equal(svc.renderData(p).presenter,'finance-demon');
+});
+
+test('skill worker brief receives the same presenter direction as script generation',async()=>{
+ const {channelBrief}=await import('../src/skills.js');
+ const c=db.get('social_channels','finance');
+ const brief=channelBrief(c);
+ assert.equal(brief.presenter.id,'finance-demon');
+ assert.match(brief.presenter.narration,/ปีศาจฉลาดการเงินจะเล่าให้ฟัง/);
+ assert.match(brief.presenter.shots,/three-quarter/);
+ assert.match(brief.presenter.staging,/ไม่เต้น/);
+ assert.equal(channelBrief({...c,presenter:null}).presenter,null);
 });
