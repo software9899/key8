@@ -52,8 +52,9 @@ export function parseCSV(text){
 export function importCSV(user,channel,text){if(text.length>1000000)throw Error('CSV ใหญ่เกิน 1 MB');const rows=parseCSV(text);if(rows.length>1000)throw Error('นำเข้าได้ครั้งละ 1000 แถว');const valid=rows.map(b=>{const p=db.get('social_posts',b.post_id);if(!p||p.owner!==user.id||p.channel!==channel.id)throw Error('post_id ไม่ใช่ของช่องนี้');if(!b.collected_at)throw Error('CSV ต้องมี collected_at');return {p,b};});return store.transaction(()=>valid.map(({p,b})=>record(user,channel,p,{...b,metrics:b,source:'csv',paid:b.paid==='true',provisional:b.provisional==='true'})));}
 let busy=false;
 export async function tick(){if(busy)return;busy=true;try{
- const posts=db.list('social_posts',p=>p.state==='published');
- for(const p of posts){const settings=store.get('settings',p.channel);if(!settings?.analytics&&!store.get('analytics_tracking',p.owner)?.enabled)continue;const last=store.list('metrics',p.owner).filter(m=>m.post===p.id).sort((a,b)=>b.collected_at-a.collected_at)[0],attempt=store.get('metric_attempts',p.id);const now=Date.now(),age=(now-(p.published_at||p.started||p.created))/36e5;
+ const posts=db.list('social_posts',p=>p.state==='published'),latestByOwner=new Map();let scanned=0;
+ for(const p of posts){if(++scanned%25===0)await new Promise(resolve=>setImmediate(resolve));const settings=store.get('settings',p.channel);if(!settings?.analytics&&!store.get('analytics_tracking',p.owner)?.enabled)continue;if(!latestByOwner.has(p.owner)){const latest=new Map();for(const row of store.list('metrics',p.owner)){if(!latest.has(row.post)||latest.get(row.post).collected_at<row.collected_at)latest.set(row.post,row);}latestByOwner.set(p.owner,latest);}
+  const last=latestByOwner.get(p.owner).get(p.id),attempt=store.get('metric_attempts',p.id);const now=Date.now(),age=(now-(p.published_at||p.started||p.created))/36e5;
   const interval=age>30*24?24*36e5:6*36e5;
   if(age<0||attempt&&now-attempt.at<interval||last&&now-last.collected_at<interval)continue;
   const channel=db.get('social_channels',p.channel),user=db.get('users',p.owner);if(!channel?.credentials||!user)continue;
