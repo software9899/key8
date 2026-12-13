@@ -10,7 +10,7 @@
   const DARK = { night:1, teal:1, ink:1 };
   const LAYOUTS = ["solo","duo","big-prop","crowd"];
   const PROPS = ["none","coin","moneybag","heart","bulb","phone","question","star","check","clock","bolt","book","trophy","brain","chart","warning"];
-  const FACES = ["happy","neutral","sad","worried","angry","surprised","think"];
+  const FACES = ["happy","neutral","sad","worried","angry","surprised","think","smirk"];
   const POSES = ["stand","wave","point","think","cheer","shrug","walk","run","jump","thumbs","facepalm","present","dance"];
   // Camera moves per shot. "auto" picks a varied sequence so no two neighbouring shots look the same.
   const CAMS = ["auto","wide","push","pull","pan-left","pan-right","dutch","low","close"];
@@ -139,12 +139,14 @@
         ctx.beginPath(); ctx.moveTo(-30, neck + 10); ctx.quadraticCurveTo(-62, neck + 30 + fl, -84, neck + 18 + fl * 1.6); ctx.lineTo(-74, neck + 40 + fl); ctx.quadraticCurveTo(-52, neck + 40, -26, neck + 18); ctx.closePath(); ctx.fill(); ctx.stroke();
       }
       // head
+      if(look.id==="finance-demon")for(const side of [-1,1]){
+        ctx.fillStyle=look.skin;stroke(5);ctx.beginPath();ctx.moveTo(side*58,headY-24);ctx.lineTo(side*110,headY-66);ctx.lineTo(side*87,headY+15);ctx.closePath();ctx.fill();ctx.stroke();
+      }
       ctx.fillStyle = look.skin || "#fff"; ctx.beginPath(); ctx.arc(0, headY, hr, 0, 7); ctx.fill(); stroke(7); ctx.stroke();
       ctx.fillStyle = look.hair; stroke(6);
       if (look.hairStyle === "demon") {
         ctx.fillStyle="#e8b750";
         for (const side of [-1,1]) { ctx.beginPath(); ctx.moveTo(side*27,headY-62); ctx.quadraticCurveTo(side*58,headY-93,side*56,headY-124); ctx.quadraticCurveTo(side*91,headY-77,side*60,headY-39); ctx.closePath(); ctx.fill(); ctx.stroke(); }
-        if(look.view!=="back"){stroke(5); ctx.beginPath(); ctx.moveTo(65,headY-15); ctx.quadraticCurveTo(80,headY+32,30,headY+34); ctx.stroke(); ctx.fillStyle=OUT; rr(18,headY+27,25,14,6); ctx.fill();}
       } else if (look.hairStyle === "kang") { // swept fringe + three spikes like a fish bone
         ctx.beginPath(); ctx.arc(0, headY, hr, Math.PI * 1.05, Math.PI * 1.95); ctx.quadraticCurveTo(10, headY - 30, -hr * 0.95, headY - 18); ctx.fill(); ctx.stroke();
         [[-26, -118, -40], [2, -128, 0], [28, -116, 40]].forEach(([bx, ty, lean]) => { ctx.beginPath(); ctx.moveTo(bx - 14, headY - 62); ctx.lineTo(bx + lean * 0.5, headY + ty + 34 + Math.sin(t * 3 + bx) * 3); ctx.lineTo(bx + 14, headY - 62); ctx.closePath(); ctx.fill(); ctx.stroke(); });
@@ -160,6 +162,7 @@
       const blink = ((t + seed) % 3.4) < 0.12, ey = headY + 4, up = face === "think" ? -8 : 0;
       ctx.fillStyle = OUT; stroke(6);
       if (blink) { ctx.beginPath(); ctx.moveTo(-36, ey); ctx.lineTo(-14, ey); ctx.moveTo(14, ey); ctx.lineTo(36, ey); ctx.stroke(); }
+      else if (face === "smirk") { for(const ex of [-25,25]){ctx.fillStyle="#f6c657";ctx.beginPath();ctx.ellipse(ex,ey,16,9,-.15,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=OUT;ctx.beginPath();ctx.ellipse(ex+3,ey,3,8,0,0,7);ctx.fill();}ctx.beginPath();ctx.moveTo(-43,ey-23);ctx.lineTo(-12,ey-15);ctx.moveTo(12,ey-28);ctx.lineTo(43,ey-38);ctx.stroke(); }
       else if (face === "surprised") { [-25, 25].forEach(ex => { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ex, ey, 15, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = OUT; ctx.beginPath(); ctx.arc(ex, ey, 7, 0, 7); ctx.fill(); }); }
       else if (face === "happy") { [-25, 25].forEach(ex => { ctx.beginPath(); ctx.arc(ex, ey + 4, 11, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }); }
       else { [-25, 25].forEach(ex => { ctx.fillStyle = OUT; ctx.beginPath(); ctx.ellipse(ex, ey + up, 9, 11, 0, 0, 7); ctx.fill(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ex + 3, ey + up - 4, 3.2, 0, 7); ctx.fill(); }); }
@@ -171,8 +174,10 @@
       else if (face === "sad" || face === "angry") { ctx.moveTo(-18, my + 8); ctx.quadraticCurveTo(0, my - 10, 18, my + 8); ctx.stroke(); }
       else if (face === "surprised") { ctx.ellipse(0, my + 6, 11, 14, 0, 0, 7); ctx.fillStyle = OUT; ctx.fill(); }
       else if (face === "worried") { ctx.moveTo(-18, my + 4); ctx.quadraticCurveTo(-9, my - 4, 0, my + 4); ctx.quadraticCurveTo(9, my + 12, 18, my + 4); ctx.stroke(); }
+      else if (face === "smirk") { ctx.moveTo(-22,my);ctx.quadraticCurveTo(4,my+16,29,my-12);ctx.stroke(); }
       else if (face === "think") { ctx.moveTo(-10, my + 4); ctx.lineTo(16, my); ctx.stroke(); }
       else { ctx.moveTo(-14, my + 2); ctx.quadraticCurveTo(0, my + 10, 14, my + 2); ctx.stroke(); }
+      if(look.id==="finance-demon"){ctx.fillStyle="#fff8df";stroke(2);for(const x of [-10,12]){ctx.beginPath();ctx.moveTo(x-4,my+1);ctx.lineTo(x+4,my+1);ctx.lineTo(x,my+12);ctx.closePath();ctx.fill();ctx.stroke();}}
       if (face === "happy" || look.id === "ploy") { ctx.fillStyle = "rgba(240,120,130,.45)"; ctx.beginPath(); ctx.ellipse(-48, ey + 26, 14, 8, 0, 0, 7); ctx.ellipse(48, ey + 26, 14, 8, 0, 0, 7); ctx.fill(); }
       if (face === "worried") { ctx.fillStyle = "#7fc6f2"; ctx.beginPath(); ctx.moveTo(62, headY - 40); ctx.quadraticCurveTo(76, headY - 14, 62, headY - 10); ctx.quadraticCurveTo(48, headY - 14, 62, headY - 40); ctx.fill(); stroke(4); ctx.stroke(); }
       if (face === "angry") { ctx.strokeStyle = "#e0312b"; ctx.lineWidth = 6; [[-1, 1], [1, -1]].forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(70 + a * 8, headY - 70 + b * 8); ctx.lineTo(70 - a * 8, headY - 70 - b * 8); ctx.stroke(); }); }
