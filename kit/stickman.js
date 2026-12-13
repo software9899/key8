@@ -20,7 +20,7 @@
     { id:"ploy", shirt:"#f4a261", hair:"#6b3e1f", hairStyle:"bob", bow:"#e0312b", shoes:"#6b3e1f" },
     { id:"tum",  shirt:"#6fae6a", hair:"#2b2f3a", hairStyle:"curly", glasses:true, shoes:"#2b2f3a" },
   ];
-  const DEMON = {id:"finance-demon",skin:"#e75b50",shirt:"#202b43",hair:"#202b43",hairStyle:"demon",shoes:"#202b43"};
+  const DEMON = {id:"finance-demon",skin:"#e75b50",shirt:"#211b29",hair:"#202b43",hairStyle:"demon",shoes:"#202b43"};
   const host = (data,t) => {
     if(data?.presenter!=="finance-demon")return CAST[0];
     const line=data.timeline?.find(l=>t>=l.start&&t<l.end),si=line?.si||0;
@@ -94,6 +94,9 @@
         stroke(10); ctx.strokeStyle=look.skin; ctx.beginPath(); ctx.moveTo(30,hip+20); ctx.bezierCurveTo(145,hip+90,170,hip-40,128,hip-60); ctx.stroke();
         ctx.fillStyle=look.skin; ctx.beginPath(); ctx.moveTo(120,hip-85); ctx.lineTo(112,hip-45); ctx.lineTo(151,hip-60); ctx.closePath(); ctx.fill();
       }
+      if(look.id==="finance-demon"){
+        ctx.fillStyle="#591c30";stroke(5);ctx.beginPath();ctx.moveTo(-38,neck+10);ctx.lineTo(38,neck+10);ctx.lineTo(76,-55);ctx.quadraticCurveTo(0,-30,-76,-55);ctx.closePath();ctx.fill();ctx.stroke();
+      }
       // legs (with knees) and shoes
       const leg = (side) => {
         const hx = side * 10; let fx = side * 30, fy = 0, kx = side * 22, ky = hip / 2;
@@ -124,9 +127,13 @@
       if (pose !== "facepalm") arms();
       // body
       ctx.fillStyle = look.shirt; rr(-46, neck + 8, 92, hip - neck + 6, 24); ctx.fill(); stroke(7); ctx.stroke();
-      if (look.id === "finance-demon" && look.view!=="back") {
-        ctx.fillStyle="#fff4df"; ctx.beginPath(); ctx.moveTo(-28,neck+12); ctx.lineTo(0,hip-20); ctx.lineTo(28,neck+12); ctx.closePath(); ctx.fill();
-        ctx.fillStyle="#e8b750"; ctx.beginPath(); ctx.moveTo(0,neck+22); ctx.lineTo(-9,neck+42); ctx.lineTo(0,hip-33); ctx.lineTo(9,neck+42); ctx.closePath(); ctx.fill();
+      if (look.id === "finance-demon") {
+        ctx.fillStyle="#591c30";stroke(4);
+        for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*12,neck+14);ctx.lineTo(side*48,neck-30);ctx.lineTo(side*43,neck+7);ctx.lineTo(side*70,neck-8);ctx.lineTo(side*56,neck+40);ctx.lineTo(side*25,neck+60);ctx.closePath();ctx.fill();ctx.stroke();}
+        if(look.view!=="back"){
+          ctx.fillStyle="#e6ded2";ctx.beginPath();ctx.ellipse(0,neck+58,14,12,0,0,7);ctx.fill();ctx.stroke();ctx.fillRect(-8,neck+62,16,12);
+          ctx.fillStyle=OUT;for(const x of [-6,6]){ctx.beginPath();ctx.ellipse(x,neck+57,3.5,4.5,0,0,7);ctx.fill();}ctx.fillRect(-1,neck+65,2,3);
+        }
       }
       if (look.badge) { // fish-bone badge (the brand mark)
         ctx.save(); ctx.translate(14, neck + 70); ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; ctx.lineCap = "round";
