@@ -35,7 +35,7 @@
     worker: { shirt: "#ff8a3d", stripe: "#ffe066", pants: "#4a5568", shoes: "#6a4a2a", accessories: ["hat:hardhat"], off: 2.4 },
     teacher: { hair: "ponytail", hairColor: "#5a3a22", shirt: "#7aa7e8", accessories: ["glasses"], hold: { prop: "book", s: 0.55 }, off: 0.3 },
     angel: { hair: "curly", hairColor: "#f2c94c", shirt: "#fff", accessories: ["halo", "wings"], off: 1.3 },
-    "finance-demon": { skin:"#e75b50", shirt:"#202b43", pants:"#202b43", shoes:"#202b43", accessories:["horns:#e8b750","tail:#e75b50","tie:#e8b750","headset"], off:0.7 },
+    "finance-demon": { monster:true, skin:"#e75b50", shirt:"#202b43", pants:"#202b43", shoes:"#202b43", accessories:["horns:#e8b750","tail:#e75b50","tie:#e8b750"], off:0.7 },
     devil: { hair: "fringe", hairColor: "#7a1018", skin: "#f6b5ad", shirt: "red", accessories: ["horns", "tail"], off: 2.0 },
     "cat-lady": { hair: "curly", hairColor: "#b5651d", shirt: "#f0c36d", scarf: "#e07a5f", accessories: ["glasses"], hold: { prop: "cat", s: 0.5, dx: 8, dy: -6 }, off: 0.1 },
     thief: { shirt: "#fff", stripe: "#141414", pants: "#2b2b33", accessories: ["mask:thief", "hat:beanie:#2b2b33"], hold: { prop: "moneybag", s: 0.55 }, off: 2.7 },
@@ -228,6 +228,10 @@
       const head = g(root);
       const capHair = ["fringe", "bun", "bob", "long", "ponytail", "pigtails", "curly", "beard"].includes(c.hair);
       // behind the head
+      if(c.monster) for(const side of [-1,1]) {
+        path(head,`M ${side*75} -34 L ${side*142} -80 L ${side*113} 14 L ${side*80} 34 Z`,c.skin,OL());
+        path(head,`M ${side*99} -26 L ${side*128} -56 L ${side*109} 2 Z`,shade(c.skin,.68));
+      }
       if (ACC.horns) HATS.horns(head, accCol(ACC.horns, RED));
       if (c.hair === "bob") path(head, "M -100 -20 Q -114 70 -92 94 L 92 94 Q 114 70 100 -20 Z", hc, OL(3));
       if (c.hair === "long") path(head, "M -102 -24 Q -124 96 -104 180 Q 0 152 104 180 Q 124 96 102 -24 Z", hc, OL(3));
@@ -271,6 +275,18 @@
       face("sweat-smile", (f) => { const e = dots(f, 0, 1); brow(f, -40, -10, -16, -20); brow(f, 16, -20, 40, -10); arc(f, "M -17 38 Q 0 54 17 38"); path(f, "M 74 -34 Q 86 -12 74 -4 Q 62 -12 74 -34 Z", BLUE, OL(3.5)); return e; });
       face("wink", (f) => { ellipse(f, 26, 6, 5.5, 6.5, INK); arc(f, "M -38 8 Q -26 -4 -14 8", 5.5); brow(f, -38, -16, -16, -20); brow(f, 16, -17, 38, -16); arc(f, "M -17 30 Q 0 52 17 30", 5); blush(f); return null; });
       face("laugh", (f) => { arc(f, "M -38 12 Q -26 -6 -14 12", 5.5); arc(f, "M 14 12 Q 26 -6 38 12", 5.5); path(f, "M -24 28 Q 0 22 24 28 Q 22 66 0 68 Q -22 66 -24 28 Z", INK, OL(3.5)); ellipse(f, 0, 58, 12, 7, "#f2706a"); blush(f); return null; });
+      if(c.monster) {
+        face("sly",f=>{
+          const e=g(f);
+          for(const side of [-1,1]) {
+            path(e,`M ${side*13} 2 Q ${side*29} -7 ${side*47} -2 Q ${side*39} 20 ${side*18} 14 Z`,"#f6c657",OL(3));
+            ellipse(e,side*29,6,2.8,9,INK);
+          }
+          brow(f,-48,-20,-14,-12);brow(f,14,-29,47,-38);
+          path(f,"M -25 34 Q 5 48 37 25 Q 27 63 -7 55 Z",INK,OL(3));
+          return e;
+        });
+      }
       // talking mouth overlay (pose override talk:true): patches the drawn mouth and flaps open/closed
       const talkG = g(head, { display: "none" }); ellipse(talkG, 0, 40, 25, 19, c.skin); const talkM = ellipse(talkG, 0, 44, 11, 8, INK);
       if (ACC.mask && ACC.mask !== "thief" && ACC.mask !== "bandit") { const mc = accCol(ACC.mask, "#bfe6f2"); path(head, "M -66 12 Q 0 6 66 12 L 62 66 Q 0 96 -62 66 Z", mc, OL(4)); [24, 38, 52].forEach((y) => line(head, -50, y, 50, y - 4, shade(mc, 0.82), 3)); path(head, "M -66 14 L -96 26 M 66 14 L 96 26", "none", OL(3.5)); }
@@ -283,6 +299,8 @@
       if (ACC.hat) { const [type, col] = String(ACC.hat).split(":"); if (!HATS[type]) throw new Error(`stickman: no hat "${type}"`); const an = HATS[type](head, col || undefined); if (an) anims.push(an); }
       if (ACC.halo) { const an = HATS.halo(head, accCol(ACC.halo, YEL)); if (an) anims.push(an); }
 
+      const monsterFangs = g(head,{"data-monster":"fangs"});
+      if(c.monster) for(const x of [-12,14])path(monsterFangs,`M ${x-5} 36 L ${x+5} 36 L ${x} 48 Z`,"#fff8df",OL(1.5));
       const headset = g(head);
       if (ACC.headset) { path(headset,"M 83 -18 Q 114 38 35 43","none",OL(6)); rect(headset,24,34,27,17,INK,{rx:7}); }
       // The back view masks facial details and jacket front while preserving the silhouette/horns.
@@ -301,12 +319,13 @@
 
       const M = { root, head, held: null, x: 0, y: 0, s: 1, flip: 1, _face: "", off: c.off ?? 0.7, name: given.base || c.name || "", spec: c, _hx: 0, _hy: -355 };
       M.at = (x, y, s = 1, flip = 1) => { Object.assign(M, { x, y, s, flip }); return M; };
-      M.face = (name) => { if (!faces[name]) throw new Error(`stickman: no face "${name}"`); if (name !== M._face) { for (const kk in faces) show(faces[kk], kk === name); M._face = name; } return M; };
+      M.face = (name) => { if(c.monster&&name==="smirk")name="sly"; if (!faces[name]) throw new Error(`stickman: no face "${name}"`); if (name !== M._face) { for (const kk in faces) show(faces[kk], kk === name); M._face = name; } return M; };
       M.view = (view="front") => {
         if (!["front","three-quarter","back"].includes(view)) throw new Error("stickman: unknown view "+view);
         M._view=view; root.setAttribute("data-view",view);
         show(backHead,view==="back"); show(backBody,view==="back"); show(headset,view!=="back");
         for (const f of Object.values(faces)) f.setAttribute("transform",view==="three-quarter"?"translate(28 0) scale(.76 1)":"");
+        monsterFangs.setAttribute("transform",view==="three-quarter"?"translate(28 0) scale(.76 1)":"");
         talkG.setAttribute("transform",view==="three-quarter"?"translate(28 0) scale(.76 1)":"");
         return M;
       };
