@@ -11,6 +11,7 @@ services:
       PUBLIC_URL: http://localhost:8787
       DATA_DIR: /app/data
       BACKGROUND_JOBS_ENABLED: "false"
+      LOCAL_MANUAL_POSTS: "true"
       RENDER_ENABLED: "true"
       REMOTE_RENDER: "false"
       MOCK_CLAUDE_LOGIN: "0"

@@ -5,6 +5,7 @@
 //   GET  /health  status + build hash of the code on disk (used to spot an outdated container)
 // Listens on 127.0.0.1 only and needs the token in data/helper.token (shared with the container via ./data).
 import http from "node:http";
+import { relayVideo } from "./social-relay.js";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -73,7 +74,8 @@ http.createServer(async (req, res) => {
   try {
     const got = Buffer.from(String(req.headers["x-helper-token"] || "")), want = Buffer.from(TOKEN);
     if (got.length !== want.length || !crypto.timingSafeEqual(got, want)) return send(res, 401, { error: "bad helper token" });
-    if (req.method === "GET" && req.url === "/health") return send(res, 200, { ok: true, version: appVersion, build: sourceBuild(), voices: VOICES, claude: !!CLAUDE });
+    if (req.method === "GET" && req.url === "/health") return send(res, 200, { ok: true, version: appVersion, build: sourceBuild(), voices: VOICES, claude: !!CLAUDE, social_media_relay: true });
+    if (req.method === "POST" && req.url === "/social-media") return send(res, 200, await relayVideo(ROOT, (await readJson(req)).post_id));
     if (req.method === "POST" && req.url === "/tts") return send(res, 200, await tts(await readJson(req)), "audio/aiff");
     if (req.method === "POST" && req.url === "/claude") return send(res, 200, await claude(await readJson(req)));
     send(res, 404, { error: "not found" });

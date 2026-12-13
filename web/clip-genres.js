@@ -11,9 +11,12 @@ function rankCategories(){
  const key=li=>new URL(li.querySelector('a').href).pathname.split('/').pop();
  const videos=li=>Number(sidebarCounts[key(li)]?.videos??li.querySelector('a').dataset.videoCount??0);
  items.sort((a,b)=>videos(b)-videos(a)||key(a).localeCompare(key(b)));
- let visible=0;for(const li of items){menu.append(li);li.hidden=sidebarHidden.has(key(li))||key(li)==='uncategorized'||visible>=10;if(!li.hidden)visible++;}
+ let total=0;for(const li of items){menu.append(li);li.hidden=sidebarHidden.has(key(li))||key(li)==='uncategorized';if(!li.hidden)total+=Number(sidebarCounts[key(li)]?.channels??li.querySelector('a').dataset.channelCount??0);}
+ let badge=document.getElementById('channelTotal');
+ if(!badge){const link=document.querySelector('.sb-link[href="/studio"]');if(link){badge=document.createElement('span');badge.id='channelTotal';badge.className='sb-channel-count sb-total';link.append(badge);}}
+ if(badge){badge.textContent=String(total);badge.setAttribute('aria-label','รวม '+total+' ช่องในหมวดที่เลือก');}
 }
-const settings=document.createElement('dialog');settings.className='genre-dialog sidebar-category-dialog';settings.innerHTML='<form><h2>หมวดหมู่ที่แสดง</h2><p>เลือกหมวดที่ต้องการ แล้วแสดง 10 อันดับที่มีวิดีโอมากที่สุด</p><div class="sidebar-selection-actions"><button type="button" data-select-all>เลือกทั้งหมด</button><button type="button" data-deselect-all>ยกเลิกทั้งหมด</button></div><div class="sidebar-category-options"></div><p role="status" class="genre-error"></p><div class="genre-actions"><button type="button" data-cancel>ยกเลิก</button><button type="submit">บันทึก</button></div></form>';document.body.append(settings);
+const settings=document.createElement('dialog');settings.className='genre-dialog sidebar-category-dialog';settings.innerHTML='<form><h2>หมวดหมู่ที่แสดง</h2><p>แสดงทุกหมวดที่เลือก เรียงตามจำนวนวิดีโอจากมากไปน้อย</p><div class="sidebar-selection-actions"><button type="button" data-select-all>เลือกทั้งหมด</button><button type="button" data-deselect-all>ยกเลิกทั้งหมด</button></div><div class="sidebar-category-options"></div><p role="status" class="genre-error"></p><div class="genre-actions"><button type="button" data-cancel>ยกเลิก</button><button type="submit">บันทึก</button></div></form>';document.body.append(settings);
 const options=settings.querySelector('.sidebar-category-options');
 document.getElementById('sidebarCategorySettings')?.addEventListener('click',async()=>{
  await refresh();options.replaceChildren();
@@ -37,7 +40,7 @@ function badge(link,count,clips){link.dataset.channelCount=String(count);if(clip
 async function refresh(){if(!menu)return;try{const [genreResponse,socialResponse]=await Promise.all([fetch('/api/clip-genres'),fetch('/api/social')]);if(!genreResponse.ok||!socialResponse.ok)return;const {genres=[],preferences=[],sidebar_hidden=[],counts={}}=await genreResponse.json(),social=await socialResponse.json();const channels=social.channels||[];sidebarHidden=new Set(sidebar_hidden);sidebarCounts=counts;
  for(const old of menu.querySelectorAll('[data-custom-genre]'))if(!genres.some(g=>g.id===old.dataset.customGenre))old.closest('li').remove();
  for(const link of menu.querySelectorAll('a:not([data-custom-genre]):not([data-skill])')){const kind=new URL(link.href).pathname.split('/').pop();const pref=preferences.find(p=>p.type===kind);if(pref?.hidden){link.closest('li').remove();continue;}if(pref?.name)link.firstChild.textContent=pref.name;badge(link,counts[kind]?.channels??groupAccounts(channels.filter(c=>!c.genre_id&&matchesType(c,kind)),social.groups||[]).length,counts[kind]?.clips);if(genreId)link.removeAttribute('data-active');}
- {const total=Object.entries(counts).reduce((n,[,x])=>n+(x?.channels||0),0);let t=document.getElementById('channelTotal');if(!t){const label=document.querySelector('.sb-link[href="/studio"]');if(label){t=document.createElement('span');t.id='channelTotal';t.className='sb-channel-count sb-total';label.append(t);}}if(t){t.textContent=String(total);t.setAttribute('aria-label','รวม '+total+' ช่อง');}}
+
  for(const g of genres){let link=[...menu.querySelectorAll('[data-custom-genre]')].find(a=>a.dataset.customGenre===g.id);if(!link){const li=document.createElement('li');link=document.createElement('a');link.dataset.customGenre=g.id;link.textContent=g.name;link.href='/category/'+encodeURIComponent(g.id);li.append(link);menu.append(li);}link.firstChild.textContent=g.name;if(g.id===genreId)link.dataset.active='true';badge(link,counts[g.id]?.channels??groupAccounts(channels.filter(c=>c.genre_id===g.id),social.groups||[]).length,counts[g.id]?.clips);}
  rankCategories();
  }catch{/* Keep the built-in navigation usable while offline. */}}
