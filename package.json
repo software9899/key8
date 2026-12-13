@@ -22,7 +22,9 @@
     "skill-worker": "node worker/skill-runner.js",
     "skills:catalog": "node scripts/build-skill-catalog.mjs",
     "local:up": "zsh mac/local-up.sh",
-    "local:down": "zsh mac/local-down.sh"
+    "local:down": "zsh mac/local-down.sh",
+    "optimizer": "node scripts/stock-optimizer.mjs",
+    "test:optimizer": "node --test test/optimizer.test.js"
   },
   "keywords": [],
   "author": "",

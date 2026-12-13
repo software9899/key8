@@ -35,6 +35,7 @@ import * as suggestions from "./social/suggestions.js";
 import * as automation from "./automation/engine.js";
 import { dailyBackup } from "./automation/store.js";
 import * as automationMetrics from "./automation/metrics.js";
+import * as stockOptimizer from './optimizer/index.js';
 import { mount as mountAutomation } from "./automation/routes.js";
 import * as news from "./news/engine.js";
 import * as businessTeam from "./business-team.js";
@@ -54,6 +55,8 @@ const backgroundJobsEnabled=process.env.BACKGROUND_JOBS_ENABLED!=='false';
 const localManualPosts=process.env.LOCAL_MANUAL_POSTS==='true'&&!backgroundJobsEnabled;
 if(backgroundJobsEnabled||localManualPosts)social.start({localManualOnly:localManualPosts});
 if(backgroundJobsEnabled)automation.recover();
+setInterval(()=>stockOptimizer.tick().catch(()=>console.error('Stock optimizer scheduler failed')),60000).unref();
+if(!backgroundJobsEnabled)setInterval(()=>automation.tick({stockOnly:true}).catch(()=>console.error('Stock production tick failed')),15000).unref();
 ownerChatgpt.refresh().catch(()=>{});
 try{dailyBackup();}catch(e){console.error('Automation backup:',e.message);}
 setInterval(()=>{try{dailyBackup();}catch(e){console.error('Automation backup:',e.message);}},3600000).unref();

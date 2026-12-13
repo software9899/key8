@@ -1,6 +1,7 @@
 import {assertNewsPublish} from '../news/provenance.js';
 import {publicationTargets,queueNewsTargets,newsPublicationState} from './news-publication.js';
 import {projectUsage} from '../usage.js';
+import {dashboard as stockOverview} from './dashboard.js';
 import {CONTENT_TYPES,isMusic,channelContent,validateContent} from '../content.js';
 import {compose as composeMusic,sceneScript,validatePlan} from '../music/plan.js';
 import fs from 'node:fs';
@@ -61,23 +62,50 @@ function event(user,channel,type,detail={}){return store.put('events',{id:store.
 export function globalState(user){return store.get('owner_settings',user.id)||{id:user.id,owner:user.id,stopped:false};}
 export function stopAll(user,stopped){store.put('owner_settings',{...globalState(user),stopped:!!stopped,updated:Date.now()});if(stopped){for(const s of store.list('settings',user.id))store.put('settings',{...s,enabled:false});for(const p of db.list('social_posts',p=>p.owner===user.id&&p.state==='queued'))db.put('social_posts',{...p,state:'held',hold_reason:'เจ้าของกดหยุดทั้งหมด'});for(const c of db.list('social_channels',c=>c.owner===user.id&&c.automation?.enabled))db.put('social_channels',{...c,automation:{...c.automation,enabled:false}});for(const c of db.list('social_campaigns',c=>c.owner===user.id&&c.state==='active'))db.put('social_campaigns',{...c,state:'paused',reason:'เจ้าของกดหยุดทั้งหมด'});}event(user,null,stopped?'emergency_stop':'stop_released');return globalState(user);}
 function dayKey(t=Date.now()){return new Date(t+7*3600e3).toISOString().slice(0,10);}
-function reserve(user,c,s,amount,kind,run){const entries=store.list('costs',user.id).filter(e=>e.day===dayKey());const value=e=>e.actual??e.reserved;must(entries.filter(e=>e.channel===c.id).reduce((n,e)=>n+value(e),0)+amount<=s.daily_budget,'ถึงงบสำรองรายวันของช่อง');must(entries.reduce((n,e)=>n+value(e),0)+amount<=(globalState(user).daily_budget||s.owner_daily_budget),'ถึงงบสำรองรวมรายวัน');return store.put('costs',{id:store.id('cost'),owner:user.id,channel:c.id,run,day:dayKey(),reserved:amount,actual:null,kind,created:Date.now()});}
+function reserve(user,c,s,amount,kind,run){const entries=store.list('costs',user.id).filter(e=>e.day===dayKey());const value=e=>e.actual??e.reserved;must(entries.filter(e=>e.channel===c.id).reduce((n,e)=>n+value(e),0)+amount<=s.daily_budget,'ถึงงบสำรองรายวันของช่อง');must(entries.reduce((n,e)=>n+value(e),0)+amount<=Math.min(globalState(user).daily_budget||s.owner_daily_budget,s.optimizer_owner_limit??Infinity),'ถึงงบสำรองรวมรายวัน');return store.put('costs',{id:store.id('cost'),owner:user.id,channel:c.id,run,day:dayKey(),reserved:amount,actual:null,kind,created:Date.now()});}
 export function cost(user,id,amount){const c=store.get('costs',id);must(c?.owner===user.id,'ไม่พบต้นทุน',404);must(Number.isFinite(Number(amount))&&Number(amount)>=0,'ต้นทุนไม่ถูกต้อง');return store.put('costs',{...c,actual:Number(amount)});}
 const normalize=s=>String(s).normalize('NFC').toLowerCase().replace(/[\s\p{P}\p{S}]/gu,'');
 function similar(a,b){a=normalize(a);b=normalize(b);if(a===b)return true;const grams=s=>new Set(Array.from({length:Math.max(0,s.length-2)},(_,i)=>s.slice(i,i+3)));const x=grams(a),y=grams(b);return x.size&&y.size?[...x].filter(v=>y.has(v)).length/new Set([...x,...y]).size>.7:false;}
-export async function prepare(user,id,b={}){if(store.get('business_channel_policy',user.id)?.pause_unready){const channel=channelOf(user,id);must(channel.credentials&&channel.token?.valid===true&&channel.token?.source==='platform'&&(!channel.token.expires_at||channel.token.expires_at>Date.now()),'พักผลิตอัตโนมัติ: ช่องยังไม่พร้อมเผยแพร่',409);}
- const c=channelOf(user,id),s=settings(user,id);must(!globalState(user).stopped,'ระบบถูกหยุดทั้งหมด');const count=Number(b.count||1);must(Number.isInteger(count)&&count>=1&&count<=14,'สร้างได้ 1–14 คลิปต่อชุด');
+function assertStockCapacity(user,id,count){
+ const s=settings(user,id);must(s.enabled&&['prepare','review'].includes(s.mode),'ช่องต้องเปิดใช้และอยู่ในโหมดเตรียมหรือตรวจ',409);
+ must(!isMusic(s.content_type),'โหมดประหยัดสต็อกยังไม่รองรับเพลง',409);
+ const runs=store.list('runs',user.id).filter(r=>r.channel===id),today=runs.filter(r=>dayKey(r.created)===dayKey()).length;
+ must(today+count<=s.daily_clips,'ถึงจำนวนคลิปรายวัน',409);
+ const c=stockOverview(user,Number(dayKey().slice(0,4))).channels.find(c=>c.id===id);
+ const open=runs.filter(r=>!['published','cancelled','failed'].includes(r.state)).length;
+ must(Math.max(c.stock+c.in_production,open)+count<=s.buffer,'สต็อกและงานที่กำลังผลิตเต็ม buffer แล้ว',409);
+ return s;
+}
+export async function prepareStock(user,id,b){
+ ownerOnly(user);channelOf(user,id);must(Number.isInteger(b.count)&&b.count>=1&&b.count<=14,'สร้างได้ 1–14 คลิปต่อชุด');
+ must(b.optimizerDay===dayKey(),'วันงบไม่ตรงกับรอบผลิต',409);
+ must(['kit','reuse'].includes(b.visualMode),'โหมดภาพสต็อกไม่ถูกต้อง');
+ must(Number.isFinite(b.maxReservation)&&b.maxReservation>0&&Number.isFinite(b.ownerCostCeiling),'ต้องกำหนดเพดานงบ');
+ const key=user.id+'_'+id+'_'+b.optimizerDay;
+ const completed=store.get('optimizer_channel_requests',key);if(completed?.state==='completed')return completed.runs.map(id=>store.get('runs',id)).filter(Boolean);
+ assertStockCapacity(user,id,b.count);
+ const prior=store.transaction(()=>{const old=store.get('optimizer_channel_requests',key);if(old)return old;store.put('optimizer_channel_requests',{id:key,owner:user.id,state:'started',created:Date.now()});return null;});
+ if(prior){must(prior.state==='completed','รอบนี้เคยเริ่มผลิตแล้ว ตรวจผลก่อน ห้ามส่งซ้ำอัตโนมัติ',409);return prior.runs.map(id=>store.get('runs',id)).filter(Boolean);}
+ try{const runs=await prepare(user,id,b,{stockOnly:true});store.put('optimizer_channel_requests',{id:key,owner:user.id,state:'completed',runs:runs.map(r=>r.id),created:Date.now()});return runs;}
+ catch(e){store.put('optimizer_channel_requests',{id:key,owner:user.id,state:'needs_attention',created:Date.now()});throw e;}
+}
+export async function prepare(user,id,b={}, {stockOnly=false}={}){if(store.get('business_channel_policy',user.id)?.pause_unready){const channel=channelOf(user,id);must(channel.credentials&&channel.token?.valid===true&&channel.token?.source==='platform'&&(!channel.token.expires_at||channel.token.expires_at>Date.now()),'พักผลิตอัตโนมัติ: ช่องยังไม่พร้อมเผยแพร่',409);}
+ const c=channelOf(user,id),s={...settings(user,id)};
+ if(stockOnly){const used=store.list('costs',user.id).filter(e=>e.day===dayKey()&&e.channel===id).reduce((n,e)=>n+(e.actual??e.reserved),0);Object.assign(s,{mode:'prepare',art:false,visual_style:s.content_type==='chat'?'chat':'stickman',daily_budget:Math.min(s.daily_budget,used+b.maxReservation),optimizer_owner_limit:b.ownerCostCeiling});}
+ must(!globalState(user).stopped,'ระบบถูกหยุดทั้งหมด');const count=Number(b.count||1);must(Number.isInteger(count)&&count>=1&&count<=14,'สร้างได้ 1–14 คลิปต่อชุด');
  const open=store.list('runs',user.id).filter(r=>r.channel===id&&!['published','cancelled','failed'].includes(r.state));must(open.length+count<=14,'คิวช่องนี้เต็ม 14 คลิป');
  let topics=Array.isArray(b.topics)?b.topics.map(t=>String(t).trim()).filter(Boolean).slice(0,count):[];
  const existing=store.list('runs',user.id).filter(r=>r.channel===id).map(r=>r.topic);
  if(!topics.length){must(canAskClaude(user),'ตั้งค่า AI สำหรับเขียนบทก่อน');store.transaction(()=>reserve(user,c,s,Math.max(1,s.reserve_per_clip*.1),'topic_planning',null));const r=await suggestTopics({count,theme:[c.niche,c.audience,s.goal,...s.pillars].filter(Boolean).join(' ').slice(0,500),avoid:existing.slice(-40),format:s.content_type,context:JSON.stringify({goal:s.goal,pillars:s.pillars,audience:c.audience,forbidden:s.forbidden,recent_observations:learning.analysis(c,s).topics.slice(0,5),instruction:'Explore adjacent questions that fit the same audience; do not repeat topics or treat views as proof of causation.'}),seconds:s.seconds,user});topics=r.topics.map(t=>t.topic);}
  must(topics.length,'ไม่มีหัวข้อ');const unique=[];for(const t of topics){must(t.length<=200,'หัวข้อยาวเกิน 200 ตัวอักษร');if(![...existing,...unique].some(e=>similar(t,e)))unique.push(t);}must(unique.length,'หัวข้อซ้ำหรือใกล้เคียงกับงานเดิมทั้งหมด');
  return store.transaction(()=>{
-  must(!globalState(user).stopped,'ระบบถูกหยุดระหว่างคิดหัวข้อ');const runs=store.list('runs',user.id).filter(r=>r.channel===id);must(runs.filter(r=>!['published','cancelled','failed'].includes(r.state)).length+unique.length<=14,'คิวเต็ม');
+  must(!globalState(user).stopped,'ระบบถูกหยุดระหว่างคิดหัวข้อ');if(stockOnly){if(b.optimizerConfigVersion!==undefined){const cfg=store.get('optimizer_settings',user.id);must(cfg&&!cfg.dryRun&&cfg.updated===b.optimizerConfigVersion,'เจ้าของเปลี่ยนค่าหรือหยุดเติมคิวระหว่างคิดหัวข้อ',409);}
+  const latest=assertStockCapacity(user,id,unique.length);s.daily_budget=Math.min(s.daily_budget,latest.daily_budget);must(b.optimizerDay===dayKey()&&latest.reserve_per_clip===s.reserve_per_clip,'งบหรือวันผลิตเปลี่ยนระหว่างคิดหัวข้อ',409);}
+  const runs=store.list('runs',user.id).filter(r=>r.channel===id);must(runs.filter(r=>!['published','cancelled','failed'].includes(r.state)).length+unique.length<=14,'คิวเต็ม');
   const occupied=db.list('social_posts',p=>p.channel===id&&!['failed','cancelled'].includes(p.state)).map(p=>p.scheduled_at).concat(runs.filter(r=>r.state!=='cancelled').map(r=>r.publish_at));
   // News clips (b.news) use their own posting profile (audience peak times) and must go out before b.window_end; extra topics are dropped.
   const out=[];for(const topic of unique.filter(t=>!runs.some(r=>similar(t,r.topic)))){const publish_at=nextSlot(b.posting||c.posting,occupied);if(b.window_end&&(!publish_at||publish_at>b.window_end))break;must(publish_at,'ไม่มีเวลาว่างในตาราง');const runId=store.id('run'),recipe=learning.choose(c,s,runs.length+out.length);occupied.push(publish_at);reserve(user,c,s,s.reserve_per_clip,b.news?'news_clip':'clip',runId);
-   out.push(store.put('runs',{id:runId,owner:user.id,channel:id,topic,content_type:s.content_type,visual_style:s.visual_style,recipe:recipe.id,recipe_snapshot:recipe,settings_snapshot:{...s},state:'queued',created:Date.now(),publish_at,attempts:0,art_attempted:false,quality:null,...(b.news?{news:{...b.news,angle:String(b.angles?.[topic]||'').slice(0,500)},news_posting:b.posting||null,window_end:b.window_end||null}:{})}));}
+   out.push(store.put('runs',{id:runId,owner:user.id,channel:id,topic,content_type:s.content_type,visual_style:s.visual_style,recipe:recipe.id,recipe_snapshot:recipe,settings_snapshot:{...s},...(stockOnly?{stock_only:true,optimizer_day:b.optimizerDay,economy_visual_mode:b.visualMode}:{}),state:'queued',created:Date.now(),publish_at,attempts:0,art_attempted:false,quality:null,...(b.news?{news:{...b.news,angle:String(b.angles?.[topic]||'').slice(0,500)},news_posting:b.posting||null,window_end:b.window_end||null}:{})}));}
   return out;
  });
 }
@@ -113,15 +141,15 @@ export function action(user,id,command,b={}){let r=runOf(user,id);if(command==='
  else throw error('คำสั่งไม่ถูกต้อง');store.put('runs',r);event(user,r.channel,command,{run:id});return {id:r.id,state:r.state};}
 export function preview(user,id){const r=runOf(user,id);must(r.file&&fs.existsSync(r.file),'ยังไม่มีไฟล์',404);return r.file;}
 let busy=false;
-export async function tick(){if(busy)return;busy=true;try{
- const now=Date.now();for(const r of store.list('runs')){
+export async function tick({stockOnly=false}={}){if(busy)return;busy=true;try{
+ const now=Date.now();for(const r of store.list('runs').filter(r=>!stockOnly||r.stock_only)){
   if(['rendering','uploading'].includes(r.state)&&r.lease_until<now)store.put('runs',{...r,state:!isMusic(r.content_type)&&(r.render_attempts||0)<3?'render_queued':'needs_review',worker:null,lease_until:0,error:'Worker ขาดการติดต่อ'});
   if(r.state==='drafting'&&now-(r.draft_started||r.created)>20*60e3)store.put('runs',{...r,state:'needs_review',error:'ขั้นเขียนบทหยุดกลางทาง ตรวจบทก่อนลองใหม่'});
  }
- const candidates=store.list('runs').filter(r=>['queued','checking','ready','scheduled'].includes(r.state)&&!globalState({id:r.owner}).stopped).sort((a,b)=>(a.last_checked||0)-(b.last_checked||0));const r=candidates[0];if(r){store.put('runs',{...r,last_checked:now});await advance({...r,last_checked:now});}
- await replenish();
+ const candidates=store.list('runs').filter(r=>(!stockOnly||r.stock_only)&&['queued','checking','ready','scheduled'].includes(r.state)&&!globalState({id:r.owner}).stopped).sort((a,b)=>(a.last_checked||0)-(b.last_checked||0));const r=candidates[0];if(r){store.put('runs',{...r,last_checked:now});await advance({...r,last_checked:now});}
+ if(!stockOnly)await replenish();
  }finally{busy=false;}}
-async function advance(r){const user=db.get('users',r.owner),channel=db.get('social_channels',r.channel);if(!user||!channel)return;const s=settings(user,r.channel);
+async function advance(r){const user=db.get('users',r.owner),channel=db.get('social_channels',r.channel);if(!user||!channel)return;const s={...settings(user,r.channel),...(r.stock_only?{mode:'prepare',art:false}: {})};
  try{
  if(r.state==='queued'){
   if(!canAskClaude(user))throw Error('AI ยังไม่พร้อม');
@@ -136,16 +164,17 @@ async function advance(r){const user=db.get('users',r.owner),channel=db.get('soc
    svc.setScript(user,project,script);q=scriptQuality(script,s);store.put('runs',{...store.get('runs',r.id),script_quality:q});if(q.passed)break;
   }
   if(!q?.passed)throw Error('บทไม่ผ่าน: '+q?.issues.join('; '));
-  if((s.art||['illustration','kids'].includes(r.visual_style))&&r.visual_style!=='chat'&&!store.get('runs',r.id).art_attempted){store.put('runs',{...store.get('runs',r.id),art_attempted:true});try{const art=await svc.drawArt(user,project,{});if(['illustration','kids'].includes(r.visual_style))must(!art.missing.length,'ภาพประกอบบางฉากยังไม่สำเร็จ');}catch(e){if(['illustration','kids'].includes(r.visual_style))throw e;event(user,r.channel,'art_fallback',{run:r.id});}}
+  if(r.stock_only&&r.economy_visual_mode==='reuse'){const projectRecord=db.get('projects',project),pictures=db.list('projects',p=>p.owner===user.id&&p.id!==project&&p.script).flatMap(p=>p.script.shots).filter(sh=>sh.art&&sh.chip);for(const shot of projectRecord.script.shots){const match=pictures.find(sh=>normalize(sh.chip)===normalize(shot.chip)&&normalize(shot.chip).length>2);if(match)shot.art=match.art;}db.put('projects',projectRecord);}
+  if(!r.stock_only&&(s.art||['illustration','kids'].includes(r.visual_style))&&r.visual_style!=='chat'&&!store.get('runs',r.id).art_attempted){store.put('runs',{...store.get('runs',r.id),art_attempted:true});try{const art=await svc.drawArt(user,project,{});if(['illustration','kids'].includes(r.visual_style))must(!art.missing.length,'ภาพประกอบบางฉากยังไม่สำเร็จ');}catch(e){if(['illustration','kids'].includes(r.visual_style))throw e;event(user,r.channel,'art_fallback',{run:r.id});}}
   const live=store.get('runs',r.id);if(live.state==='cancelled')return;store.put('runs',{...live,state:'render_queued',error:null});
  }else if(r.state==='checking'){
   const q=await mediaQuality(r.file,r.duration),t=timelineQuality(r.timeline,r.duration,{allowEmpty:isMusic(r.content_type)});q.passed=q.passed&&t.passed;q.issues.push(...t.issues);
   // Technical checks cannot certify factual accuracy or natural speech. Sensitive channels always require review.
-  const review=isMusic(r.content_type)||s.mode!=='auto'||(['finance','health'].includes(channel.category)||channel.editorial_style==='news')||!q.passed;
+  const review=r.stock_only||isMusic(r.content_type)||s.mode!=='auto'||(['finance','health'].includes(channel.category)||channel.editorial_style==='news')||!q.passed;
   if(q.passed)await saveHistory(r);
   const live=store.get('runs',r.id);if(live.state==='cancelled')return;store.put('runs',{...live,quality:q,state:review?'needs_review':'ready',error:q.issues.join('; ')||null});
  }else if(r.state==='ready'){
-  if(s.mode==='prepare'&&!r.approved)return;
+  if((r.stock_only||s.mode==='prepare')&&!r.approved)return;
   if(globalState(user).stopped)return;
   if(r.news?.publish_channels?.length){const asset=ensureAsset(r);const posts=queueNewsTargets(user,r,asset,s);store.put('runs',{...store.get('runs',r.id),state:'scheduled',post:posts[0].id,posts:posts.map(p=>p.id)});return;}
   if(r.post){const existing=db.get('social_posts',r.post);if(existing&&!['cancelled'].includes(existing.state)){store.put('runs',{...r,state:'scheduled'});return;}throw Error('โพสต์เดิมยกเลิกแล้ว ต้องสร้างงานใหม่หากต้องการเผยแพร่');}
