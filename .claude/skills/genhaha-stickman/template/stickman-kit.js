@@ -35,7 +35,7 @@
     worker: { shirt: "#ff8a3d", stripe: "#ffe066", pants: "#4a5568", shoes: "#6a4a2a", accessories: ["hat:hardhat"], off: 2.4 },
     teacher: { hair: "ponytail", hairColor: "#5a3a22", shirt: "#7aa7e8", accessories: ["glasses"], hold: { prop: "book", s: 0.55 }, off: 0.3 },
     angel: { hair: "curly", hairColor: "#f2c94c", shirt: "#fff", accessories: ["halo", "wings"], off: 1.3 },
-    "finance-demon": { monster:true, skin:"#e75b50", shirt:"#202b43", pants:"#202b43", shoes:"#202b43", accessories:["horns:#e8b750","tail:#e75b50","tie:#e8b750"], off:0.7 },
+    "finance-demon": { monster:true, skin:"#e75b50", shirt:"#211b29", pants:"#211b29", shoes:"#211b29", accessories:["horns:#e8b750","tail:#e75b50","cape:#591c30"], off:0.7 },
     devil: { hair: "fringe", hairColor: "#7a1018", skin: "#f6b5ad", shirt: "red", accessories: ["horns", "tail"], off: 2.0 },
     "cat-lady": { hair: "curly", hairColor: "#b5651d", shirt: "#f0c36d", scarf: "#e07a5f", accessories: ["glasses"], hold: { prop: "cat", s: 0.5, dx: 8, dy: -6 }, off: 0.1 },
     thief: { shirt: "#fff", stripe: "#141414", pants: "#2b2b33", accessories: ["mask:thief", "hat:beanie:#2b2b33"], hold: { prop: "moneybag", s: 0.55 }, off: 2.7 },
@@ -220,6 +220,17 @@
       }
       if (c.coat) { const cf = c.coat === true ? "#fff" : c.coat; rect(body, -sh - 8, -262, 2 * sh + 16, 178, cf, OL(LW, { rx: 10 })); path(body, "M -17 -262 L 0 -218 L 17 -262 Z", shirtFill === "#fff" ? "#dfe8ee" : shirtFill, OL(3.5)); line(body, 0, -218, 0, -86, INK, 3.5); rect(body, -sh + 2, -170, 24, 26, cf, OL(3.5, { rx: 4 })); rect(body, sh - 26, -170, 24, 26, cf, OL(3.5, { rx: 4 })); }
       if (ACC.apron) { const ac = accCol(ACC.apron, "#e8553f"); path(body, "M -28 -240 L 28 -240 L 40 -112 L -40 -112 Z", ac, OL(4.5)); path(body, "M -28 -240 L -34 -262 M 28 -240 L 34 -262", "none", OL(4)); rect(body, -20, -176, 40, 26, shade(ac, 0.85), OL(3.5, { rx: 5 })); }
+      if(c.monster) {
+        const armor=g(body,{"data-monster":"armor"});
+        for(const side of [-1,1])path(armor,`M ${side*12} -255 L ${side*55} -301 L ${side*48} -260 L ${side*80} -280 L ${side*65} -233 L ${side*30} -211 Z`,"#591c30",OL(4));
+        path(armor,"M 0 -251 L 0 -147","none",OL(3,{stroke:"#a93444"}));
+        const badge=g(body,{"data-monster":"skull"});
+        ellipse(badge,0,-220,15,13,"#e6ded2",OL(2));
+        rect(badge,-9,-215,18,14,"#e6ded2",{rx:2});
+        for(const x of [-6,6])ellipse(badge,x,-221,4,5,INK);
+        path(badge,"M -3 -212 L 0 -216 L 3 -212 Z",INK);
+        for(const x of [-4,3])line(badge,x,-207,x,-201,INK,2);
+      }
       if (ACC.tie) { const tc = accCol(ACC.tie, RED); path(body, "M -9 -258 L 9 -258 L 7 -246 L 15 -184 L 0 -166 L -15 -184 L -7 -246 Z", tc, OL(3.5)); path(body, "M -7 -250 L 7 -250", "none", OL(3.5, { stroke: shade(tc, 0.7) })); }
       if (ACC.badge) { rect(body, -sh + 10, -226, 26, 34, "#fff", OL(3.5, { rx: 4 })); rect(body, -sh + 10, -226, 26, 11, ACC.badge === true ? "#e8553f" : ACC.badge, OL(3.5, { rx: 3 })); line(body, -sh + 16, -200, -sh + 30, -200, "#9a9a9a", 3); line(body, -sh + 16, -210, -sh + 30, -210, "#9a9a9a", 3); }
       if (ACC.stethoscope) { path(body, "M -28 -260 Q -34 -186 0 -172 Q 34 -186 28 -260", "none", OL(8)); path(body, "M -28 -260 Q -34 -186 0 -172 Q 34 -186 28 -260", "none", { stroke: "#7c8793", "stroke-width": 3.5, "stroke-linecap": "round" }); circle(body, 0, -164, 11, "#cfd6dd", OL(4)); }
