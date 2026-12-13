@@ -13,7 +13,7 @@ export async function produceMedia(task,dir,{signal,onProgress,voiceGenerator=ge
   const script=structuredClone(task.script);for(const sh of script.shots)for(const line of sh.lines){let say=line.say||line.t;for(const pair of task.pronunciations||[])say=say.split(pair.from).join(pair.to);line.say=say;}
   voice=await voiceGenerator(script,{lang:task.language||'th',speed:1,maxSeconds:600,dir,onProgress});
   if(voice.total>task.seconds*1.2)throw Object.assign(Error('บทพากย์ยาวเกินแผน 20% กรุณาย่อบทใน Studio แล้วลองใหม่'),{permanent:true});
-  data={visual_style:task.visual_style||'stickman',captions:task.captions!==false,script:{title:voice.script.title,shots:voice.script.shots.map(s=>({...s,speakers:s.lines.map(l=>l.speaker||''),lines:s.lines.map(l=>l.t)}))},timeline:voice.timeline,total:voice.total};
+  data={presenter:task.presenter||null,visual_style:task.visual_style||'stickman',captions:task.captions!==false,script:{title:voice.script.title,shots:voice.script.shots.map(s=>({...s,speakers:s.lines.map(l=>l.speaker||''),lines:s.lines.map(l=>l.t)}))},timeline:voice.timeline,total:voice.total};
  }
  if(signal?.aborted)throw Error('Lease was cancelled');return {voice,data};
 }

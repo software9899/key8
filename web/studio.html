@@ -107,15 +107,6 @@ dialog.aiDlg::backdrop{background:rgba(20,24,41,.45)}
     <button class="btn" id="studioGptLogin" type="button">Login ChatGPT</button>
   </header>
 
-  <nav class="step studio-shortcuts" aria-label="รายงานทีมและความพร้อมช่อง">
-    <h2>ติดตามทีมและตรวจช่องก่อนสร้างคลิป</h2>
-    <p class="small">ดูรายงานทีม AI งานที่ต้องแก้ และความพร้อมของช่องที่จะเผยแพร่</p>
-    <div class="row">
-      <a class="btn" href="/dashboard/team">รายงานทีม AI</a>
-      <a class="btn ghost" href="/dashboard/priorities">ปัญหาและงานที่ต้องทำ</a>
-      <a class="btn ghost" href="/dashboard/priorities#channelActions">ตรวจความพร้อมช่อง</a>
-    </div>
-  </nav>
 
   <p id="studioGptStatus" class="small" role="status" aria-live="polite">เชื่อมบัญชี ChatGPT ของเจ้าของ เพื่อใช้เขียนบทและสร้างภาพ</p>
   <dialog id="aiDlg" class="aiDlg" aria-labelledby="aiDlgTitle" aria-describedby="aiDlgSub">
@@ -308,7 +299,7 @@ let customDraw=null,previewVersion=0;
 async function loadPreview(){const version=++previewVersion,snapshot=data;customDraw=null;if(!snapshot)return;snapshot.visual_style=$("studioVisual").value;await KangKit.loadArt(snapshot);const draw=['illustration','kids'].includes(snapshot.visual_style)?await IllustrationKit.make($("cv"),snapshot):snapshot.visual_style==='chat'?ChatKit.make($("cv"),snapshot):null;if(version===previewVersion)customDraw=draw;}
 $("studioVisual").onchange=async()=>{try{if(project)await api('PUT',`/api/projects/${project}/presentation`,{style:$("studioVisual").value});renderEditor();visualsChanged();}catch(e){say('s1Status',e.message,'err');}};
 let KEY = ""; try { KEY = localStorage.getItem("kang-key") || ""; } catch {}
-let project = null, script = null, data = null, voiced = false, len = 60, lang = "th";
+let presenter = null, project = null, script = null, data = null, voiced = false, len = 60, lang = "th";
 let playing = false, T = 0, last = 0;
 
 const DEMO = {"title":"ทำไมเราชอบผัดวันประกันพรุ่ง","shots":[
@@ -354,12 +345,12 @@ function estimate() {
   if (!script || !script.shots.length) { data = null; return; }
   let t = 0.3; const timeline = [];
   const shots = script.shots.map((sh, si) => { const start = t; sh.lines.forEach((ln, li) => { const d = Math.max(1.6, plain(ln).length / 12.5 + 0.35); timeline.push({ si, li, text: ln, start: t, end: t + d }); t += d; }); return { ...sh, start, end: t }; });
-  data = { script: { title: script.title, shots }, timeline, total: t + 0.6 };
+  data = { presenter, script: { title: script.title, shots }, timeline, total: t + 0.6 };
   loadPreview();
 }
 function fromVoice(v) {
   const shots = script.shots.map((sh, si) => { const ls = v.timeline.filter((x) => x.si === si); return { ...sh, start: ls[0].start, end: ls[ls.length - 1].end }; });
-  data = { script: { title: script.title, shots }, timeline: v.timeline, total: v.duration };
+  data = { presenter, script: { title: script.title, shots }, timeline: v.timeline, total: v.duration };
   loadPreview();
 }
 // Pictures, colours, poses and labels do not change timing: update the preview but keep the voice.
@@ -439,7 +430,7 @@ $("artBtn").onclick = () => drawArt();
 /* ---------- step 1 ---------- */
 document.querySelectorAll("#lenSeg button").forEach((b) => b.onclick = () => { len = +b.dataset.len; document.querySelectorAll("#lenSeg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); });
 document.querySelectorAll("#langSeg button").forEach((b) => b.onclick = () => { lang = b.dataset.lang; document.querySelectorAll("#langSeg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); });
-async function newProject(title) { const r = await api("POST", "/api/projects", { title, style: $("studioVisual").value, language: lang, channel: $("targetChannel").value || undefined }); project = r.project_id; }
+async function newProject(title) { const r = await api("POST", "/api/projects", { title, style: $("studioVisual").value, language: lang, channel: $("targetChannel").value || undefined }); project = r.project_id; presenter = r.presenter || null; }
 $("genBtn").onclick = async () => {
   if (OWNER && !OWNER.ready) return openAI("เชื่อมต่อ Claude ของคุณก่อนเขียนบท");
   if (!SERVER_AI) return writeWithClaude();
@@ -480,7 +471,7 @@ $("voiceBtn").onclick = async () => {
     if (task.state === "error") throw new Error(task.error);
     if (project !== voiceProject) throw new Error("เปลี่ยนโปรเจกต์แล้ว กรุณาเปิดโปรเจกต์ที่สร้างเสียงอีกครั้ง");
     const v = task.result;
-    const p = await api("GET", `/api/projects/${project}`);
+    const p = await api("GET", `/api/projects/${project}`); presenter = p.presenter || null;
     fromVoice({ timeline: p.voice.timeline, duration: p.voice.duration });
     const audio = await fetch(`/api/projects/${project}/audio`, { headers: KEY ? { "x-api-key": KEY } : {} });
     $("narr").src = URL.createObjectURL(await audio.blob());
@@ -722,7 +713,7 @@ async function writeWithClaude() {
   }, 5000);
 }
 async function openProject(id) {
-  const p = await api("GET", `/api/projects/${encodeURIComponent(id)}`);
+  const p = await api("GET", `/api/projects/${encodeURIComponent(id)}`); presenter = p.presenter || null;
   if (!p.script) return;
   script = { title: p.script.title, shots: p.script.shots.map((s) => ({ ...s, speakers:s.lines.map(l=>l.speaker||""), lines: s.lines.map((l) => l.t) })) };
   $("studioVisual").value=p.style||"stickman"; project = p.project_id; renderEditor(); estimate(); saveDraft(); await restoreVoice();
@@ -768,13 +759,13 @@ async function boot() {
   await refreshMe();
   let channelProfiles = [];
   if (ME) try { const result = await api("GET", "/api/social"); channelProfiles = result.channels; for (const c of channelProfiles) $("targetChannel").add(new Option(`${c.name} · ${c.niche || c.platform}`, c.id)); } catch (e) { $("channelBrief").textContent = e.message; }
-  $("targetChannel").onchange = () => { const c = channelProfiles.find(c => c.id === $("targetChannel").value); if(!project&&c?.visual_style&&!requestedVisual)$("studioVisual").value=c.visual_style; $("channelBrief").textContent = c ? `${c.niche || ""} · กลุ่มผู้ชม ${c.audience || "ทั่วไป"} · รูปแบบ ${c.editorial_style || "อธิบาย"} · ${c.tone || ""} · คำสำคัญ ${(c.keywords || []).join(", ")}` : ""; saveDraft(); };
+  $("targetChannel").onchange = () => { const c = channelProfiles.find(c => c.id === $("targetChannel").value); if(!project){presenter=c?.presenter||null;if(script)estimate();} if(!project&&c?.visual_style&&!requestedVisual)$("studioVisual").value=c.visual_style; $("channelBrief").textContent = c ? `${c.niche || ""} · กลุ่มผู้ชม ${c.audience || "ทั่วไป"} · รูปแบบ ${c.editorial_style || "อธิบาย"} · ${c.tone || ""} · คำสำคัญ ${(c.keywords || []).join(", ")}` : ""; saveDraft(); };
   const channelParam = new URLSearchParams(location.search).get("channel");
   if (channelParam) { $("targetChannel").value = channelParam; $("targetChannel").dispatchEvent(new Event("change")); }
   const want = new URLSearchParams(location.search).get("project");
   if (want && ME) {
     try {
-      const p = await api("GET", `/api/projects/${encodeURIComponent(want)}`);
+      const p = await api("GET", `/api/projects/${encodeURIComponent(want)}`); presenter = p.presenter || null;
       $("targetChannel").value = p.channel || ""; $("targetChannel").dispatchEvent(new Event("change"));
       if (p.script) {
         script = { title: p.script.title, shots: p.script.shots.map((s) => ({ ...s, speakers:s.lines.map(l=>l.speaker||""), lines: s.lines.map((l) => l.t) })) };
@@ -791,7 +782,7 @@ async function boot() {
 async function restoreVoice() {
   if (!ME || !project) return;
   try {
-    const p = await api("GET", `/api/projects/${project}`);
+    const p = await api("GET", `/api/projects/${project}`); presenter = p.presenter || null;
     const lines = (sc) => JSON.stringify((sc?.shots || []).map((s) => s.lines.map((l) => (typeof l === "string" ? l : l.t))));
     if (!p.voice || lines(p.script) !== lines(script)) return;
     fromVoice({ timeline: p.voice.timeline, duration: p.voice.duration });

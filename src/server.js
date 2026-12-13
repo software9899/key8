@@ -38,7 +38,6 @@ import * as automationMetrics from "./automation/metrics.js";
 import * as stockOptimizer from './optimizer/index.js';
 import { mount as mountAutomation } from "./automation/routes.js";
 import * as news from "./news/engine.js";
-import * as businessTeam from "./business-team.js";
 import {mount as mountWorkflowTrial} from "./workflow-trial.js";
 import { renderShell as baseRenderShell } from "./app-shell.js";
 import {getBrand,saveBrand,brandHtml,brandText} from "./business-brand.js";
@@ -98,15 +97,15 @@ app.get("/channels", page("channels.html"));
 app.get("/automation", page("automation.html"));
 app.get("/news", page("news.html"));
 app.get("/workflow", page("workflow.html"));
-app.get("/dashboard/priorities",page("business-workspace.html","/dashboard"));
-app.get("/dashboard/strategy",page("business-workspace.html","/dashboard"));
 for(const type of ["stickman","illustration","kids","music","chat","english"])app.get("/create/"+type,page("create.html","/create/"+type));
 app.get("/music", page("automation.html","/music"));
 app.get("/skills", page("skills.html","/skills"));
 app.get("/category/:id", (req,res)=>page("category.html","/category/"+req.params.id)(req,res));
 app.get("/create/skill/:id", (req,res,next)=>skills.skillById(req.params.id)||req.params.id==='auto'?page("skills.html","/create/skill/"+req.params.id)(req,res):next());
 app.get("/dashboard", page("dashboard.html"));
-app.get("/dashboard/team", page("business-team.html","/dashboard"));
+// Retired workspace links return to the working dashboard.
+app.get(["/dashboard/team", "/dashboard/priorities", "/dashboard/strategy"], (_req,res)=>res.redirect(302,"/dashboard"));
+app.use(["/api/business-team", "/api/business-workspace"], (_req,res)=>res.status(410).json({error:"ฟีเจอร์นี้ถูกนำออกแล้ว"}));
 app.use("/", express.static(path.join(config.root, "web"), { index: false }));
 
 /* ---------- auth ---------- */
@@ -141,10 +140,8 @@ mountAssistant(app, auth, h);
 mountAutomation(app,auth,h);
 news.mount(app,auth,h);
 mountWorkflowTrial(app,auth,h);
-businessTeam.mount(app,auth,h);
 app.get("/api/business/settings",auth,h(req=>{automation.ownerOnly(req.user);return getBrand();}));
 app.put("/api/business/settings",auth,h(req=>{automation.ownerOnly(req.user);return saveBrand(req.user,req.body||{});}));
-if(backgroundJobsEnabled)setInterval(()=>businessTeam.tick().catch(()=>console.error("Business team tick failed")),60000).unref();
 skills.mount(app,auth,h,req=>members.sessionUser(req));
 app.post('/api/library/finance/ensure', auth, h(req => library.ensureFinance(req.user)));
 app.post('/api/library/finance', auth, h(req => library.importFinance(req.user)));

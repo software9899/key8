@@ -20,6 +20,8 @@
     { id:"ploy", shirt:"#f4a261", hair:"#6b3e1f", hairStyle:"bob", bow:"#e0312b", shoes:"#6b3e1f" },
     { id:"tum",  shirt:"#6fae6a", hair:"#2b2f3a", hairStyle:"curly", glasses:true, shoes:"#2b2f3a" },
   ];
+  const DEMON = {id:"finance-demon",skin:"#e75b50",shirt:"#202b43",hair:"#202b43",hairStyle:"demon",shoes:"#202b43"};
+  const host = data => data?.presenter === "finance-demon" ? DEMON : CAST[0];
   const FONT = "Mitr, 'Noto Sans Thai', 'TLWG Typist', sans-serif";
 
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -83,6 +85,10 @@
       ctx.translate(0, -hop);
       if (pose === "run") ctx.rotate(0.12);
       if (pose === "dance") ctx.rotate(Math.sin(t * 4) * 0.08);
+      if (look.id === "finance-demon") {
+        stroke(10); ctx.strokeStyle=look.skin; ctx.beginPath(); ctx.moveTo(30,hip+20); ctx.bezierCurveTo(145,hip+90,170,hip-40,128,hip-60); ctx.stroke();
+        ctx.fillStyle=look.skin; ctx.beginPath(); ctx.moveTo(120,hip-85); ctx.lineTo(112,hip-45); ctx.lineTo(151,hip-60); ctx.closePath(); ctx.fill();
+      }
       // legs (with knees) and shoes
       const leg = (side) => {
         const hx = side * 10; let fx = side * 30, fy = 0, kx = side * 22, ky = hip / 2;
@@ -102,8 +108,8 @@
         facepalm: [[-55, 140], [12, -98]], present: [[-62, 96], [170, 70]], dance: [[-110, -60 + dn * 70], [110, -60 - dn * 70]],
       }[pose] || [[-50, 150], [50, 150]];
       const hand = (ex, ey, i) => {
-        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ex, ey, 14, 0, 7); ctx.fill(); stroke(5); ctx.stroke();
-        if (pose === "thumbs" && i === 1) { ctx.fillStyle = "#fff"; rr(ex - 6, ey - 34, 13, 26, 6); ctx.fill(); ctx.stroke(); }
+        ctx.fillStyle = look.skin || "#fff"; ctx.beginPath(); ctx.arc(ex, ey, 14, 0, 7); ctx.fill(); stroke(5); ctx.stroke();
+        if (pose === "thumbs" && i === 1) { ctx.fillStyle = look.skin || "#fff"; rr(ex - 6, ey - 34, 13, 26, 6); ctx.fill(); ctx.stroke(); }
       };
       const arms = () => A.forEach(([ax, ay], i) => {
         const ex = ax, ey = shY + ay, mx = ax * 0.5 + (i ? 26 : -26), my = shY + ay * 0.5 + 20;
@@ -113,6 +119,10 @@
       if (pose !== "facepalm") arms();
       // body
       ctx.fillStyle = look.shirt; rr(-46, neck + 8, 92, hip - neck + 6, 24); ctx.fill(); stroke(7); ctx.stroke();
+      if (look.id === "finance-demon") {
+        ctx.fillStyle="#fff4df"; ctx.beginPath(); ctx.moveTo(-28,neck+12); ctx.lineTo(0,hip-20); ctx.lineTo(28,neck+12); ctx.closePath(); ctx.fill();
+        ctx.fillStyle="#e8b750"; ctx.beginPath(); ctx.moveTo(0,neck+22); ctx.lineTo(-9,neck+42); ctx.lineTo(0,hip-33); ctx.lineTo(9,neck+42); ctx.closePath(); ctx.fill();
+      }
       if (look.badge) { // fish-bone badge (the brand mark)
         ctx.save(); ctx.translate(14, neck + 70); ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; ctx.lineCap = "round";
         ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(16, 0); [-8, 0, 8].forEach((rx) => { ctx.moveTo(rx, -8); ctx.lineTo(rx + 4, 0); ctx.lineTo(rx, 8); }); ctx.moveTo(16, 0); ctx.lineTo(24, -7); ctx.moveTo(16, 0); ctx.lineTo(24, 7); ctx.stroke(); ctx.restore();
@@ -124,9 +134,13 @@
         ctx.beginPath(); ctx.moveTo(-30, neck + 10); ctx.quadraticCurveTo(-62, neck + 30 + fl, -84, neck + 18 + fl * 1.6); ctx.lineTo(-74, neck + 40 + fl); ctx.quadraticCurveTo(-52, neck + 40, -26, neck + 18); ctx.closePath(); ctx.fill(); ctx.stroke();
       }
       // head
-      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0, headY, hr, 0, 7); ctx.fill(); stroke(7); ctx.stroke();
+      ctx.fillStyle = look.skin || "#fff"; ctx.beginPath(); ctx.arc(0, headY, hr, 0, 7); ctx.fill(); stroke(7); ctx.stroke();
       ctx.fillStyle = look.hair; stroke(6);
-      if (look.hairStyle === "kang") { // swept fringe + three spikes like a fish bone
+      if (look.hairStyle === "demon") {
+        ctx.fillStyle="#e8b750";
+        for (const side of [-1,1]) { ctx.beginPath(); ctx.moveTo(side*27,headY-62); ctx.quadraticCurveTo(side*58,headY-93,side*56,headY-124); ctx.quadraticCurveTo(side*91,headY-77,side*60,headY-39); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+        stroke(5); ctx.beginPath(); ctx.moveTo(65,headY-15); ctx.quadraticCurveTo(80,headY+32,30,headY+34); ctx.stroke(); ctx.fillStyle=OUT; rr(18,headY+27,25,14,6); ctx.fill();
+      } else if (look.hairStyle === "kang") { // swept fringe + three spikes like a fish bone
         ctx.beginPath(); ctx.arc(0, headY, hr, Math.PI * 1.05, Math.PI * 1.95); ctx.quadraticCurveTo(10, headY - 30, -hr * 0.95, headY - 18); ctx.fill(); ctx.stroke();
         [[-26, -118, -40], [2, -128, 0], [28, -116, 40]].forEach(([bx, ty, lean]) => { ctx.beginPath(); ctx.moveTo(bx - 14, headY - 62); ctx.lineTo(bx + lean * 0.5, headY + ty + 34 + Math.sin(t * 3 + bx) * 3); ctx.lineTo(bx + 14, headY - 62); ctx.closePath(); ctx.fill(); ctx.stroke(); });
       } else if (look.hairStyle === "bob") {
@@ -251,7 +265,7 @@
       const face = ["surprised", "happy", "think"][variant], t = T;
       const shadow = (x, w) => { ctx.fillStyle = "rgba(0,0,0,.12)"; ctx.beginPath(); ctx.ellipse(x, 1336, w, 16, 0, 0, 7); ctx.fill(); };
       if (variant === 0) { shadow(hx + 130, 46); man(hx + 130, 1330, 0.72, CAST[1 + (seed >>> 4) % 2], "surprised", "jump", t + .5, !left, 1.3); }
-      shadow(hx, 70); man(hx, 1330, 1.05, CAST[0], face, "point", t, left, 0.2);
+      shadow(hx, 70); man(hx, 1330, 1.05, host(data), face, "point", t, left, 0.2);
       // hook banner where the subtitles will be: fills the cover, gone once the narration starts
       const hook = sh0.chip, subAt = data.timeline && data.timeline[0] ? data.timeline[0].start : 0;
       if (hook && T < subAt) { const segs = segments(hook), font = `600 64px ${FONT}`; ctx.font = font;
@@ -310,7 +324,7 @@
       opts = opts || {};
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       const tl = data && data.timeline;
-      if (!tl || !tl.length) { ctx.fillStyle = "#eef2fb"; ctx.fillRect(0, 0, W, H); man(540, 1300, 1.1, CAST[0], "think", "think", T, false, 0); txt(opts.emptyText || "", 540, 520, 58, "#1d2340"); return; }
+      if (!tl || !tl.length) { ctx.fillStyle = "#eef2fb"; ctx.fillRect(0, 0, W, H); man(540, 1300, 1.1, host(data), "think", "think", T, false, 0); txt(opts.emptyText || "", 540, 520, 58, "#1d2340"); return; }
       let idx = tl.findIndex(l => T >= l.start && T < l.end); if (idx < 0) idx = T < tl[0].start ? 0 : tl.length - 1;
       const L = tl[idx], si = L.si, sh = data.script.shots[si], st = T - sh.start, dur = Math.max(0.1, sh.end - sh.start);
       const bg = BGS[sh.bg] || BGS.lemon, k = clamp(st / dur);
@@ -350,10 +364,10 @@
       const img = sh.art ? ART.get(sh.art) : null;
       const pop = (x, y, s, t0) => { const kk = pk(t0); if (kk <= 0) return; const yy = y + Math.sin(st * 2.4) * 8, e = s * easeBack(kk);
         if (img) { const d = 200 * e * (s < 1.5 ? 1.4 : 1); ctx.drawImage(img, x - d / 2, yy - d / 2, d, d); } else prop(sh.prop, x, yy, e, st); };
-      if (sh.layout === "solo") { shadow(hostX, 70); man(hostX, FEET, hostS, CAST[0], fc, sh.pose, st, side < 0, 0.2); pop(mirror(770), 860, 1.7, 0.35); }
-      else if (sh.layout === "duo") { const fr = CAST[1 + (si % 2)]; shadow(270, 64); shadow(810, 64); man(270, FEET, 0.95, CAST[0], fc, sh.pose, st, false, 0.2); man(810, FEET, 0.95, fr, fc === "sad" ? "worried" : "happy", sh.pose === "point" ? "shrug" : sh.pose === "present" ? "thumbs" : "stand", st, true, 1.3); pop(540, 760, 1.1, 0.4); }
-      else if (sh.layout === "big-prop") { pop(mirror(610), 860, 2.5, 0.25); shadow(hostX, 50); man(hostX, FEET, 0.72, CAST[0], fc, sh.pose === "stand" ? "present" : sh.pose, st, side < 0, 0.2); }
-      else { [230, 540, 850].forEach((x) => shadow(x, 60)); man(230, FEET, 0.92, CAST[2], "happy", si % 2 ? "dance" : "cheer", st + .3, false, 2.1); man(540, FEET, 1.0, CAST[0], fc, sh.pose, st, false, 0.2); man(850, FEET, 0.92, CAST[1], "happy", si % 2 ? "jump" : "wave", st + .7, true, 1.3); pop(540, 700, 1.0, 0.45); }
+      if (sh.layout === "solo") { shadow(hostX, 70); man(hostX, FEET, hostS, host(data), fc, sh.pose, st, side < 0, 0.2); pop(mirror(770), 860, 1.7, 0.35); }
+      else if (sh.layout === "duo") { const fr = CAST[1 + (si % 2)]; shadow(270, 64); shadow(810, 64); man(270, FEET, 0.95, host(data), fc, sh.pose, st, false, 0.2); man(810, FEET, 0.95, fr, fc === "sad" ? "worried" : "happy", sh.pose === "point" ? "shrug" : sh.pose === "present" ? "thumbs" : "stand", st, true, 1.3); pop(540, 760, 1.1, 0.4); }
+      else if (sh.layout === "big-prop") { pop(mirror(610), 860, 2.5, 0.25); shadow(hostX, 50); man(hostX, FEET, 0.72, host(data), fc, sh.pose === "stand" ? "present" : sh.pose, st, side < 0, 0.2); }
+      else { [230, 540, 850].forEach((x) => shadow(x, 60)); man(230, FEET, 0.92, CAST[2], "happy", si % 2 ? "dance" : "cheer", st + .3, false, 2.1); man(540, FEET, 1.0, host(data), fc, sh.pose, st, false, 0.2); man(850, FEET, 0.92, CAST[1], "happy", si % 2 ? "jump" : "wave", st + .7, true, 1.3); pop(540, 700, 1.0, 0.45); }
       ctx.restore();
 
       // speed lines while whipping in

@@ -72,9 +72,9 @@ export function createProject(user, { style = "stickman", title, language = "th"
   must(title && String(title).trim(), 400, "title is required");
   if (channel) channelBrief(user, channel);
   const p = db.put("projects", { id: db.id("p"), owner: user.id, style, title: String(title).slice(0, 120), language: language === "en" ? "en" : "th", credit: credit || null,
-    channel: channel || null, content_type:channel?channelContent(db.get("social_channels",channel)):"narration", script: null, voice: null, created: Date.now(), expires: Date.now() + config.projectTtlHours * 3600e3 });
+    channel: channel || null, presenter:channel?db.get("social_channels",channel)?.presenter||null:null, content_type:channel?channelContent(db.get("social_channels",channel)):"narration", script: null, voice: null, created: Date.now(), expires: Date.now() + config.projectTtlHours * 3600e3 });
   acct.recordProject(user.id);
-  return { project_id: p.id, style, language: p.language, next: "set_script (or write_script with a topic)" };
+  return { project_id: p.id, presenter:projectPresenter(p), style, language: p.language, next: "set_script (or write_script with a topic)" };
 }
 
 const K_plainSay = (l) => (l.say || l.t);
@@ -114,7 +114,7 @@ export async function drawArt(user, pid, { ids, topic, fresh } = {}) {
 
 export function getProject(user, pid) {
   const p = own(user, pid);
-  return { project_id: p.id, content_type:p.content_type||"narration", channel: p.channel || null, title: p.title, style: p.style, language: p.language, script: p.script, voice: p.voice && { duration: p.voice.total, speed: p.voice.speed, note: p.voice.note, timeline: p.voice.timeline } };
+  return { project_id: p.id, presenter:projectPresenter(p), content_type:p.content_type||"narration", channel: p.channel || null, title: p.title, style: p.style, language: p.language, script: p.script, voice: p.voice && { duration: p.voice.total, speed: p.voice.speed, note: p.voice.note, timeline: p.voice.timeline } };
 }
 
 export function generateVoice(user, pid, opts = {}) {
@@ -142,10 +142,14 @@ async function makeVoice(user, pid, opts) {
 }
 function parseSpeed(s) { if (s == null) return 1; const n = parseFloat(String(s)); return Number.isFinite(n) ? Math.max(0.5, Math.min(1.5, 1 + n / 100)) : 1; }
 
+function projectPresenter(p) {
+  const c = p.channel && db.get("social_channels", p.channel);
+  return p.presenter !== undefined ? p.presenter : c?.owner === p.owner ? c.presenter || null : null;
+}
 export function renderData(p) {
   const shots = p.script.shots.map((sh, i) => ({ ...sh, lines: sh.lines.map((l) => l.t), speakers:sh.lines.map(l=>l.speaker||""), ...p.voice.shots[i] }));
   const brand = (p.channel && (db.get("social_channels", p.channel)?.name || db.get("social_groups", p.channel)?.name)) || "";
-  return { visual_style:p.style, brand: String(brand).slice(0, 40), script: { title: p.script.title, shots }, timeline: p.voice.timeline, total: p.voice.total };
+  return { visual_style:p.style, presenter:projectPresenter(p), brand: String(brand).slice(0, 40), script: { title: p.script.title, shots }, timeline: p.voice.timeline, total: p.voice.total };
 }
 export async function preview(user, pid, t) {
   must(config.renderEnabled, 503, config.renderOffMessage);
