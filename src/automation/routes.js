@@ -1,3 +1,4 @@
+import * as optimizer from '../optimizer/index.js';
 import * as overview from './dashboard.js';
 import * as engine from './engine.js';
 import * as metrics from './metrics.js';
@@ -8,12 +9,16 @@ export function mount(app,auth,h){
  const owner=(req,res,next)=>{try{engine.ownerOnly(req.user);next();}catch(e){res.status(e.status||403).json({error:e.message});}};
  const channel=req=>{const c=db.get('social_channels',req.params.id);if(!c||c.owner!==req.user.id)throw Object.assign(Error('ไม่พบช่อง'),{status:404});return c;};
  const base='/api/automation';
+ app.get('/api/optimizer',auth,owner,h(req=>optimizer.status(req.user)));
+ app.put('/api/optimizer/config',auth,owner,h(req=>optimizer.configure(req.user,req.body)));
+ app.post('/api/optimizer/run',auth,owner,h(req=>optimizer.runOptimizer(req.user,req.body)));
+ app.post('/api/optimizer/pause',auth,owner,h(req=>optimizer.configure(req.user,{enabled:false,dryRun:true})));
  app.get(base+'/dashboard',auth,owner,h(req=>overview.dashboard(req.user,req.query.year||new Date().getFullYear())));
  app.put(base+'/channels/:id/cadence',auth,owner,h(req=>engine.dailyCadence(req.user,req.params.id,req.body)));
  app.put(base+'/channels/:id/annual-plan',auth,owner,h(req=>overview.savePlan(req.user,req.params.id,req.body)));
  app.get(base+'/channels/:id',auth,owner,h(req=>engine.dashboard(req.user,req.params.id)));
  app.put(base+'/channels/:id',auth,owner,h(req=>engine.update(req.user,req.params.id,req.body)));
- app.post(base+'/channels/:id/prepare',auth,owner,h(req=>engine.prepare(req.user,req.params.id,req.body)));
+ app.post(base+'/channels/:id/prepare',auth,owner,h(req=>req.body.stock_only===true?optimizer.prepareChannel(req.user,req.params.id,req.body):engine.prepare(req.user,req.params.id,req.body)));
  app.post(base+'/stop',auth,owner,h(req=>engine.stopAll(req.user,req.body.stopped!==false)));
  app.put(base+'/runs/:id/music-plan',auth,owner,h(req=>engine.updateMusicPlan(req.user,req.params.id,req.body)));
  app.post(base+'/runs/:id/action',auth,owner,h(req=>engine.action(req.user,req.params.id,req.body.action,req.body)));
