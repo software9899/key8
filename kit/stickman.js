@@ -152,8 +152,8 @@
       ctx.fillStyle = look.skin || "#fff"; ctx.beginPath(); ctx.arc(0, headY, hr, 0, 7); ctx.fill(); stroke(7); ctx.stroke();
       ctx.fillStyle = look.hair; stroke(6);
       if (look.hairStyle === "demon") {
-        ctx.fillStyle="#e8b750";
-        for (const side of [-1,1]) { ctx.beginPath(); ctx.moveTo(side*27,headY-62); ctx.quadraticCurveTo(side*58,headY-93,side*56,headY-124); ctx.quadraticCurveTo(side*91,headY-77,side*60,headY-39); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+        ctx.fillStyle="#251923";
+        for (const side of [-1,1]) { stroke(5);ctx.beginPath();ctx.moveTo(side*20,headY-67);ctx.quadraticCurveTo(side*46,headY-94,side*42,headY-142);ctx.quadraticCurveTo(side*69,headY-91,side*37,headY-59);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle="#823047";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(side*33,headY-71);ctx.quadraticCurveTo(side*51,headY-94,side*44,headY-119);ctx.stroke(); }
       } else if (look.hairStyle === "kang") { // swept fringe + three spikes like a fish bone
         ctx.beginPath(); ctx.arc(0, headY, hr, Math.PI * 1.05, Math.PI * 1.95); ctx.quadraticCurveTo(10, headY - 30, -hr * 0.95, headY - 18); ctx.fill(); ctx.stroke();
         [[-26, -118, -40], [2, -128, 0], [28, -116, 40]].forEach(([bx, ty, lean]) => { ctx.beginPath(); ctx.moveTo(bx - 14, headY - 62); ctx.lineTo(bx + lean * 0.5, headY + ty + 34 + Math.sin(t * 3 + bx) * 3); ctx.lineTo(bx + 14, headY - 62); ctx.closePath(); ctx.fill(); ctx.stroke(); });

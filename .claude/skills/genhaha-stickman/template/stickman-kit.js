@@ -35,7 +35,7 @@
     worker: { shirt: "#ff8a3d", stripe: "#ffe066", pants: "#4a5568", shoes: "#6a4a2a", accessories: ["hat:hardhat"], off: 2.4 },
     teacher: { hair: "ponytail", hairColor: "#5a3a22", shirt: "#7aa7e8", accessories: ["glasses"], hold: { prop: "book", s: 0.55 }, off: 0.3 },
     angel: { hair: "curly", hairColor: "#f2c94c", shirt: "#fff", accessories: ["halo", "wings"], off: 1.3 },
-    "finance-demon": { monster:true, skin:"#e75b50", shirt:"#211b29", pants:"#211b29", shoes:"#211b29", accessories:["horns:#e8b750","tail:#e75b50","cape:#591c30"], off:0.7 },
+    "finance-demon": { monster:true, skin:"#e75b50", shirt:"#211b29", pants:"#211b29", shoes:"#211b29", accessories:["horns:#251923","tail:#e75b50","cape:#591c30"], off:0.7 },
     devil: { hair: "fringe", hairColor: "#7a1018", skin: "#f6b5ad", shirt: "red", accessories: ["horns", "tail"], off: 2.0 },
     "cat-lady": { hair: "curly", hairColor: "#b5651d", shirt: "#f0c36d", scarf: "#e07a5f", accessories: ["glasses"], hold: { prop: "cat", s: 0.5, dx: 8, dy: -6 }, off: 0.1 },
     thief: { shirt: "#fff", stripe: "#141414", pants: "#2b2b33", accessories: ["mask:thief", "hat:beanie:#2b2b33"], hold: { prop: "moneybag", s: 0.55 }, off: 2.7 },
@@ -243,7 +243,12 @@
         path(head,`M ${side*75} -34 L ${side*142} -80 L ${side*113} 14 L ${side*80} 34 Z`,c.skin,OL());
         path(head,`M ${side*99} -26 L ${side*128} -56 L ${side*109} 2 Z`,shade(c.skin,.68));
       }
-      if (ACC.horns) HATS.horns(head, accCol(ACC.horns, RED));
+      if (ACC.horns) {
+        if(c.monster)for(const side of [-1,1]){
+          path(head,`M ${side*25} -86 Q ${side*59} -120 ${side*54} -182 Q ${side*88} -116 ${side*48} -76 Z`,"#251923",OL(4.5));
+          path(head,`M ${side*43} -91 Q ${side*66} -120 ${side*57} -153`,"none",OL(3,{stroke:"#823047"}));
+        }else HATS.horns(head, accCol(ACC.horns, RED));
+      }
       if (c.hair === "bob") path(head, "M -100 -20 Q -114 70 -92 94 L 92 94 Q 114 70 100 -20 Z", hc, OL(3));
       if (c.hair === "long") path(head, "M -102 -24 Q -124 96 -104 180 Q 0 152 104 180 Q 124 96 102 -24 Z", hc, OL(3));
       if (c.hair === "ponytail") path(head, "M 78 -62 Q 158 -80 154 8 Q 152 88 106 138 Q 126 64 92 12 Z", hc, OL(3));
