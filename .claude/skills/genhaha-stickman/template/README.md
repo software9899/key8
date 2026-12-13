@@ -74,3 +74,6 @@ stethoscope hardhat crown halo horns cane briefcase pan mic megaphone flag(`api.
 - `cast.html` = แผ่นรวม preset/ท่า/หน้า/props 1920×1080 (10 วิ, 5 หน้า) ดูภาพได้ด้วย `stickman cast`.
 - วางตัวละครสามคน: x = 200 / 540 / 880 ที่ scale 1.0–1.05; บับเบิลที่ y 560–840 (เหนือหัว ใต้ชิป).
 <!-- genhaha:918e567437d5 -->
+
+### Finance presenter coverage
+Use `K.man(S.pop,{base:"finance-demon"})` for the red host with gold horns, navy suit, gold tie, tail and headset. `.view("front"|"three-quarter"|"back")` changes the character's orientation; call before `.pose(...)`. Back view conceals facial details and the jacket front. Three-quarter view narrows the silhouette and offsets the face. `.pose("present",t,{talk:true})` provides a restrained explaining gesture. Gate `talk` to actual voice intervals and leave it false during pauses. Alternate wide/medium/close framing via `.at(x,y,scale)` and `K.camera`; keep all on-screen text in the safe lanes.
