@@ -11,12 +11,12 @@ function rankCategories(){
  const key=li=>new URL(li.querySelector('a').href).pathname.split('/').pop();
  const videos=li=>Number(sidebarCounts[key(li)]?.videos??li.querySelector('a').dataset.videoCount??0);
  items.sort((a,b)=>videos(b)-videos(a)||key(a).localeCompare(key(b)));
- let total=0;for(const li of items){menu.append(li);li.hidden=sidebarHidden.has(key(li))||key(li)==='uncategorized';if(!li.hidden)total+=Number(sidebarCounts[key(li)]?.channels??li.querySelector('a').dataset.channelCount??0);}
+ let total=0;for(const li of items){const count=Number(sidebarCounts[key(li)]?.channels??li.querySelector('a').dataset.channelCount??0);menu.append(li);li.hidden=sidebarHidden.has(key(li))||key(li)==='uncategorized'||!(count>0);if(!li.hidden)total+=count;}
  let badge=document.getElementById('channelTotal');
  if(!badge){const link=document.querySelector('.sb-link[href="/studio"]');if(link){badge=document.createElement('span');badge.id='channelTotal';badge.className='sb-channel-count sb-total';link.append(badge);}}
  if(badge){badge.textContent=String(total);badge.setAttribute('aria-label','รวม '+total+' ช่องในหมวดที่เลือก');}
 }
-const settings=document.createElement('dialog');settings.className='genre-dialog sidebar-category-dialog';settings.innerHTML='<form><h2>หมวดหมู่ที่แสดง</h2><p>แสดงทุกหมวดที่เลือก เรียงตามจำนวนวิดีโอจากมากไปน้อย</p><div class="sidebar-selection-actions"><button type="button" data-select-all>เลือกทั้งหมด</button><button type="button" data-deselect-all>ยกเลิกทั้งหมด</button></div><div class="sidebar-category-options"></div><p role="status" class="genre-error"></p><div class="genre-actions"><button type="button" data-cancel>ยกเลิก</button><button type="submit">บันทึก</button></div></form>';document.body.append(settings);
+const settings=document.createElement('dialog');settings.className='genre-dialog sidebar-category-dialog';settings.innerHTML='<form><h2>หมวดหมู่ที่แสดง</h2><p>แสดงทุกหมวดที่เลือกและมีช่องอย่างน้อย 1 ช่อง เรียงตามจำนวนวิดีโอจากมากไปน้อย</p><div class="sidebar-selection-actions"><button type="button" data-select-all>เลือกทั้งหมด</button><button type="button" data-deselect-all>ยกเลิกทั้งหมด</button></div><div class="sidebar-category-options"></div><p role="status" class="genre-error"></p><div class="genre-actions"><button type="button" data-cancel>ยกเลิก</button><button type="submit">บันทึก</button></div></form>';document.body.append(settings);
 const options=settings.querySelector('.sidebar-category-options');
 document.getElementById('sidebarCategorySettings')?.addEventListener('click',async()=>{
  await refresh();options.replaceChildren();
