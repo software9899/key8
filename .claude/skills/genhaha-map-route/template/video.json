@@ -1,0 +1,20 @@
+{
+  "name": "{{SLUG}}",
+  "title": "{{TITLE}}",
+  "created": "{{DATE}}",
+  "style": "map-route",
+  "voice": {
+    "provider": "edge",
+    "language": "{{LANG}}",
+    "voice": "{{VOICE}}"
+  },
+  "gap_phrase": 0.03,
+  "gap_shot": 0.22,
+  "tail": 0.6,
+  "ai_disclosure": "Map scenes drawn in code (Three.js). Satellite: Sentinel-2 cloudless by EOX (CC BY 4.0). Borders: geoBoundaries / Natural Earth.",
+  "sources": [],
+  "music": {
+    "mood": "warm",
+    "level": 0.12
+  }
+}

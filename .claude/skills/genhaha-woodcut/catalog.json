@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db -> skills). All text Thai + English. mode: local (runs on the user's computer). access: free (read on the FIRST publish only). style: woodcut. sort: list order.",
+  "name": "ภาพพิมพ์แกะไม้ เล่าเรื่องผี นิทาน ประวัติศาสตร์ (Woodcut)",
+  "name_en": "Woodcut — carved block-print stories for ghost tales, legends and history (free)",
+  "summary": "ทำคลิปเล่าเรื่องแนวตั้ง 9:16 สไตล์ภาพพิมพ์แกะไม้ ทุกฉากคือแม่พิมพ์ไม้หนึ่งแผ่น ดำคือเนื้อไม้ ขาวคือรอยมีดแกะ มีสีเน้นหนึ่งแผ่น เลือกพาเลตต์ได้ 4 ชุด (ขาวดำ แดงชาด น้ำเงินปรัสเซียน กลางคืน) ชิ้นส่วนวาดจากโค้ด 48 แบบ ฉาก 9 แบบ กล้อง 8 แบบ เหมาะกับเรื่องผี นิทาน ตำนาน ประวัติศาสตร์ เสียงพากย์ไทยฟรี (edge-tts) เพลงและเสียงประกอบสร้างจากโค้ด ฟรีสำหรับทุกคนบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make vertical 9:16 story clips as carved woodblock prints: every shot is one plate, black block with knife-cut light and one accent plate. 4 palettes (ink, vermilion, Prussian blue, night), 48 code-drawn pieces, 9 scene types, 8 camera moves. Made for ghost tales, folk tales, legends and history. Free Thai voice (edge-tts), synthesized music and SFX. Free for everyone on your computer, no API key",
+  "kind": "skill",
+  "style": "woodcut",
+  "access": "free",
+  "mode": "local",
+  "sort": 89
+}

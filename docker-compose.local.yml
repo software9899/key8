@@ -1,0 +1,36 @@
+# Local copy of key8. Explicit project name keeps management commands predictable.
+name: kang-video
+services:
+  kang:
+    image: kang-video:local
+    build: .
+    ports: ["127.0.0.1:8787:8787"]
+    env_file: .env.local
+    environment:
+      PORT: "8787"
+      PUBLIC_URL: http://localhost:8787
+      DATA_DIR: /app/data
+      BACKGROUND_JOBS_ENABLED: "false"
+      RENDER_ENABLED: "true"
+      REMOTE_RENDER: "false"
+      MOCK_CLAUDE_LOGIN: "0"
+      CLAUDE_CLI: "off"
+      HOST_HELPER_URL: http://host.docker.internal:8788
+      NODE_EXTRA_CA_CERTS: /certs/zscaler-root.crt
+      TTS_PROVIDER: edge
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - ./data-local:/app/data
+      - ./src:/app/src:ro
+      - ./web:/app/web:ro
+      - ./kit:/app/kit:ro
+      - ./certs:/certs:ro
+      - ./package.json:/app/package.json:ro
+      - ./package-lock.json:/app/package-lock.json:ro
+      - ./Dockerfile:/app/Dockerfile:ro
+      - ./scripts:/app/scripts:ro
+    shm_size: 256m
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}

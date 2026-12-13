@@ -1,0 +1,22 @@
+{
+  "id": "english-09",
+  "type": "english",
+  "group_index": 0,
+  "title": "ขอความช่วยเหลือ",
+  "duration_s": 11.068889,
+  "video": "/production/english-09/video.mp4",
+  "poster": "/production/english-09/poster.jpg",
+  "captions": "/production/english-09/captions.srt",
+  "script": "/production/english-09/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "b6c2d33239968d3f1ac50009239c65bdbf51e487a98ad89f7890757ff4c63058",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

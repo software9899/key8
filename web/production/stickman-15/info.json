@@ -1,0 +1,22 @@
+{
+  "id": "stickman-15",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "ลิ้นชักแห่งความลับ",
+  "duration_s": 11.216236,
+  "video": "/production/stickman-15/video.mp4",
+  "poster": "/production/stickman-15/poster.jpg",
+  "captions": "/production/stickman-15/captions.srt",
+  "script": "/production/stickman-15/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "512cc15487632d7cb48e5a5af86f803d18597857e6302d37863bd4cfe67fdf16",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

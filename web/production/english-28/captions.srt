@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:02,918
+Take the elevator.
+
+2
+00:00:02,918 --> 00:00:06,197
+It's on the second floor.
+
+3
+00:00:06,197 --> 00:00:09,733
+The room is on your right.

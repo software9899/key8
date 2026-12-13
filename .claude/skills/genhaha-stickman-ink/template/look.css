@@ -1,0 +1,14 @@
+/* look.css — base for Stick2D projects: fonts, canvas, subtitle skeleton. The look itself (grounds, subtitle stroke, big title) is in stick.css.
+   Phone safe area on 1080×1920: text only in y 250–1520 and left of x 960 below y 900. */
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 700; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 800; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #faf4e3; color: #141414; font-family: "Kanit", system-ui, sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #faf4e3; }
+.clip { position: absolute; inset: 0; }
+#captions { z-index: 50; pointer-events: none; }
+.cap { position: absolute; top: var(--sub-top, 1488px); text-align: center; opacity: 0; }
+.cap .line { display: inline-block; text-wrap: balance; }
+.cap .w { display: inline-block; white-space: pre; }
+/* genhaha:381a7fa71147 */

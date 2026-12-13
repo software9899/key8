@@ -1,0 +1,28 @@
+{
+  "name": "ram-uthai",
+  "title": "ม.ราม อุทัยธานี มาจากไหน",
+  "created": "2026-11-18",
+  "style": "map-route",
+  "voice": {
+    "provider": "edge",
+    "language": "th",
+    "voice": "th-TH-NiwatNeural"
+  },
+  "gap_phrase": 0.03,
+  "gap_shot": 0.22,
+  "tail": 0.6,
+  "ai_disclosure": "Map scenes drawn in code (Three.js). Satellite: Sentinel-2 cloudless by EOX (CC BY 4.0). Borders: geoBoundaries / Natural Earth.",
+  "sources": [
+    "ประวัติสาขา: เว็บไซต์ ม.รามคำแหง สาขาวิทยบริการเฉลิมพระเกียรติ จ.อุทัยธานี (uthai.ru.ac.th/index.php/th/about-us-th/history-th)",
+    "วัดอุโปสถาราม, วัดสังกัสรัตนคีรี, วัดจันทาราม (ท่าซุง), เขตรักษาพันธุ์สัตว์ป่าห้วยขาแข้ง: วิกิพีเดียภาษาไทย",
+    "กรอบที่ดินวิทยาเขต: OpenStreetMap way 737519873 (© OpenStreetMap contributors, ODbL)",
+    "ระยะทาง/เวลาขับรถ: OSRM (ข้อมูล OpenStreetMap) เรียกเมื่อ 18 พ.ย. 2569 ไม่นับรถติด",
+    "ความสูงจากระดับน้ำทะเล: Open-Meteo Elevation API (Copernicus DEM 90 ม.)",
+    "ภาพ: Wikimedia Commons — Meneerke bloem (CC BY-SA 3.0), VN.NguyenDucDuy (CC BY-SA 4.0), ::::=UT=:::: (CC BY-SA 3.0 x2), Pailoolom (CC BY-SA 4.0)",
+    "ภาพดาวเทียม: Sentinel-2 cloudless by EOX (CC BY 4.0); เขตจังหวัด: geoBoundaries"
+  ],
+  "music": {
+    "mood": "warm",
+    "level": 0.12
+  }
+}

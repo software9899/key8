@@ -1,0 +1,44 @@
+# Production on a shared, memory-tight server (key8.orgpert.com).
+# The image only provides the runtime (node, ffmpeg, espeak, node_modules). The app code is rsynced to ./app and
+# mounted read-only, so an update is "rsync + restart": no image upload, no disk growth.
+services:
+  kang:
+    image: kang-video:prod
+    ports: ["127.0.0.1:${KANG_PORT:-3095}:8787"]
+    env_file: .env
+    environment:
+      COST_USD_THB: ${COST_USD_THB:-35}
+      PUBLIC_URL: https://key8.orgpert.com
+      RENDER_CONCURRENCY: "1"
+      MMS_DIR: /mms              # offline Thai fallback voice when the Microsoft voice is unavailable
+      TTS_PROVIDER: edge         # Microsoft Niwat / Premwadee (src/tts/edge.js); falls back to MMS below if the service fails
+      RENDER_ENABLED: ${RENDER_ENABLED:-false}   # this shared machine cannot run Chromium safely
+      NODE_OPTIONS: --max-old-space-size=256
+      # Claude Code signed in by its owner (see CLAUDE_OWNER_EMAIL in .env); only that member's scripts use it
+      HOME: /claude-home
+      CLAUDE_CLI: /usr/local/bin/claude
+      CODEX_CLI: /usr/local/bin/codex
+    volumes:
+      # The whole project lives on its own volume "key8" (/mnt/key8/kang-video; /opt/kang-video is a symlink to it),
+      # not the shared root disk. If that volume is not mounted the container refuses to start instead of starting empty.
+      - type: bind
+        source: /mnt/key8/kang-video/data
+        target: /app/data
+        bind: { create_host_path: false }
+      - ./app/src:/app/src:ro
+      - ./app/web:/app/web:ro
+      - ./app/kit:/app/kit:ro
+      - ./app/package.json:/app/package.json:ro
+      - ./claude/claude:/usr/local/bin/claude:ro
+      - /opt/key8-tools/codex:/usr/local/bin/codex:ro
+      # offline Thai voice (Meta MMS via sherpa-onnx): model + native library, on the key8 volume, not in the image
+      - ./mms:/mms:ro
+      - ./claude-home:/claude-home
+    mem_limit: 700m
+    memswap_limit: 700m
+    cpus: 1.0
+    pids_limit: 512
+    oom_score_adj: 1000        # if the machine runs out of memory, the kernel kills this container first, not the databases
+    shm_size: 128m
+    restart: unless-stopped
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }

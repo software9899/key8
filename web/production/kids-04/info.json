@@ -1,0 +1,22 @@
+{
+  "id": "kids-04",
+  "type": "kids",
+  "group_index": 0,
+  "title": "สะพานของเพื่อน",
+  "duration_s": 12.116862,
+  "video": "/production/kids-04/video.mp4",
+  "poster": "/production/kids-04/poster.jpg",
+  "captions": "/production/kids-04/captions.srt",
+  "script": "/production/kids-04/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "b46b0e272770b44accc481a09e5f9da3c7529a52dc608d99d521ff2891ae9b9d",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

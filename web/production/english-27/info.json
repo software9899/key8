@@ -1,0 +1,22 @@
+{
+  "id": "english-27",
+  "type": "english",
+  "group_index": 0,
+  "title": "ซื้อเสื้อ",
+  "duration_s": 10.486553,
+  "video": "/production/english-27/video.mp4",
+  "poster": "/production/english-27/poster.jpg",
+  "captions": "/production/english-27/captions.srt",
+  "script": "/production/english-27/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "4691b31760b20bd668d3b8d22f38eb1cfa74024849ed57eab55faf8612500728",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

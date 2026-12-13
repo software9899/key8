@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ข้อมูลลูกค้า · ก้างวิดีโอ</title>
+<link rel="stylesheet" href="/shell.css">
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url(/fonts/plex/ibm-plex-sans-thai-thai-400-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Plex;font-weight:400;src:url(/fonts/plex/ibm-plex-sans-thai-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:600;src:url(/fonts/plex/ibm-plex-sans-thai-thai-600-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Plex;font-weight:600;src:url(/fonts/plex/ibm-plex-sans-thai-latin-600-normal.woff2) format("woff2")}
+:root{--paper:#f6f8fc;--sheet:#fff;--ink:#1d2340;--muted:#5b6382;--line:#d5dbea;--hi:#ffe14d;--red:#e0312b;--ok:#1f9d5a;--focus:#2f6bff;--soft:#eef2fb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#141829;--sheet:#1c2136;--ink:#e9ecf7;--muted:#a3aac6;--line:#323a5a;--red:#ff5a4f;--ok:#4cc98a;--focus:#7aa2ff;--soft:#232a45;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Plex,"Noto Sans Thai",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:24px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font-size:1.5rem;margin:0}h2{font-size:1.15rem;margin:0 0 10px}h3{font-size:1rem;margin:18px 0 6px}
+a{color:var(--ink);text-decoration:none}
+.small{font-size:.9rem;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,textarea{font:inherit;color:var(--ink);background:var(--sheet);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+textarea{resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+label{display:block;font-size:.85rem;color:var(--muted);margin:8px 0 2px}
+.btn{font:inherit;font-weight:600;border:2px solid var(--ink);border-radius:12px;padding:8px 14px;background:var(--hi);color:#1d2340;cursor:pointer}
+.btn.ghost{background:var(--sheet);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--sheet);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--sheet);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-size:1.6rem;line-height:1.2}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:1140px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.85rem;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr[aria-selected="true"]{background:var(--soft)}
+.tag{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:2px 4px 0 0;font-size:.8rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.status{min-height:1.4em;margin:6px 0 0}.err{color:var(--red)}.good{color:var(--ok)}
+.keybox{font-family:ui-monospace,Menlo,monospace;background:var(--soft);border:1.5px dashed var(--line);border-radius:10px;padding:8px 10px;word-break:break-all}
+.empty{color:var(--muted);padding:14px;border:1.5px dashed var(--line);border-radius:12px;text-align:center}
+ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:6px 0;border-bottom:1px solid var(--line)}
+details summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<div class="sb-app">
+  <aside class="sb" aria-label="เมนูหลัก">
+</aside>
+<main class="sb-main">
+<div class="wrap">
+  <header>
+    <div><h1>ข้อมูลลูกค้า</h1><span class="small">จัดการลูกค้า เครดิต และคีย์ API</span></div>
+    <div class="row">
+      <label for="key" style="margin:0">คีย์ผู้ดูแล</label>
+      <input type="password" id="key" autocomplete="off" style="width:min(220px,100%);flex:1 1 160px">
+      <button class="btn ghost" id="saveKey" type="button">ใช้คีย์นี้</button>
+    </div>
+  </header>
+  <p id="topStatus" class="status small" role="status"></p>
+
+  <div class="tiles" id="tiles" aria-live="polite"></div>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="listH">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <h2 id="listH" style="margin:0">ลูกค้าทั้งหมด</h2>
+        <button class="btn" id="newBtn" type="button">เพิ่มลูกค้า</button>
+      </div>
+      <label for="q" class="small">ค้นหา (ชื่อ เบอร์ อีเมล LINE บริษัท แท็ก หัวข้อคลิป)</label>
+      <input type="search" id="q" placeholder="พิมพ์เพื่อค้นหา">
+      <div id="list" style="margin-top:10px;overflow-x:auto"></div>
+    </section>
+
+    <section class="card" id="side" aria-live="polite">
+      <div class="empty">เลือกลูกค้าจากรายการ หรือกด "เพิ่มลูกค้า"</div>
+    </section>
+  </div>
+</div>
+</main>
+</div>
+
+<script>
+(() => {
+const $ = (id) => document.getElementById(id);
+let KEY = ""; try { KEY = localStorage.getItem("kang-key") || ""; } catch {}
+$("key").value = KEY;
+let current = null;
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const dt = (t) => t ? new Date(t).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }) : "–";
+const ago = (t) => { if (!t) return "ยังไม่เคยใช้"; const m = Math.round((Date.now() - t) / 60000); if (m < 2) return "เมื่อสักครู่"; if (m < 60) return `${m} นาทีที่แล้ว`; const h = Math.round(m / 60); if (h < 24) return `${h} ชม.ที่แล้ว`; return `${Math.round(h / 24)} วันที่แล้ว`; };
+const mins = (s) => s >= 60 ? `${Math.floor(s / 60)} นาที ${Math.round(s % 60)} วิ` : `${Math.round(s || 0)} วิ`;
+const say = (el, msg, cls) => { el.textContent = msg; el.className = "status small" + (cls ? " " + cls : ""); };
+const CH = { web: "เว็บ", mcp: "Claude (MCP)", api: "API" };
+
+async function api(method, path, body) {
+  const r = await fetch(path, { method, headers: { "x-api-key": KEY, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  const out = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(out.error || `HTTP ${r.status}`), { status: r.status });
+  return out;
+}
+
+$("saveKey").onclick = () => { KEY = $("key").value.trim(); try { localStorage.setItem("kang-key", KEY); } catch {} load(); };
+let qTimer; $("q").oninput = () => { clearTimeout(qTimer); qTimer = setTimeout(load, 200); };
+
+async function load() {
+  if (!KEY) return say($("topStatus"), "ใส่คีย์ผู้ดูแลก่อน", "err");
+  try {
+    const r = await api("GET", `/api/admin/customers?q=${encodeURIComponent($("q").value.trim())}`);
+    say($("topStatus"), "");
+    const t = r.totals;
+    $("tiles").innerHTML = [["ลูกค้า", t.customers], ["ใช้งานใน 7 วัน", t.active7d], ["วิดีโอที่ทำแล้ว", t.renders], ["ความยาวรวม", mins(t.seconds)]]
+      .map(([k, v]) => `<div class="tile"><span class="small">${k}</span><b>${esc(v)}</b></div>`).join("");
+    $("list").innerHTML = r.customers.length ? `<table><thead><tr><th>ชื่อ</th><th>ติดต่อ</th><th class="num">วิดีโอ</th><th class="num">กระเป๋า</th><th>ใช้ล่าสุด</th></tr></thead><tbody>${
+      r.customers.map((c) => `<tr data-id="${esc(c.id)}" tabindex="0" aria-selected="${c.id === current}">
+        <td><strong>${esc(c.name)}</strong>${c.admin ? ' <span class="tag">ผู้ดูแล</span>' : ""}${c.via === "email" || c.via === "google" ? ` <span class="tag">สมาชิก${c.via === "google" ? " Google" : ""}</span>` : ""}${c.profile.company ? `<div class="small">${esc(c.profile.company)}</div>` : ""}${(c.profile.tags || []).map((g) => `<span class="tag">${esc(g)}</span>`).join("")}</td>
+        <td class="small">${[c.profile.phone, c.profile.email, c.profile.line && "LINE " + c.profile.line].filter(Boolean).map(esc).join("<br>") || "–"}</td>
+        <td class="num">${c.stats.renders}</td><td class="num">${c.wallet}</td><td class="small">${ago(c.lastSeen)}</td></tr>`).join("")}</tbody></table>`
+      : `<div class="empty">${$("q").value ? "ไม่พบลูกค้าที่ตรงกับคำค้น" : "ยังไม่มีลูกค้า"}</div>`;
+  } catch (e) { say($("topStatus"), e.status === 401 ? "คีย์ไม่ถูกต้อง" : e.status === 403 ? "คีย์นี้ไม่ใช่คีย์ผู้ดูแล" : e.message, "err"); $("list").innerHTML = ""; $("tiles").innerHTML = ""; }
+}
+const pick = (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) open(tr.dataset.id); };
+$("list").addEventListener("click", pick);
+$("list").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e); } });
+
+function profileFields(c = { profile: {} }) {
+  const p = c.profile || {};
+  return `<label for="f_name">ชื่อลูกค้า *</label><input id="f_name" required value="${esc(c.name || "")}">
+    <div class="two"><div><label for="f_phone">เบอร์โทร</label><input id="f_phone" inputmode="tel" value="${esc(p.phone)}"></div>
+    <div><label for="f_email">อีเมล</label><input id="f_email" type="email" value="${esc(p.email)}"></div>
+    <div><label for="f_line">LINE ID</label><input id="f_line" value="${esc(p.line)}"></div>
+    <div><label for="f_company">บริษัท / ร้าน</label><input id="f_company" value="${esc(p.company)}"></div></div>
+    <label for="f_tags">แท็ก (คั่นด้วย ,)</label><input id="f_tags" value="${esc((p.tags || []).join(", "))}" placeholder="เช่น ร้านอาหาร, ลูกค้าประจำ">
+    <label for="f_notes">บันทึก</label><textarea id="f_notes" rows="3">${esc(p.notes)}</textarea>`;
+}
+const readFields = () => ({ name: $("f_name").value.trim(), phone: $("f_phone").value, email: $("f_email").value, line: $("f_line").value, company: $("f_company").value, tags: $("f_tags").value, notes: $("f_notes").value });
+
+$("newBtn").onclick = () => {
+  current = null;
+  $("side").innerHTML = `<h2>เพิ่มลูกค้าใหม่</h2>${profileFields()}
+    <label for="f_wallet">เครดิตเริ่มต้นในกระเป๋า</label><input id="f_wallet" type="number" min="0" value="0">
+    <div class="row" style="margin-top:12px"><button class="btn" id="createBtn" type="button">บันทึกและออกคีย์</button></div>
+    <p id="sideStatus" class="status small" role="status"></p><div id="keyOut"></div>`;
+  $("f_name").focus();
+  $("createBtn").onclick = async () => {
+    const f = readFields(); if (!f.name) { $("f_name").focus(); return say($("sideStatus"), "ใส่ชื่อลูกค้าก่อน", "err"); }
+    $("createBtn").disabled = true;
+    try {
+      const r = await api("POST", "/api/admin/users", { ...f, wallet: Number($("f_wallet").value || 0) });
+      current = r.id; await load(); await open(r.id);
+      showKey(r.api_key, "สร้างลูกค้าแล้ว");
+    } catch (e) { say($("sideStatus"), e.message, "err"); $("createBtn").disabled = false; }
+  };
+};
+
+function showKey(key, title) {
+  const box = document.createElement("div"); box.className = "card"; box.style.marginTop = "12px";
+  box.innerHTML = `<strong>${esc(title)}: คีย์ API ของลูกค้า</strong><p class="small">ส่งคีย์นี้ให้ลูกค้าใช้ใส่ในช่อง "คีย์ API" ของสตูดิโอ ระบบเก็บไว้แบบเข้ารหัส จะไม่แสดงซ้ำอีก</p>
+    <div class="keybox" id="keyText">${esc(key)}</div><div class="row" style="margin-top:8px"><button class="btn ghost" type="button" id="copyKey">คัดลอกคีย์</button><span id="copyStatus" class="small" role="status"></span></div>`;
+  $("side").prepend(box);
+  $("copyKey").onclick = async () => { try { await navigator.clipboard.writeText(key); $("copyStatus").textContent = "คัดลอกแล้ว"; } catch { $("copyStatus").textContent = "คัดลอกไม่ได้ ให้เลือกข้อความแล้วคัดลอกเอง"; } };
+}
+
+async function open(id) {
+  current = id;
+  document.querySelectorAll("#list tr[data-id]").forEach((tr) => tr.setAttribute("aria-selected", tr.dataset.id === id));
+  $("side").innerHTML = `<p class="small">กำลังโหลด…</p>`;
+  try {
+    const { customer: c, videos, projects } = await api("GET", `/api/admin/customers/${encodeURIComponent(id)}`);
+    const s = c.stats;
+    $("side").innerHTML = `<h2>${esc(c.name)}${c.admin ? ' <span class="tag">ผู้ดูแล</span>' : ""}</h2>
+      <p class="small">รหัส ${esc(c.id)} · สมัครเมื่อ ${dt(c.created)} · ใช้ล่าสุด ${ago(c.lastSeen)}${Object.keys(s.channels || {}).length ? " ผ่าน " + Object.keys(s.channels).map((k) => CH[k] || k).join(", ") : ""}</p>
+      <div class="tiles" style="margin:10px 0">
+        <div class="tile"><span class="small">วิดีโอ</span><b>${s.renders}</b>${s.failed ? `<span class="small">ไม่สำเร็จ ${s.failed}</span>` : ""}</div>
+        <div class="tile"><span class="small">ความยาวรวม</span><b>${mins(s.seconds)}</b></div>
+        <div class="tile"><span class="small">โปรเจกต์</span><b>${s.projects}</b></div>
+        <div class="tile"><span class="small">เครดิตที่ใช้</span><b>${s.creditsDaily + s.creditsWallet}</b><span class="small">ฟรี ${s.creditsDaily} · กระเป๋า ${s.creditsWallet}</span></div>
+      </div>
+      <p class="small">กระเป๋า <strong>${c.wallet}</strong> เครดิต · ฟรีวันนี้เหลือ ${c.credits.free_today.left}/${c.credits.free_today.of}</p>
+      <div class="row"><label for="addCr" style="margin:0">เติมเครดิต</label><input id="addCr" type="number" style="width:100px" value="10"><button class="btn ghost" id="addBtn" type="button">เติม</button>
+        ${c.admin ? "" : '<button class="btn ghost" id="rotBtn" type="button">ออกคีย์ใหม่</button> <button class="btn ghost" id="delBtn" type="button" style="color:var(--red);border-color:var(--red)">ลบลูกค้า</button>'}</div>
+      <p id="sideStatus" class="status small" role="status"></p>
+      <h3>โปรไฟล์</h3>${profileFields(c)}
+      <div class="row" style="margin-top:10px"><button class="btn" id="saveBtn" type="button">บันทึกโปรไฟล์</button></div>
+      <h3>หัวข้อที่ทำล่าสุด</h3>${s.topics.length ? s.topics.map((t) => `<span class="tag">${esc(t)}</span>`).join("") : '<p class="small">ยังไม่มี</p>'}
+      <h3>วิดีโอ (${videos.length})</h3>${videos.length ? `<ul class="plain">${videos.map((v) => `<li><strong>${esc(v.title)}</strong>
+        <div class="small">${dt(v.created)} · ${v.state === "done" ? `${Math.round(v.duration_s)} วิ · ${v.purged ? "ไฟล์หมดอายุแล้ว" : `<a href="${esc(v.page_url)}" target="_blank" rel="noopener">เปิดดู</a> (ถึง ${dt(v.expires_at)})`}` : v.state === "error" ? `<span class="err">ไม่สำเร็จ</span>` : esc(v.state)}${v.credit ? ` · ${v.credit.cost} เครดิต${v.credit.mode === "daily" ? "ฟรี" : ""}` : ""}</div></li>`).join("")}</ul>` : '<p class="small">ยังไม่มี</p>'}
+      <details style="margin-top:12px"><summary>โปรเจกต์ที่ยังเปิดอยู่ (${projects.length})</summary>${projects.length ? `<ul class="plain">${projects.map((p) => `<li>${esc(p.title)} <span class="small">· ${dt(p.created)} · ${p.shots} ฉาก${p.voiced ? " · มีเสียงแล้ว" : ""}</span></li>`).join("")}</ul>` : '<p class="small">ไม่มี</p>'}</details>`;
+    $("saveBtn").onclick = async () => {
+      const f = readFields(); if (!f.name) { $("f_name").focus(); return say($("sideStatus"), "ชื่อลูกค้าห้ามว่าง", "err"); }
+      try { await api("PATCH", `/api/admin/customers/${encodeURIComponent(id)}`, f); say($("sideStatus"), "บันทึกแล้ว", "good"); load(); } catch (e) { say($("sideStatus"), e.message, "err"); }
+    };
+    $("addBtn").onclick = async () => {
+      const n = Number($("addCr").value); if (!Number.isFinite(n) || !n) return say($("sideStatus"), "ใส่จำนวนเครดิต", "err");
+      try { await api("POST", `/api/admin/users/${encodeURIComponent(id)}/credits`, { add: n }); await open(id); say($("sideStatus"), `เติม ${n} เครดิตแล้ว`, "good"); load(); } catch (e) { say($("sideStatus"), e.message, "err"); }
+    };
+    if ($("delBtn")) $("delBtn").onclick = async () => {
+      if (!confirm(`ลบ "${c.name}" ถาวร? บัญชี งาน วิดีโอ และการเชื่อมต่อทั้งหมดของลูกค้าคนนี้จะหายไป ย้อนกลับไม่ได้`)) return;
+      try { const r = await api("DELETE", `/api/admin/customers/${encodeURIComponent(id)}`); current = null; $("side").innerHTML = `<p class="status small good">ลบแล้ว (งาน ${r.projects} · วิดีโอ ${r.videos})</p>`; load(); } catch (e) { say($("sideStatus"), e.message, "err"); }
+    };
+    if ($("rotBtn")) $("rotBtn").onclick = async () => {
+      if (!confirm("ออกคีย์ใหม่? คีย์เดิมของลูกค้าจะใช้ไม่ได้ทันที")) return;
+      try { const r = await api("POST", `/api/admin/customers/${encodeURIComponent(id)}/key`); showKey(r.api_key, "ออกคีย์ใหม่แล้ว"); } catch (e) { say($("sideStatus"), e.message, "err"); }
+    };
+  } catch (e) { $("side").innerHTML = `<p class="status small err">${esc(e.message)}</p>`; }
+}
+
+load();
+})();
+</script>
+</body>
+</html>

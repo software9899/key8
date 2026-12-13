@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Field-story demo "ถ้ากระทะน้ำมันลุกเป็นไฟ" (original, 7 shots). The picture is DATA: scene.js (window.FS_SCENE) + captions.js (the script). One <section data-shot> per shot id (`field-story voice` retimes them to the voice).
+     Never edit engine/*. Vertical 9:16 only (references/field-story-craft.md). -->
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="engine/motion.js"></script>
+    <script src="engine/fs-lib.js"></script>
+    <script src="engine/fs-world.js"></script>
+    <script src="engine/fs-chars.js"></script>
+    <script src="engine/fs-props.js"></script>
+    <script src="engine/fs-ui.js"></script>
+    <script src="scene.js"></script>
+    <script src="engine/fs-kit.js"></script>
+    <script src="engine/fs-validate.js"></script>
+    <link rel="stylesheet" href="look.css" />
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.8" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="29.8" data-track-index="0"></div>
+      <section id="sc-k1" class="clip" data-shot="k1" data-start="0" data-duration="5.2" data-track-index="1"></section>
+      <section id="sc-k3" class="clip" data-shot="k3" data-start="4.9" data-duration="5.7" data-track-index="2"></section>
+      <section id="sc-k4" class="clip" data-shot="k4" data-start="10.3" data-duration="3.1" data-track-index="3"></section>
+      <section id="sc-k5" class="clip" data-shot="k5" data-start="13.1" data-duration="5.5" data-track-index="4"></section>
+      <section id="sc-k6" class="clip" data-shot="k6" data-start="18.3" data-duration="3.1" data-track-index="5"></section>
+      <section id="sc-k7" class="clip" data-shot="k7" data-start="21.1" data-duration="4.4" data-track-index="6"></section>
+      <section id="sc-k8" class="clip" data-shot="k8" data-start="25.2" data-duration="4.6" data-track-index="7"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="29.8" data-track-index="20" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="29.8" data-track-index="21"></div>
+      <div id="chrome" class="clip" data-start="0" data-duration="29.8" data-track-index="22"></div>
+    </div>
+    <script>
+      // ---- engine (do not edit): validate the data, build the canvas film, or show a red error card ----
+      (function () {
+        const tl = gsap.timeline({ paused: true }), M = Motion(tl);
+        const V = (window.__FST_VALIDATION = { errors: [], warnings: [] });
+        const total = +document.querySelector("#root").dataset.duration;
+        const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const line = (p) => (typeof p === "string" ? p : p.path + ": " + p.msg + (p.fix ? " (fix: " + p.fix + ")" : ""));
+        const showProblems = (list) => {
+          V.errors.push(...list.map(line));
+          const d = document.createElement("div"); d.id = "fserr";
+          d.innerHTML = "<b>SCENE data error (" + list.length + ")</b>" + list.slice(0, 4).map((p) => "<p>" + esc(line(p).slice(0, 520)) + "</p>").join("");
+          document.querySelector("#chrome").appendChild(d);
+          tl.to({}, { duration: total }, 0);
+          console.error("field-story: " + V.errors.join("\n"));
+        };
+        try {
+          if (!window.FS_SCENE) throw Object.assign(new Error("no scene"), { problems: ["scene.js must be ONE statement: window.FS_SCENE = { light, env, hud, shots: [...] };"] });
+          const caps = window.CAPTIONS || [], shotIds = [...document.querySelectorAll("section[data-shot]")].map((s) => s.dataset.shot);
+          const all = window.FSV.validate(window.FS_SCENE, caps, shotIds);
+          V.warnings.push(...all.filter((p) => p.level === "warn").map(line));
+          const errs = all.filter((p) => p.level === "error");
+          if (errs.length) throw Object.assign(new Error("invalid scene"), { problems: errs });
+          FS.build(tl, window.FS_SCENE, M);
+        } catch (e) { showProblems(e.problems || ["engine error: " + (e && e.message ? e.message : e)]); }
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+        window.__FST_READY = true;
+      })();
+    </script>
+  </body>
+</html>
+<!-- genhaha:35fbd1a5dda6 -->

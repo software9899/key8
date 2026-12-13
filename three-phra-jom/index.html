@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="th" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>3 พระจอม อยู่ตรงไหน ห่างกันกี่กิโล</title>
+    <script>
+      // HyperFrames waits for this before frame 0: the satellite layers load asynchronously.
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.map = new Promise((res) => { window.__mapReady = res; });
+    </script>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="layers.js"></script>
+    <script src="motion.js"></script>
+    <script src="map-data.js"></script>
+    <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/jsm/" } }</script>
+    <link rel="stylesheet" href="look.css" />
+    <style>
+      body.theme-mapsat { --accent: #ffb547; --cream: #f3ead6; --sub-top: 1290px; background: #04060f; }
+      #root { background: #04060f; }
+      #topfade { position: absolute; left: 0; top: 0; width: 1080px; height: 330px; background: linear-gradient(180deg, rgba(4,6,15,.97) 0%, rgba(4,6,15,.9) 38%, rgba(4,6,15,0) 100%); } /* hides the cloud strip at the top of the overview */
+      #gl { position: absolute; left: 0; top: 0; }
+      #mapui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; pointer-events: none; }
+      .lbl { position: absolute; color: var(--cream); font-weight: 700; font-size: 44px; line-height: 1.3; text-shadow: 0 4px 18px rgba(0,0,0,.65); opacity: 0; white-space: nowrap; }
+      .lbl.big { font-size: 84px; font-weight: 800; letter-spacing: -1px; }
+      .lbl.acc, .acc { color: var(--accent); }
+      .lbl.sm { font-size: 32px; font-weight: 600; color: #b8bfd8; }
+      .lbl.ctr { left: 0; width: 1080px; text-align: center; }
+      .cap .line { font-size: 56px; font-weight: 700; color: var(--cream); text-shadow: 0 4px 16px rgba(0,0,0,.8), 0 0 2px #000; }
+      .cap .hl { color: var(--accent); }
+    </style>
+  </head>
+  <body class="theme-mapsat">
+    <!-- data-start / data-duration are rewritten by `route.mjs voice` from the real voice. One <section> per shot in captions.js (same ids). -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36.13" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="36.13" data-track-index="0"><canvas id="gl" data-layout-allow-overflow></canvas><div id="mapui"><div id="topfade"></div></div></div>
+
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="7.31" data-track-index="1">
+        <div class="lbl big ctr" id="h-t" style="top: 300px"><span class="acc">3</span> พระจอม</div>
+      </section>
+      <section id="sc-start" class="clip" data-shot="start" data-start="6.71" data-duration="3.82" data-track-index="2"></section>
+      <section id="sc-leg1" class="clip" data-shot="leg1" data-start="9.93" data-duration="5.35" data-track-index="1"></section>
+      <section id="sc-leg2" class="clip" data-shot="leg2" data-start="14.68" data-duration="7.69" data-track-index="2"></section>
+      <section id="sc-sum" class="clip" data-shot="sum" data-start="21.77" data-duration="9.83" data-track-index="1"></section>
+      <section id="sc-end" class="clip" data-shot="end" data-start="31" data-duration="5.13" data-track-index="2"></section>
+
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="36.13" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="36.13" data-track-index="5"></div>
+    </div>
+
+    <!-- 1) classic script: timeline, label helpers, karaoke subtitles. HyperFrames reads window.__timelines["main"] from here. -->
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const { $, CAP, TOTAL, at, end, atW, S, D, pop, slam, reveal, hide, punch, count } = M;
+      const W = 1080, H = 1920;
+      const SC = Array.from(document.querySelectorAll("section[data-shot]")).map((el) => ({ id: el.dataset.shot, s: parseFloat(el.dataset.start), d: parseFloat(el.dataset.duration) }));
+      M.subtitles({ avTop: null });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+
+    <!-- 2) module: the map + the journey. Build everything ONCE at the top; the clock callback sets it from t (a pure function of t). -->
+    <script type="module">
+      import { MapKit, ramp } from "./map-kit.mjs";
+      import { Route } from "./route-kit.mjs";
+      const MK = MapKit("#gl", { w: W, h: H, ui: "#mapui", origin: [100.64, 13.74] });
+      try {
+      // ---------- 1. satellite layers: written by `route.mjs layers` from layers.json (base first) ----------
+      for (const L of window.MAP_LAYERS) MK.layer(L.file, { bbox: L.bbox });
+
+      // ---------- 2. the route: named points are stops (pin + label), unnamed ones only bend the line. [lon, lat], lon first ----------
+      const R = Route(MK, [
+        { name: "มจธ. บางมด", lon: 100.4945, lat: 13.6512, h: 0 },
+        { lon: 100.5030, lat: 13.6635 }, { lon: 100.5090, lat: 13.6722 }, { lon: 100.5199, lat: 13.6853 }, { lon: 100.5213, lat: 13.6985 }, { lon: 100.5199, lat: 13.7139 }, { lon: 100.5174, lat: 13.7303 }, { lon: 100.5206, lat: 13.7463 }, { lon: 100.5258, lat: 13.7619 }, { lon: 100.5328, lat: 13.7789 }, { lon: 100.5367, lat: 13.7921 }, { lon: 100.5214, lat: 13.7976 }, { lon: 100.5211, lat: 13.8142 },
+        { name: "มจพ. บางซื่อ", lon: 100.5146, lat: 13.8195, h: 0.47, stage: "บางมด → บางซื่อ" },
+        { lon: 100.5226, lat: 13.8198 }, { lon: 100.5415, lat: 13.8009 }, { lon: 100.5356, lat: 13.7853 }, { lon: 100.5361, lat: 13.7696 }, { lon: 100.5483, lat: 13.7584 }, { lon: 100.5641, lat: 13.7532 }, { lon: 100.5804, lat: 13.7547 }, { lon: 100.5971, lat: 13.7505 }, { lon: 100.6135, lat: 13.7424 }, { lon: 100.6331, lat: 13.7425 }, { lon: 100.6495, lat: 13.7399 }, { lon: 100.6665, lat: 13.7371 }, { lon: 100.6875, lat: 13.7344 }, { lon: 100.7082, lat: 13.7321 }, { lon: 100.7304, lat: 13.7297 }, { lon: 100.7489, lat: 13.7297 }, { lon: 100.7656, lat: 13.7318 },
+        { name: "สจล. ลาดกระบัง", lon: 100.7782, lat: 13.7299, h: 1.03, stage: "บางซื่อ → ลาดกระบัง" },
+      ], { color: "#ffb547", totalKm: 66.4, approx: true });                              // totalKm: the real rail length; the drawn line is a simplified path, the counter scales to it
+      MK.credits({ mode: "end", total: TOTAL });                           // required attribution line in the last 2 s
+
+      // ---------- 3. when the marker leaves / reaches each stop: tied to the narration, so line and voice stay in sync ----------
+      R.schedule([
+        { arrive: at("b0") + 0.4, depart: at("b1") + 0.1 },
+        { arrive: end("b1") - 0.1, depart: at("c1") + 0.1 },
+        { arrive: end("c2") - 0.1 },
+      ]);
+      // ---------- 4. camera: [start time, spec]; { follow: true } rides the marker, others are fixed views (flown to over spec.dur) ----------
+      const OVERVIEW = { lon: 100.625, lat: 13.71, zoom: 10.3, up: 70 };
+      const CAM = [
+        [0, { lon: 100.6, lat: 13.2, zoom: 7.2, up: 70, zoomRate: 0.04 }],
+        [at("a2") - 0.2, { ...OVERVIEW, zoomRate: 0.03, dur: 2.2 }],
+        [at("b0") - 0.1, { lon: 100.4945, lat: 13.635, zoom: 12.2, dur: 1.8 }],
+        [at("b1") - 0.5, { follow: true, zoom: 10.9, dur: 1.4 }],
+        [at("c1") - 0.2, { ...OVERVIEW, zoomRate: 0.01, dur: 1.6 }],
+      ];
+      // text labels (HTML): at most one per beat, hide before the next
+      slam("#h-t", 0.15); hide("#h-t", at("b1") - 0.5);
+      // ---------- server footer: do not edit ----------
+      await MK.ready();
+      MapKit.clock(tl, TOTAL, (t) => {
+        R.cam(t, CAM);          // camera first (the marker's heading uses it) …
+        R.frame(t);             // … then line, marker, pins, labels, stage title, distance / time chip
+      }, MK);
+      tl.seek(0);
+      } finally { window.__mapReady(); }
+    </script>
+  </body>
+</html>
+<!-- genhaha:915fb0ee0889 -->

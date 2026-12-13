@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-podcast",
+  "var": "PC",
+  "driver": "podcast",
+  "prefix": "PC",
+  "images": false,
+  "imageWhy": "a podcast clip is voices plus a waveform design"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "chat-04",
+  "type": "chat",
+  "group_index": 0,
+  "title": "รายการซื้อของ · คุยกับเพื่อน",
+  "duration_s": 15.000227,
+  "video": "/production/chat-04/video.mp4",
+  "poster": "/production/chat-04/poster.jpg",
+  "captions": "/production/chat-04/captions.srt",
+  "script": "/production/chat-04/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "c2946ec13a4d88762a13c07fe5ca3197f3a30ef7cda199a7f4c8d8c346399552",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

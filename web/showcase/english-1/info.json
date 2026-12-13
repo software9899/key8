@@ -1,0 +1,16 @@
+{
+  "id": "english-1",
+  "type": "english",
+  "group_index": 1,
+  "title": "สั่งกาแฟอย่างสุภาพ",
+  "duration_s": 13.499837,
+  "video": "/showcase/english-1/video.mp4",
+  "poster": "/showcase/english-1/poster.jpg",
+  "captions": "/showcase/english-1/captions.srt",
+  "script": "/showcase/english-1/script.txt",
+  "playable": true,
+  "published": false,
+  "example": true,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null
+}

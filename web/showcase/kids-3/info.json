@@ -1,0 +1,16 @@
+{
+  "id": "kids-3",
+  "type": "kids",
+  "group_index": 3,
+  "title": "สะพานของกระต่าย",
+  "duration_s": 15.460544,
+  "video": "/showcase/kids-3/video.mp4",
+  "poster": "/showcase/kids-3/poster.jpg",
+  "captions": "/showcase/kids-3/captions.srt",
+  "script": "/showcase/kids-3/script.txt",
+  "playable": true,
+  "published": false,
+  "example": true,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null
+}

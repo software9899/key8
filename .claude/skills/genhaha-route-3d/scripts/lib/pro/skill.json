@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-route-3d",
+  "var": "RT",
+  "driver": "route-3d",
+  "prefix": "RT",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (three.js toy city, no image provider)"
+}

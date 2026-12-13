@@ -1,0 +1,22 @@
+{
+  "id": "kids-09",
+  "type": "kids",
+  "group_index": 0,
+  "title": "รองเท้าของกระต่าย",
+  "duration_s": 12.236916,
+  "video": "/production/kids-09/video.mp4",
+  "poster": "/production/kids-09/poster.jpg",
+  "captions": "/production/kids-09/captions.srt",
+  "script": "/production/kids-09/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "e56a87e5f5df253186b5cc9a64b4b1e92f521f55a415c2a59797d087f9b83358",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

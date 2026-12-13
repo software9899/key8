@@ -1,0 +1,22 @@
+{
+  "id": "illustration-05",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "สายชาร์จพันกัน · มุมเล็กของวัน",
+  "duration_s": 11.697835,
+  "video": "/production/illustration-05/video.mp4",
+  "poster": "/production/illustration-05/poster.jpg",
+  "captions": "/production/illustration-05/captions.srt",
+  "script": "/production/illustration-05/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "cd435d3f2f2ddbf92c2ec2909c7b960267a16029f381f1d9bdd634d5571f1557",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

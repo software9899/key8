@@ -1,0 +1,22 @@
+{
+  "id": "illustration-07",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "ต้นไม้ที่ตั้งชื่อ · มุมเล็กของวัน",
+  "duration_s": 14.653492,
+  "video": "/production/illustration-07/video.mp4",
+  "poster": "/production/illustration-07/poster.jpg",
+  "captions": "/production/illustration-07/captions.srt",
+  "script": "/production/illustration-07/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "bb3f76329288076a275c8e538c6bc2df09caf5ffa0ef0089815fd09d0af291b3",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

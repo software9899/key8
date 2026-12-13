@@ -1,0 +1,22 @@
+{
+  "id": "english-21",
+  "type": "english",
+  "group_index": 0,
+  "title": "บอกความชอบ",
+  "duration_s": 12.62288,
+  "video": "/production/english-21/video.mp4",
+  "poster": "/production/english-21/poster.jpg",
+  "captions": "/production/english-21/captions.srt",
+  "script": "/production/english-21/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "f73590c40d6a84f30f16f17d67b8904713e95e836d03e96f24d2e3c59d4157ca",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

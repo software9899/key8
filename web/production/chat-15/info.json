@@ -1,0 +1,22 @@
+{
+  "id": "chat-15",
+  "type": "chat",
+  "group_index": 0,
+  "title": "ลิ้นชักแห่งความลับ · คุยกับเพื่อน",
+  "duration_s": 12.965238,
+  "video": "/production/chat-15/video.mp4",
+  "poster": "/production/chat-15/poster.jpg",
+  "captions": "/production/chat-15/captions.srt",
+  "script": "/production/chat-15/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "16f42e91ed6fd570964e63e481568e3ceb17cd07a93d373e2aa77385529fb34b",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

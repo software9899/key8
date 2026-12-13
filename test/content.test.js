@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import vm from 'node:vm';
+import {Readable} from 'node:stream';
+import {execFileSync} from 'node:child_process';
+process.env.DATA_DIR=fs.mkdtempSync(path.join(os.tmpdir(),'kang-content-'));
+process.env.CLAUDE_CLI='off';
+const {validatePlan,sceneScript}=await import('../src/music/plan.js');
+const {musicLayout}=await import('../src/music/layout.js');
+const {musicPayload,generateMusic}=await import('../src/music/provider.js');
+const {produceMedia}=await import('../worker/produce.js');
+const {sanitize}=await import('../src/script.js');
+const {timelineQuality}=await import('../src/automation/quality.js');
+const engine=await import('../src/automation/engine.js'),store=await import('../src/automation/store.js'),db=await import('../src/store.js'),social=await import('../src/social/index.js'),profiles=await import('../src/social/profiles.js'),svc=await import('../src/service.js');
+const raw={title:'คืนฝนพรำ',prompt:'Gentle ambient piano, soft strings, 80 BPM, original instrumental, 90 seconds',lyrics:'[Verse]\nแสงไฟอุ่นในคืนฝนพรำ',scenes:[{section:'Intro',description:'แสงไฟริมหน้าต่าง',caption:'คืนฝนพรำ',weight:1},{section:'Outro',description:'แสงเช้าทาบท้องฟ้า',caption:'วันใหม่',weight:2}]};
+test('instrumental mode strips lyrics and sends a real no-vocals parameter',()=>{const p=validatePlan(raw,true),body=musicPayload(p);assert.equal(p.lyrics,'');assert.equal(body.is_instrumental,true);assert.ok(!('lyrics' in body));assert.match(body.prompt,/No vocals/);const vocal=musicPayload(validatePlan(raw,false));assert.match(vocal.lyrics,/Verse/);assert.throws(()=>validatePlan({...raw,lyrics:''},false),/เนื้อร้อง/);assert.throws(()=>validatePlan({...raw,scenes:[]},true),/ฉาก/);});
+test('scene layout covers measured music duration and can omit all captions',()=>{const p=validatePlan(raw,true),script=sceneScript(p),layout=musicLayout(p,script,90,false);assert.equal(layout.script.shots[0].end,30);assert.equal(layout.script.shots[1].end,90);assert.deepEqual(layout.timeline,[]);assert.equal(timelineQuality([],90,{allowEmpty:true}).passed,true);assert.equal(timelineQuality([],90).passed,false);assert.equal(musicLayout(p,script,90,true).timeline.length,2);});
+test('instrumental and vocal songs never invoke speech TTS',async()=>{for(const type of ['music_instrumental','music_vocal']){let music=0,voice=0;const plan=validatePlan(raw,type==='music_instrumental');const r=await produceMedia({content_type:type,music_plan:plan,script:sceneScript(plan),captions:false},'/tmp',{voiceGenerator:async()=>{voice++;throw Error('must not speak');},musicGenerator:async()=>{music++;return {audio:'/fixture.mp3',total:90,provider:'fixture'};}});assert.equal(voice,0);assert.equal(music,1);assert.equal(r.data.visual_style,'illustration');assert.equal(r.data.total,90);}});
+test('chat speakers survive sanitization and worker render conversion',async()=>{const script=sanitize({title:'ถามตอบ',shots:[{id:'s1',lines:[{t:'สวัสดี',speaker:'เอ'},{t:'สวัสดีเหมือนกัน',speaker:'บี'}]}]}).script;const r=await produceMedia({content_type:'chat',visual_style:'chat',script,seconds:45},'/tmp',{voiceGenerator:async s=>({script:{...s,shots:s.shots.map(sh=>({...sh,start:0,end:3}))},timeline:[{si:0,li:0,start:0,end:1,text:'สวัสดี'},{si:0,li:1,start:1,end:3,text:'สวัสดีเหมือนกัน'}],total:3,audio:'/fixture.wav'})});assert.deepEqual(r.data.script.shots[0].speakers,['เอ','บี']);assert.equal(r.data.visual_style,'chat');assert.equal(script.shots[0].lines[0].say,undefined);});
+test('generated music is validated and cached, uncertain paid calls never repeat',async()=>{const previous=process.env.MINIMAX_MUSIC_API_KEY;process.env.MINIMAX_MUSIC_API_KEY='fixture-only';try{const dir=path.join(process.env.DATA_DIR,'audio');fs.mkdirSync(dir);const file=path.join(dir,'test.mp3');execFileSync('ffmpeg',['-y','-v','error','-f','lavfi','-i','sine=frequency=440:duration=2','-c:a','libmp3lame',file]);let calls=0;const fetcher=async(_url,opts)=>{calls++;assert.equal(JSON.parse(opts.body).is_instrumental,true);return Response.json({base_resp:{status_code:0},data:{status:2,audio:fs.readFileSync(file).toString('hex')}});};const p=validatePlan(raw,true);const a=await generateMusic(p,dir,{fetcher});assert.ok(a.total>1);assert.ok(fs.existsSync(a.audio));const b=await generateMusic(p,dir,{fetcher});assert.equal(b.cached,true);assert.equal(calls,1);
+ const failDir=path.join(dir,'fail');let failed=0;const failing=async()=>{failed++;throw Error('network');};await assert.rejects(generateMusic(p,failDir,{fetcher:failing}),/สร้างเพลงไม่สำเร็จ/);await assert.rejects(generateMusic(p,failDir,{fetcher:failing}),/pending/);assert.equal(failed,1);
+ }finally{if(previous===undefined)delete process.env.MINIMAX_MUSIC_API_KEY;else process.env.MINIMAX_MUSIC_API_KEY=previous;}});
+test('channel content, visual format and capable-worker routing are enforced',async()=>{const user={id:'content_owner',admin:true};db.put('users',user);const c=social.createChannels(user,{name:'เปียโน',platform:'youtube'})[0];profiles.update(user,c.id,{content_type:'music_instrumental',visual_style:'illustration'});assert.equal(engine.settings(user,c.id).content_type,'music_instrumental');engine.update(user,c.id,{content_type:'music_instrumental',visual_style:'illustration',captions:false,music:{seconds:90,bpm:80}});assert.throws(()=>engine.update(user,c.id,{visual_style:'madeup'}),/ไม่ถูกต้อง/);
+ const [r]=await engine.prepare(user,c.id,{topics:['เปียโนริมหน้าต่างยามฝนตก']});const p=svc.createProject(user,{title:r.topic,channel:c.id,style:'illustration'});svc.setScript(user,p.project_id,sceneScript(validatePlan(raw,true)));assert.throws(()=>svc.startVoice(user,p.project_id),/ไม่ใช้เสียงพูด/);assert.throws(()=>svc.generateVoice(user,p.project_id),/ไม่ใช้เสียงพูด/);store.put('runs',{...r,project:p.project_id,music_plan:validatePlan(raw,true),state:'render_queued'});
+ const w=engine.workerAuth(engine.createWorker(user,'Music worker').token);assert.equal(engine.claim(w),null);const task=engine.claim(w,{music:true});assert.equal(task.content_type,'music_instrumental');engine.completion(w,task.id,task.lease,{timeline:[],duration:90,voice_provider:'fixture'});assert.equal(store.get('runs',task.id).duration,90);engine.workerFail(w,task.id,task.lease,'ambiguous');assert.equal(store.get('runs',task.id).state,'needs_review');
+});
+test('illustration and chat renderers draw captions/speakers without the stickman renderer',async()=>{const text=[],rects=[];const ctx=new Proxy({measureText:s=>({width:String(s).length*20}),createLinearGradient:()=>({addColorStop(){}}),fillText:s=>text.push(s),roundRect:(...args)=>rects.push(args)},{get:(o,k)=>k in o?o[k]:(()=>{}),set:(o,k,v)=>(o[k]=v,true)});const canvas={getContext:()=>ctx};const context={window:{},Image:class{set src(_){this.width=400;this.height=400;queueMicrotask(()=>this.onload());}},console};vm.createContext(context);for(const f of ['illustration','chat'])vm.runInContext(fs.readFileSync(new URL('../kit/'+f+'.js',import.meta.url),'utf8'),context);
+ const data={script:{title:'แชต',shots:[{start:0,end:5,art:'<svg/>',lines:['hello','world'],speakers:['เอ','บี']}]},timeline:[{si:0,li:0,start:0,end:2,text:'hello'},{si:0,li:1,start:2,end:5,text:'world'}],total:5};const draw=await context.window.IllustrationKit.make(canvas,data);draw(1);assert.ok(text.includes('hello'));text.length=0;context.window.ChatKit.make(canvas,data)(3);assert.ok(text.includes('เอ'));assert.ok(text.includes('บี'));assert.ok(rects.some(r=>r[0]===65));assert.ok(rects.some(r=>r[0]===275));});
+test('captionless music upload stays in review and exports a separate soundtrack',async()=>{
+ const user={id:'content_owner',admin:true},r=store.list('runs',user.id)[0];store.put('runs',{...r,state:'render_queued',render_attempts:0});
+ const worker=engine.workerAuth(engine.createWorker(user,'Export test').token),task=engine.claim(worker,{music:true});engine.completion(worker,task.id,task.lease,{timeline:[],duration:4,voice_provider:'fixture-music'});
+ const file=path.join(process.env.DATA_DIR,'music-video.mp4');execFileSync('ffmpeg',['-y','-v','error','-f','lavfi','-i','color=c=white:s=180x320:d=4','-f','lavfi','-i','sine=frequency=440:duration=4','-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-shortest',file]);
+ const req=Readable.from(fs.readFileSync(file));req.is=()=>true;req.headers={};await engine.receive(worker,task.id,task.lease,req);
+ const settings=store.get('settings',r.channel);store.put('settings',{...settings,mode:'auto'});await engine.tick();assert.equal(store.get('runs',r.id).state,'needs_review');
+ assert.ok(fs.statSync(engine.musicAudio(user,r.id)).size>0);assert.throws(()=>engine.musicAudio({id:'outsider'},r.id),/ไม่พบงาน/);const job=db.get('jobs','j_auto_'+r.id);assert.match(svc.jobView(job).audio_url,/music.m4a$/);assert.equal(fs.readFileSync(path.join(db.jobDir(job.id),'video.srt'),'utf8'),'');
+});
+test.after(()=>fs.rmSync(process.env.DATA_DIR,{recursive:true,force:true}));
+
+test('kids, music and bubble queues retain their content pipeline and daily posting slots',async()=>{
+ const user={id:'daily_types_owner',admin:true};db.put('users',user);
+ for(const [name,content_type,visual_style] of [['นิทาน','story','kids'],['เพลง','music_vocal','illustration'],['บทสนทนา','chat','chat']]){
+  const c=social.createChannels(user,{name,platform:'youtube'})[0];profiles.update(user,c.id,{content_type,visual_style});engine.dailyCadence(user,c.id,{count:3});
+  const [run]=await engine.prepare(user,c.id,{count:1,topics:[name+' เพื่อนตัวน้อยค้นพบความสุขในวันธรรมดา']});
+  assert.equal(run.content_type,content_type);assert.equal(run.visual_style,visual_style);assert.equal(run.state,'queued');assert.ok(run.publish_at>Date.now());
+  const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit'}).format(run.publish_at);assert.ok(['09:00','14:00','19:00'].includes(time));
+ }
+});

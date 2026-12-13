@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- ASCII 3D (demo "Voyager 1: one light-day from Earth", 7 shots). The picture is DATA: scene.js = `const SCENE = {…}`, the script is captions.js. One <section data-shot> per shot id (ascii-3d sync writes them,
+     ascii-3d voice retimes them to the voice). three.js draws each shot tiny, then one glyph per cell on ONE canvas (engine/ax-kit.mjs). Never edit engine/*. Portrait 1080x1920 only. -->
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script>
+      // HyperFrames waits for this promise before capturing; ascii-3d check / frames wait for window.__ASC_READY and read window.__ASC_VALIDATION
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.ax = new Promise((res) => {
+        window.__axReady = () => {
+          const issues = window.__AX_VALIDATION || [], shown = document.querySelectorAll("#axerr p");
+          const txt = (p) => (typeof p === "string" ? p : p.path + ": " + p.msg + (p.fix ? "  (fix: " + p.fix + ")" : ""));
+          const errors = issues.filter((p) => p.level === "error").map(txt);
+          if (!errors.length && shown.length) shown.forEach((p) => errors.push(p.textContent));
+          window.__ASC_VALIDATION = { errors, warnings: issues.filter((p) => p.level !== "error").map(txt) };
+          window.__ASC_READY = true; res();
+        };
+      });
+    </script>
+    <script src="vendor/gsap.min.js"></script>
+    <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="engine/ax-schema.js"></script>
+    <script src="engine/ax-validate.js"></script>
+    <link rel="stylesheet" href="ax.css" />
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="29" data-track-index="0"><canvas id="ax-out" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <!-- ax:sections -->
+      <section id="sc-v1" class="clip" data-shot="v1" data-start="0" data-duration="4.0" data-track-index="1"></section>
+      <section id="sc-v2" class="clip" data-shot="v2" data-start="4.0" data-duration="4.4" data-track-index="2"></section>
+      <section id="sc-v3" class="clip" data-shot="v3" data-start="8.4" data-duration="5.0" data-track-index="3"></section>
+      <section id="sc-v4" class="clip" data-shot="v4" data-start="13.4" data-duration="4.2" data-track-index="4"></section>
+      <section id="sc-v5" class="clip" data-shot="v5" data-start="17.6" data-duration="3.6" data-track-index="5"></section>
+      <section id="sc-v6" class="clip" data-shot="v6" data-start="21.2" data-duration="4.2" data-track-index="6"></section>
+      <section id="sc-v7" class="clip" data-shot="v7" data-start="25.4" data-duration="3.6" data-track-index="7"></section>
+      <!-- /ax:sections -->
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="29" data-track-index="30" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      window.__sceneError = null;
+      window.addEventListener("error", (e) => { if (!window.__sceneError) window.__sceneError = e.message + (e.lineno ? " (line " + e.lineno + ")" : ""); });
+    </script>
+    <script src="scene.js"></script>
+    <script type="module">
+      import { boot } from "./engine/ax-boot.mjs";
+      boot(tl);
+    </script>
+  </body>
+</html>
+<!-- genhaha:7522acb5ce63 -->

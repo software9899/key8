@@ -1,0 +1,41 @@
+/* look.css — pixel-video look: one low-res canvas scaled ×6 under full-resolution Kanit text.
+   Phone safe area (Reels / TikTok / Shorts on 1080×1920): text only between y 250 and y 1520, and nothing right of x 960 below y 900. */
+
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 700; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 800; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+
+:root {
+  --bg: #06101f;
+  --cream: #f3ead6;
+  --accent: #f4b434;   /* keywords in [brackets], label accents */
+  --ink: #141a3c;      /* text outline */
+  --sub-top: 1290px;   /* subtitles sit on the ground under the horizon (canvas y 208 = 1248 px) */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--cream); font-family: "Kanit", system-ui, sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+.clip { position: absolute; inset: 0; }
+.scene-inner { position: absolute; inset: 0; }
+
+/* the pixel canvas: 180×320 logical pixels → 1080×1920 */
+#px { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; image-rendering: pixelated; image-rendering: crisp-edges; transform-origin: 50% 55%; }
+
+/* labels: at most one per beat; hook title top 270, other labels top ≥ 280 */
+.lbl { position: absolute; left: 0; width: 1080px; text-align: center; color: var(--cream); font-weight: 800; line-height: 1.15; opacity: 0; white-space: nowrap;
+  text-shadow: 0 5px 0 var(--ink), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 4px 0 var(--ink), 0 -4px 0 var(--ink), 4px 4px 0 var(--ink), -4px 4px 0 var(--ink), 4px -4px 0 var(--ink), -4px -4px 0 var(--ink); }
+.lbl.big { font-size: 96px; letter-spacing: -1px; }
+.lbl.mid { font-size: 76px; }
+.lbl .acc { color: var(--accent); }
+.lbl .l2 { display: block; }          /* second line — never use <br> */
+.num { font-variant-numeric: tabular-nums; }
+
+/* karaoke subtitles */
+#captions { z-index: 50; pointer-events: none; }
+.cap { position: absolute; left: 120px; right: 120px; top: var(--sub-top); text-align: center; opacity: 0; }
+.cap .line { display: inline-block; max-width: 840px; text-wrap: balance; font-size: 54px; font-weight: 700; line-height: 1.32; color: var(--cream);
+  text-shadow: 0 5px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 3px 0 var(--ink), 0 -3px 0 var(--ink), 3px 3px 0 var(--ink), -3px 3px 0 var(--ink), 3px -3px 0 var(--ink), -3px -3px 0 var(--ink); }
+.cap .hl { color: var(--accent); }
+.cap .w { display: inline-block; white-space: pre; }
+/* genhaha:54f65d2889b8 */

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="plates.js"></script>
+    <script src="motion.js"></script>
+    <script src="stickman2-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <link rel="stylesheet" href="stickman2.css" />
+  </head>
+  <body class="theme-sketch">
+    <!-- data-start / data-duration are rewritten by `stickman2 voice` (one <section data-shot="id"> per shot in captions.js) -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="38" data-track-index="0"></div>
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg" font-family="Kanit, sans-serif"></svg>
+      <div id="chips"></div>
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="7" data-track-index="1"></section>
+      <section id="sc-calc" class="clip" data-shot="calc" data-start="7.2" data-duration="6.7" data-track-index="2"></section>
+      <section id="sc-total" class="clip" data-shot="total" data-start="14.2" data-duration="5.3" data-track-index="1"></section>
+      <section id="sc-split" class="clip" data-shot="split" data-start="19.7" data-duration="8.2" data-track-index="2"></section>
+      <section id="sc-end" class="clip" data-shot="end" data-start="28.2" data-duration="6.8" data-track-index="1"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="38" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="38" data-track-index="5"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const { $, TOTAL, at, atW } = M;
+      const K = StickKit("#svg");              // StickKit("#svg", { scan: true }) adds faint scan-lines; { wobble: 0 } turns the pen wobble off
+      const FL = 1410;                         // floor line of every character (the subtitle lane starts at y 1488)
+      const CH = $("#chips");
+      const cutAt = (key) => at(key) - 0.12;   // a picture may lead its first word by at most 0.12 s
+      const LIST = [[0, "hook"], [cutAt("b1"), "calc"], [cutAt("c1"), "total"], [cutAt("d1"), "split"], [cutAt("e1"), "end"]];
+      const cut = K.cuts(LIST, TOTAL), upd = {};
+      const hideOf = (id) => { const i = LIST.findIndex((l) => l[1] === id); return (LIST[i + 1] ? LIST[i + 1][0] : TOTAL) - 0.2; };
+      // the two recurring characters: define once, reuse the same preset in every scene
+      const EVERY = { base: "hoodie" }, BIZ = { base: "suit" };
+      const chips = (o, ats, hide) => K.chip(CH, o).show(tl, ats, hide);
+
+      // 1 · hook: everyman with a snack
+      { const S = K.scene("hook", { bg: "paper" }), m = K.man(S.pop, EVERY), sn = K.prop(S.pop, "snack", { x: 760, y: 880, s: 1.5 });
+        chips({ lines: ["ขนมวันละ [20 บาท]"] }, [at("a1") + 0.1], hideOf("hook"));
+        chips({ lines: ["นิดเดียว...จริงไหม?"], top: 450 }, [at("a2") + 0.2], hideOf("hook"));
+        upd.hook = (t) => { m.at(320, FL, 1.05).face(t < at("a2") ? "happy" : t < at("a3") ? "flat" : "think").pose(t < at("a2") ? "cheeks" : "stand", t); sn.pop(t, at("a1") + 0.15); }; }
+
+      // 2 · calc: a year of days on the wall calendar
+      { const S = K.scene("calc", { bg: "paper" }), m = K.man(S.pop, EVERY), cal = K.prop(S.pop, "wallcal", { x: 740, y: 840, s: 1.3 }), yc = K.prop(S.pop, "yearchip", { x: 760, y: 1060, s: 0.9 });
+        chips({ lines: ["20 บาท × [365 วัน]"] }, [atW("b1", "365") - 0.1], hideOf("calc"));
+        upd.calc = (t) => { m.at(280, FL, 1.05).face(t < at("b2") ? "neutral" : "think").pose("point", t); cal.pop(t, at("b1") + 0.1); cal.api.ticks(K.ramp(t, at("b1") + 0.7, at("b3")) * 20); yc.pop(t, atW("b2", "ปฏิทิน")); }; }
+
+      // 3 · total: the number counts up (arithmetic only)
+      { const S = K.scene("total", { bg: "paper" }), m = K.man(S.pop, EVERY), n = K.num(S.pop, { x: 600, y: 860, size: 170 }), ar = K.prop(S.pop, "arrowup", { x: 920, y: 1120, s: 0.9 });
+        chips({ lines: ["รวม [ต่อปี]"] }, [at("c1") + 0.1], hideOf("total"));
+        chips({ lines: ["ตัวเลขเป็นตัวอย่างคำนวณ"], small: true, top: 440 }, [at("c1") + 1.2], hideOf("total"));
+        upd.total = (t) => { m.at(260, FL, 1.05).face(t < at("c2") ? "wide" : "excited").pose(t < at("c2") ? "stand" : "cheeks", t); n.show(t, at("c1") + 0.2, { from: 0, to: 7300, dur: 1.6, suffix: " ฿" }); ar.pop(t, at("c2")); }; }
+
+      // 3b · split: bad habit (left) vs good habit (right)
+      { const S = K.scene("split", { bg: "paper", floor: false }), L = K.man(S.pop, EVERY), R = K.man(S.pop, BIZ), sl = K.prop(S.pop, "splitline", { x: 540, y: 1250, s: 1 }), sn = K.prop(S.pop, "snack", { x: 270, y: 890, s: 0.8 }), jar = K.prop(S.pop, "jar", { x: 810, y: 900, s: 0.8 });
+        sl.static();
+        chips({ lines: ["ซื้อ [ทุกวัน]"] }, [at("d1") + 0.2], hideOf("split"));
+        upd.split = (t) => { L.at(270, FL, 0.85, 1).face(t < at("d3") ? "happy" : "flat").pose("stand", t); R.at(810, FL, 0.85, -1).face(t < at("d2") ? "neutral" : "confident").pose(t < at("d2") ? "stand" : "point", t);
+          sn.pop(t, at("d1") + 0.3); jar.pop(t, at("d2") + 0.1); jar.api.fill(K.ramp(t, at("d2") + 0.6, at("d3") + 1.5)); }; }
+
+      // 4 · end: both characters, a natural closing question
+      { const S = K.scene("end", { bg: "paper" }), L = K.man(S.pop, EVERY), R = K.man(S.pop, BIZ), cs = K.prop(S.pop, "cash", { x: 540, y: 1180, s: 1.1, n: 4 }), q = K.prop(S.pop, "question", { x: 540, y: 820, s: 1 });
+        chips({ lines: ["ลอง[นับ]ดูไหม?"] }, [at("e2") + 0.3], hideOf("end"));
+        upd.end = (t) => { L.at(210, FL, 0.95, 1).face("happy").pose("wave", t); R.at(870, FL, 0.95, -1).face("confident").pose("stand", t); cs.pop(t, at("e1") + 0.2); q.pop(t, at("e2") + 0.2); }; }
+
+      StickKit.clock(tl, TOTAL, (t) => {
+        const b = cut(t), S = K.show(b.id, t);
+        K.enter(S, b.lt);
+        K.camera(S, { x: 540, y: 1050, z: 1 + 0.05 * K.ease(b.lt / Math.max(1, b.t1 - b.t0)) });
+        upd[b.id](t, b);
+      });
+      M.subtitles();
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:ba95890b09fd -->

@@ -1,0 +1,26 @@
+/* sp.css — shadow-puppet. Deliberately NOT look.css (filter / mix-blend rules there switch HyperFrames' fast capture off). Flat only.
+   Kanit (SIL Open Font License 1.1, redistribution allowed) is the only font. Subtitle band: top of the cloth, y 262–440 (two lines at most) (inside the phone safe area 250–1520). */
+@font-face { font-family: "Kanit"; font-weight: 400; src: url("assets/fonts/Kanit-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #150a04; font-family: "Kanit", sans-serif; }
+body { --sub-top: 262px; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.clip { position: absolute; inset: 0; }
+#chrome, #captions { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+#stage svg { position: absolute; left: 0; top: 0; }
+/* karaoke subtitles written by motion.js: one .cap per spoken line, words pop in as they are spoken */
+.cap { position: absolute; left: 120px; width: 840px; top: var(--sub-top); text-align: center; opacity: 0; }
+.cap .line { display: block; font-size: 62px; font-weight: 600; line-height: 1.28; color: #ffe7b0; text-wrap: balance; -webkit-text-stroke: 14px #24120a; paint-order: stroke fill; text-shadow: 0 4px 0 rgba(20, 8, 2, 0.5); }
+.cap .ph { display: inline-block; white-space: nowrap; }
+.cap .ph + .ph { margin-left: 0.3em; }
+.cap .line.wordwrap .ph { display: inline; white-space: normal; }
+.cap .w { display: inline-block; white-space: pre; }
+.cap .hl { color: #ffffff; }
+/* cover title (shadow-puppet cover --title "a|b") */
+.coTitle { position: absolute; left: 60px; right: 60px; top: 330px; text-align: center; font-size: 104px; font-weight: 600; line-height: 1.1; color: #ffe7b0; -webkit-text-stroke: 22px #24120a; paint-order: stroke fill; }
+/* red "SCENE data error" card (validate.js): shown instead of a blank frame, inside the safe area */
+#sperr { position: absolute; left: 50px; top: 270px; width: 980px; max-height: 1210px; overflow: hidden; padding: 28px 34px; border-radius: 28px; background: rgba(120, 16, 28, 0.97); border: 6px solid #ffd98f; color: #fff; font-size: 30px; line-height: 1.3; font-weight: 600; z-index: 99; }
+#sperr b { display: block; font-size: 44px; color: #ffd98f; margin-bottom: 12px; }
+#sperr p { margin: 0 0 10px; word-break: break-word; }
+/* genhaha:e7c3f6f7c9d4 */

@@ -1,0 +1,22 @@
+{
+  "id": "illustration-10",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "วันไม่มีแจ้งเตือน · มุมเล็กของวัน",
+  "duration_s": 11.76888,
+  "video": "/production/illustration-10/video.mp4",
+  "poster": "/production/illustration-10/poster.jpg",
+  "captions": "/production/illustration-10/captions.srt",
+  "script": "/production/illustration-10/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "b2f0042b5500e049f79dda7fa45fc688d8a2d1b5e9bc9801cab8ba918c5572fb",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

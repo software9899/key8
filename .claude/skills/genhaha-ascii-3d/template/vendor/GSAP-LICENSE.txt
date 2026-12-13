@@ -1,0 +1,3 @@
+GSAP (gsap.min.js) is (c) GreenSock, Inc. and is used here under the GreenSock Standard "no charge" License:
+https://gsap.com/standard-license/  (free for use in this kind of project; not for building a competing animation tool).
+three.js (three.module.min.js and addons) is MIT licensed: see three/LICENSE.txt.

@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local (runs on the user's computer) | connector. access: free | paid | sub — the value lives in D1 skills.access and is written when publish-skill.mjs inserts the row (free = anyone may download). style: the MCP style it drives. sort: list order.",
+  "name": "หนังตะลุง เงาหนัง นิทานพื้นบ้านบนจอผ้า (Shadow Puppet)",
+  "name_en": "Shadow Puppet — Thai shadow-theatre folk tales",
+  "summary": "ทำคลิปนิทานแนวตั้ง 9:16 สไตล์หนังตะลุง ตัวหนังสีน้ำตาลดำฉลุลายบนจอผ้าที่ส่องด้วยตะเกียง ตัวตลก ยักษ์ พระเอก ฤๅษี ลิง ขยับข้อต่อ ฉากเลื่อนตามกล้อง เปลี่ยนฉากด้วยบานไม้ จบด้วยม่านวงกลมและตะเกียงดับ เสียงพากย์ไทยฟรี ซับคาราโอเกะไม่ตัดกลางคำ เพลงและเสียงประกอบสร้างจากโค้ด ฟรีบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make vertical 9:16 Thai shadow-puppet (nang talung) folk tales: pierced leather puppets (clown, giant, hero, hermit, monkey) on a lamp-lit cloth screen, 12 scenery pieces, 4 ready backdrops, a scrolling camera, wooden wipes and a closing iris, with a free edge-tts voice, karaoke subtitles that never break a word, and synthesized SFX and music. Free on your computer, no API key",
+  "kind": "skill",
+  "style": "shadow-puppet",
+  "access": "free",
+  "mode": "local",
+  "sort": 64
+}

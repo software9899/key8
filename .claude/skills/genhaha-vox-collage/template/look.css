@@ -1,0 +1,24 @@
+/* vx-look.css — the slim base look of vox-collage (a SUBSET of look.css: fonts, reset, stage, subtitles). Why not look.css: it contains filter:blur / drop-shadow / mix-blend-mode rules; HyperFrames scans
+   every stylesheet for them and, when it finds one, turns its fast capture off (docs/39 §7). Flat only: no filter / blend / animation here. */
+@font-face { font-family: "Kanit"; font-weight: 400; src: url("assets/fonts/Kanit-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 500; src: url("assets/fonts/Kanit-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 700; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 800; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 900; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #efe6d3; color: #fff; font-family: "Kanit", system-ui, sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.clip { position: absolute; inset: 0; }
+#stage svg { position: absolute; left: 0; top: 0; }
+#captions { z-index: 50; pointer-events: none; }
+.cap { position: absolute; left: 110px; right: 110px; top: var(--sub-top); text-align: center; opacity: 0; }
+.cap .line { display: inline-block; max-width: 860px; text-wrap: balance; font-size: 68px; font-weight: 800; line-height: 1.22; color: #fff; -webkit-text-stroke: 15px rgba(18, 14, 10, 0.7); paint-order: stroke fill; }
+.cap .w { display: inline-block; white-space: pre; }
+
+/* vx.css — vox-collage theme hooks (subtitle position, error card). Flat only: no filter / blend / animation (keeps HyperFrames' fast capture eligible). */
+body.theme-vox { --sub-top: 1330px; }
+#vxerr { position: absolute; left: 40px; right: 40px; top: 300px; padding: 28px 32px; background: #b3261e; color: #fff; font: 600 30px/1.35 "Kanit", sans-serif; border-radius: 14px; z-index: 99; }
+#vxerr b { display: block; font-size: 38px; margin-bottom: 12px; }
+#vxerr p { margin: 10px 0; word-break: break-word; }
+/* genhaha:529e22854d2a */

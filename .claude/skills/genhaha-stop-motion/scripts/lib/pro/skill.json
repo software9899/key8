@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-stop-motion",
+  "var": "SMO",
+  "driver": "stop-motion",
+  "prefix": "SMO",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (paper cut-out shapes painted on a canvas)"
+}

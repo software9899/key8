@@ -1,0 +1,22 @@
+{
+  "id": "stickman-03",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "แก้วน้ำบนโต๊ะ",
+  "duration_s": 12.323079,
+  "video": "/production/stickman-03/video.mp4",
+  "poster": "/production/stickman-03/poster.jpg",
+  "captions": "/production/stickman-03/captions.srt",
+  "script": "/production/stickman-03/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "1c61a9eb8f0ffe164239d2f823ac6f80cfa99e750c360295272479e25fd0dcc5",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

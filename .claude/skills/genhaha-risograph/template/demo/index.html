@@ -1,0 +1,153 @@
+<!doctype html>
+<!-- Risograph demo "ตลาดเช้า" (an original story). One <section data-shot> per shot id in captions.js (`risograph voice` retimes them). The picture is SCENE (pure data: parts + raw ink shapes; plain JS loops are fine
+     as long as the result is data). Never edit engine/*. 9:16 and 16:9 share this file's layout rules: write coordinates for the frame (see references/risograph-craft.md). -->
+<html lang="{{LANG}}" data-resolution="{{RES}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <title>{{TITLE}}</title>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="engine/motion.js"></script>
+    <script src="engine/riso-kit.js"></script>
+    <script src="engine/riso-parts.js"></script>
+    <script src="engine/validate.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <style>
+      /* frame size + where the subtitles start (`risograph aspect` rewrites this line) */
+      html, body, #root, section.clip, .sheet { width: {{W}}px; height: {{H}}px; }
+      body { --sub-top: {{SUBTOP}}px; }
+    </style>
+  </head>
+  <body class="theme-riso {{ORIENT}}">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.4" data-width="{{W}}" data-height="{{H}}">
+      <section id="sc-dawn" class="clip" data-shot="dawn" data-start="0" data-duration="4.2" data-track-index="1"></section>
+      <section id="sc-ride" class="clip" data-shot="ride" data-start="3.3" data-duration="4.7" data-track-index="2"></section>
+      <section id="sc-market" class="clip" data-shot="market" data-start="7.1" data-duration="4.3" data-track-index="1"></section>
+      <section id="sc-chase" class="clip" data-shot="chase" data-start="10.5" data-duration="4.9" data-track-index="2"></section>
+      <section id="sc-deal" class="clip" data-shot="deal" data-start="14.5" data-duration="4.3" data-track-index="1"></section>
+      <section id="sc-home" class="clip" data-shot="home" data-start="17.9" data-duration="6.1" data-track-index="2"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="23.4" data-track-index="20" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="23.4" data-track-index="21"></div>
+      <div id="chrome" class="clip" data-start="0" data-duration="23.4" data-track-index="22"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const SCENE = { palette: "classic", paper: "cream", seed: 7, shots: {
+        dawn: { jitter: 3, items: [
+          {"part":"sky","h":760,"ink":"y"},
+          {"part":"sun","x":540,"y":900,"r":250,"g":"sun"},
+          {"part":"cloud","x":190,"y":560,"s":1.3,"g":"cl"},
+          {"part":"cloud","x":890,"y":690,"s":1,"g":"cl"},
+          {"part":"birds","x":620,"y":215,"g":"birds"},
+          {"part":"hill","y":1250,"p":"p"},
+          {"part":"tree","x":930,"y":1250,"s":1.15},
+          {"part":"person","kind":"vendor","pose":"wave","x":330,"y":1320,"s":1.15,"in":"@a1:ตลาด"},
+          {"part":"cat","x":690,"y":1350,"in":1.4},
+        ],
+          anims: {"sun":{"y":[320,0],"t":[0.1,1.7],"ease":"power2.out"},"birds":{"x":[-40,200],"t":[0.3,"end"]},"cl":{"x":[0,70],"t":[0,"end"]}},
+          text: [{"s":"ตีห้าครึ่ง","x":540,"y":470,"size":190,"in":"@a1:ตี"}] },
+        ride: { jitter: 4, items: [
+          {"part":"sky","h":700,"ink":"t"},
+          {"part":"sun","x":850,"y":640,"r":160},
+          {"part":"cloud","x":220,"y":500,"s":1.2,"g":"cl"},
+          {"part":"cloud","x":700,"y":330,"s":0.8,"g":"cl"},
+          {"part":"birds","x":120,"y":760,"g":"birds"},
+          {"part":"skyline","g":"bg","y":1235},
+          {"part":"road","y":1235},
+          {"part":"tuktuk","x":0,"y":1300,"s":0.7,"flip":true,"g":"tuk"},
+          {"part":"bicycle","x":0,"y":1315,"s":1.1,"g":"bike"},
+        ],
+          anims: {"bike":{"x":[-420,1340],"t":[0.2,"end"],"ease":"power1.inOut"},"tuk":{"x":[1520,-520],"t":[0,"end"],"ease":"none"},"bg":{"x":[0,-360],"t":[0,"end"],"cycle":0.9},"dash":{"x":[0,-200],"t":[0,"end"],"cycle":0.3},"cl":{"x":[0,50],"t":[0,"end"]},"birds":{"x":[0,260],"t":[0,"end"]}},
+          text: [{"s":"ออกปั่น!","x":540,"y":520,"size":210,"in":"@a2:ปั่น"}] },
+        market: { jitter: 3, items: [
+          {"part":"sky","h":760,"ink":"p"},
+          {"part":"bunting","x":-60,"y":400,"w":1200,"sag":120},
+          {"part":"sun","x":880,"y":760,"r":130},
+          {"part":"cloud","x":200,"y":800,"s":1.1,"g":"cl"},
+          {"part":"birds","x":380,"y":740,"g":"birds"},
+          {"part":"tree","x":90,"y":1250,"s":0.9},
+          {"part":"road","y":1240,"dash":false},
+          {"part":"stall","x":610,"y":1330,"fruitIn":"@a3:ผลไม้"},
+          {"part":"person","kind":"vendor","pose":"wave","x":190,"y":1340,"s":1.05,"in":"@a3:แม่ค้า"},
+          {"part":"person","kind":"kid","pose":"point","x":965,"y":1350,"s":0.95,"flip":true,"in":"@a3:ลั่น-0.6"},
+        ],
+          anims: {"cl":{"x":[0,60],"t":[0,"end"]},"birds":{"x":[0,120],"t":[0,"end"]}},
+          text: [{"s":"ผักสด!","x":540,"y":640,"size":220,"in":"@a3:ผัก"}] },
+        chase: { jitter: 5, items: [
+          {"part":"sky","h":700,"ink":"y"},
+          {"part":"sun","x":220,"y":620,"r":130},
+          {"part":"cloud","x":800,"y":420,"s":1.1,"g":"cl"},
+          {"part":"skyline","g":"bg","y":1235},
+          {"part":"road","y":1235},
+          {"part":"melon","x":0,"y":1340,"r":125,"g":"melon"},
+          {"part":"person","kind":"vendor","pose":"run","walk":true,"x":0,"y":1345,"g":"chaser"},
+          {"part":"cat","x":0,"y":1355,"pose":"walk","g":"cat1"},
+        ],
+          anims: {"melon":{"x":[-200,1380],"t":[0.3,"end-0.1"],"ease":"power1.in"},"chaser":{"x":[-760,700],"t":[0.3,"end-0.1"],"ease":"power1.in"},"cat1":{"x":[-430,1050],"t":[0.3,"end-0.1"],"ease":"power1.in"},"bg":{"x":[0,-360],"t":[0,"end"],"cycle":0.7},"dash":{"x":[0,-200],"t":[0,"end"],"cycle":0.22},"cl":{"x":[0,60],"t":[0,"end"]}},
+          text: [{"s":"เฮ้ย! แตงโม!!","x":540,"y":500,"size":150,"in":"@a4:แตงโม"}] },
+        deal: { jitter: 3, items: [
+          {"part":"sky","h":760,"ink":"t"},
+          {"part":"cloud","x":190,"y":300,"s":1,"g":"cl"},
+          {"part":"cloud","x":880,"y":330,"s":0.8,"g":"cl"},
+          {"part":"birds","x":440,"y":270,"g":"birds"},
+          {"part":"road","y":1250,"dash":false},
+          {"part":"tree","x":90,"y":1290,"s":0.85},
+          {"part":"bubble","x":70,"y":470,"w":460,"h":210,"tail":330,"p":"y","in":"@a6:ยี่สิบ"},
+          {"part":"bubble","x":560,"y":640,"w":440,"h":210,"tail":720,"p":"p","in":"@a6:ขอสิบห้า"},
+          {"part":"person","kind":"vendor","pose":"point","x":300,"y":1350,"s":1.25,"g":"f1"},
+          {"part":"person","kind":"kid","pose":"shock","mood":"shock","x":790,"y":1355,"s":1.45,"flip":true,"g":"f2"},
+        ],
+          anims: {"f1":{"y":[0,-20],"cycle":0.45,"yoyo":true,"ease":"sine.inOut","t":[0,"end"]},"f2":{"y":[-20,0],"cycle":0.45,"yoyo":true,"ease":"sine.inOut","t":[0,"end"]}},
+          text: [{"s":"ลดหน่อยน้า~","x":540,"y":410,"size":120,"in":0.5},{"s":"฿20","x":300,"y":610,"size":110,"in":"@a6:ยี่สิบ"},{"s":"฿15?!","x":780,"y":780,"size":110,"in":"@a6:ขอสิบห้า","col":"mix:pb"}] },
+        home: { jitter: 4, jolt: [{"t":"@a7:พอดี","amp":22}], items: [
+          {"part":"sky","h":900,"ink":"p"},
+          {"part":"sun","x":880,"y":360,"r":100},
+          {"part":"confetti","n":24,"x0":50,"x1":1030,"y0":300,"y1":1300,"in":1},
+          {"part":"road","y":1320,"dash":false},
+          {"part":"basket","x":650,"y":1380,"s":0.9,"g":"bask"},
+          {"part":"fruit","kind":"melon","x":480,"y":1030,"r":92,"in":"@a7:ของ"},
+          {"part":"fruit","kind":"lemon","x":660,"y":1000,"r":80,"in":"@a7:ครบ"},
+          {"part":"fruit","kind":"leaf","x":830,"y":1030,"r":90,"in":"@a7:ทัน"},
+          {"part":"fruit","kind":"lemon","x":570,"y":900,"r":70,"in":"@a7:มื้อ"},
+          {"part":"fruit","kind":"melon","x":760,"y":892,"r":76,"in":"@a7:เช้า"},
+          {"part":"person","kind":"kid","pose":"cheer","x":200,"y":1380,"s":1.4,"in":0.4},
+        ],
+          anims: {"bask":{"y":[60,0],"t":[0.1,0.9],"ease":"back.out(2)"}},
+          text: [{"s":"ทันของสด!","x":540,"y":560,"size":160,"in":"@a7:ทัน"},{"s":"อร่อยแน่นอน","x":540,"y":690,"size":90,"in":"@a8:อร่อย"}] },
+      } };
+      // ---- engine (do not edit): validate the data, print the plates, draw the subtitles ----
+      (function () {
+        const root = document.querySelector("#root"), W = +root.dataset.width, H = +root.dataset.height, total = +root.dataset.duration;
+        const V = (window.__RI_VALIDATION = { errors: [], warnings: [] });
+        if (W > H) document.body.classList.add("land");
+        const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const showProblems = (list) => {
+          V.errors.push(...list);
+          const d = document.createElement("div"); d.id = "rserr";
+          d.innerHTML = "<b>SCENE data error (" + list.length + ")</b>" + list.slice(0, 4).map((p) => "<p>" + esc(p.length > 520 ? p.slice(0, 520) + " …" : p) + "</p>").join("");
+          document.querySelector("#chrome").appendChild(d);
+          tl.to({}, { duration: total }, 0);
+          console.error("risograph: " + list.join("\n"));
+        };
+        try {
+          const caps = window.CAPTIONS || [], shotIds = [...document.querySelectorAll("section[data-shot]")].map((s) => s.dataset.shot);
+          const problems = RSV.validate(SCENE, { keys: caps.map((c) => c.key), texts: Object.fromEntries(caps.map((c) => [c.key, c.text])), shotIds, W, H });
+          if (problems.length) throw Object.assign(new Error("invalid SCENE"), { problems });
+          const R = RISOD.expand(SCENE, { W, H });
+          const heavy = R._count.map((n, i) => (n > RSV.LIMITS.shapesPerShot ? "shot " + R.shots[i].id + " expands to " + n + " shapes (max " + RSV.LIMITS.shapesPerShot + ")" : null)).filter(Boolean);
+          if (heavy.length) throw Object.assign(new Error("too heavy"), { problems: heavy });
+          RISO.build(tl, R, M);
+        } catch (e) { showProblems(e.problems || ["engine error: " + (e && e.message ? e.message : e)]); }
+        try { M.subtitles({ avTop: null }); } catch (e) { console.error(e); }
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+        window.__RI_READY = true;
+      })();
+    </script>
+  </body>
+</html>
+<!-- genhaha:ae6fb57172bc -->

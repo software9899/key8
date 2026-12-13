@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,909
+Does this bus go downtown?
+
+2
+00:00:04,909 --> 00:00:08,505
+One ticket, please.
+
+3
+00:00:08,505 --> 00:00:12,112
+Where should I get off?

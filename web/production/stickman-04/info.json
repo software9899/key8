@@ -1,0 +1,22 @@
+{
+  "id": "stickman-04",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "รายการซื้อของ",
+  "duration_s": 13.258866,
+  "video": "/production/stickman-04/video.mp4",
+  "poster": "/production/stickman-04/poster.jpg",
+  "captions": "/production/stickman-04/captions.srt",
+  "script": "/production/stickman-04/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "bac0536e088688d3e14a1efa3bff52af8d401fdcafe0c1ce80b89d83bb4d5d49",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

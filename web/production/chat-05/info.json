@@ -1,0 +1,22 @@
+{
+  "id": "chat-05",
+  "type": "chat",
+  "group_index": 0,
+  "title": "สายชาร์จพันกัน · คุยกับเพื่อน",
+  "duration_s": 13.443847,
+  "video": "/production/chat-05/video.mp4",
+  "poster": "/production/chat-05/poster.jpg",
+  "captions": "/production/chat-05/captions.srt",
+  "script": "/production/chat-05/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "e76f4f4e2751b0834e84fd761611e31c0c0df20a711c629bccdaa510c22a0239",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

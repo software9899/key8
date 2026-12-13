@@ -1,0 +1,25 @@
+/* look.css — slim base look of ukiyoe (fonts, reset, stage, subtitle card; copied into each project). Deliberately no blur / blend / mask rules: they switch HyperFrames' fast capture off. Was NOT the shared look.css: it carries filter:blur / mix-blend-mode rules that make HyperFrames turn its
+   fast capture off even when no element uses them (docs/39 §7). Flat only: no filter / blend / mask / css animation. */
+@font-face { font-family: "Kanit"; font-weight: 400; src: url("assets/fonts/Kanit-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 800; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: "Sriracha"; font-weight: 400; src: url("assets/fonts/Sriracha-Regular.ttf") format("truetype"); }
+:root { --paper: #efe2c0; --sumi: #1c1b2e; --verm: #d0452c; --cream: #f7efd9; --sub-top: 1330px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); font-family: "Kanit", system-ui, sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.clip { position: absolute; inset: 0; }
+#stage svg { position: absolute; left: 0; top: 0; }
+#captions { z-index: 50; pointer-events: none; }
+.cap { position: absolute; left: 80px; right: 80px; top: var(--sub-top); text-align: center; opacity: 0; }
+/* subtitle card: a washi label with a sumi double keyline and a vermilion block-print shadow */
+.cap .line { display: inline-block; max-width: 900px; text-wrap: balance; padding: 14px 40px 18px; font-size: 54px; font-weight: 600; line-height: 1.26; color: var(--sumi); background: rgba(247, 239, 217, 0.95); border: 6px double var(--sumi); box-shadow: 8px 8px 0 var(--verm); }
+.cap .hl { color: var(--verm); }
+.cap .w { display: inline-block; white-space: pre; }
+/* the red card the platform looks for (rgba(120,16,28,.97)): shown instead of a blank frame when SCENE has a data error */
+#ukerr { position: absolute; left: 60px; right: 60px; top: 300px; z-index: 90; padding: 28px 34px; border-radius: 22px; background: rgba(120, 16, 28, 0.97); color: #fff; font-size: 34px; line-height: 1.35; }
+#ukerr b { display: block; font-size: 40px; margin-bottom: 14px; }
+#ukerr p { margin-top: 12px; word-break: break-word; }
+/* cover title (ukiyoe cover --title "..|.."): big brush lines over the clean frame */
+.msTitle { position: absolute; left: 90px; right: 90px; text-align: center; font-family: "Sriracha", "Kanit", sans-serif; font-size: 150px; line-height: 1.12; color: #1c1b2e; -webkit-text-stroke: 14px #f7efd9; paint-order: stroke fill; text-shadow: 8px 8px 0 #d0452c; }
+/* genhaha:ced9e30192bd */

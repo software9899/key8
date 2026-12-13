@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="th" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>ม.ราม อุทัยธานี มาจากไหน</title>
+    <script>
+      // HyperFrames waits for this before frame 0: the satellite layers load asynchronously.
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.map = new Promise((res) => { window.__mapReady = res; });
+    </script>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="layers.js"></script>
+    <script src="motion.js"></script>
+    <script src="map-data.js"></script>
+    <script src="assets/campus.js"></script>
+    <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/jsm/" } }</script>
+    <link rel="stylesheet" href="look.css" />
+    <style>
+      body.theme-mapsat { --accent: #ffb547; --cream: #f3ead6; --sub-top: 1290px; background: #04060f; }
+      #root { background: #04060f; }
+      #topfade { position: absolute; left: 0; top: 0; width: 1080px; height: 330px; background: linear-gradient(180deg, rgba(4,6,15,.97) 0%, rgba(4,6,15,.9) 38%, rgba(4,6,15,0) 100%); } /* hides the cloud strip at the top of the overview */
+      #gl { position: absolute; left: 0; top: 0; }
+      #mapui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; pointer-events: none; }
+      .lbl { position: absolute; color: var(--cream); font-weight: 700; font-size: 44px; line-height: 1.3; text-shadow: 0 4px 18px rgba(0,0,0,.65); opacity: 0; white-space: nowrap; }
+      .lbl.big { font-size: 84px; font-weight: 800; letter-spacing: -1px; }
+      .lbl.acc, .acc { color: var(--accent); }
+      .lbl.sm { font-size: 32px; font-weight: 600; color: #b8bfd8; }
+      .lbl.ctr { left: 0; width: 1080px; text-align: center; }
+      .cap .line { font-size: 56px; font-weight: 700; color: var(--cream); text-shadow: 0 4px 16px rgba(0,0,0,.8), 0 0 2px #000; }
+      .cap .hl { color: var(--accent); }
+      #elevbox { position: absolute; left: 60px; top: 470px; width: 960px; height: 760px; padding: 40px 48px; box-sizing: border-box; border-radius: 28px; background: rgba(4,8,14,.96); border: 2px solid rgba(255,255,255,.18); opacity: 0; }
+      #elevbox h3 { margin: 0 0 6px; font-size: 50px; font-weight: 800; color: var(--cream); }
+      #elevbox .sub { font-size: 26px; color: #9aa3bd; margin-bottom: 24px; }
+      .erow { margin-bottom: 22px; opacity: 0; }
+      .erow .nm { font-size: 34px; font-weight: 700; color: var(--cream); display: flex; justify-content: space-between; }
+      .erow .nm b { color: var(--accent); font-variant-numeric: tabular-nums; }
+      .erow .track { margin-top: 10px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.08); overflow: hidden; }
+      .erow .fill { height: 100%; width: 100%; border-radius: 10px; background: linear-gradient(90deg, #ffb547, #ff7a3d); transform-origin: 0 50%; transform: scaleX(0); }
+      .erow.hk .fill { background: linear-gradient(90deg, #6fdc8c, #2fae5a); }
+      #elevbox .note { position: absolute; left: 48px; bottom: 30px; font-size: 22px; color: #7f88a3; }
+    </style>
+  </head>
+  <body class="theme-mapsat">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="102.79" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="102.79" data-track-index="0"><canvas id="gl" data-layout-allow-overflow></canvas><div id="mapui"><div id="topfade"></div></div></div>
+
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="9.08" data-track-index="1">
+        <div class="lbl big ctr" id="h-t" style="top: 300px">ม.ราม <span class="acc">อุทัยธานี</span></div>
+      </section>
+      <section id="sc-hist" class="clip" data-shot="hist" data-start="8.48" data-duration="34.12" data-track-index="2">
+        <div class="lbl big ctr acc" id="y1" style="top: 290px">พ.ศ. 2537</div>
+        <div class="lbl big ctr acc" id="y2" style="top: 290px">พ.ศ. 2539</div>
+        <div class="lbl big ctr acc" id="y3" style="top: 290px">1 ต.ค. 2540</div>
+      </section>
+      <section id="sc-leg1" class="clip" data-shot="leg1" data-start="42" data-duration="12.16" data-track-index="1"></section>
+      <section id="sc-leg2" class="clip" data-shot="leg2" data-start="53.56" data-duration="10.64" data-track-index="2"></section>
+      <section id="sc-leg3" class="clip" data-shot="leg3" data-start="63.6" data-duration="12.64" data-track-index="1"></section>
+      <section id="sc-hkk" class="clip" data-shot="hkk" data-start="75.64" data-duration="8.97" data-track-index="2"></section>
+      <section id="sc-elev" class="clip" data-shot="elev" data-start="84.01" data-duration="14.25" data-track-index="1">
+        <div id="elevbox">
+          <h3>สูงจากระดับน้ำทะเล</h3>
+          <div class="sub">ค่าประมาณ (เมตร) ที่จุดตั้งของแต่ละที่</div>
+          <div class="erow" id="r1"><div class="nm">ม.ราม หัวหมาก กรุงเทพฯ <b id="n1">0</b></div><div class="track"><div class="fill" id="f1"></div></div></div>
+          <div class="erow" id="r2"><div class="nm">ม.ราม อุทัยธานี <b id="n2">0</b></div><div class="track"><div class="fill" id="f2"></div></div></div>
+          <div class="erow" id="r3"><div class="nm">วัดสังกัสรัตนคีรี (เชิงเขา) <b id="n3">0</b></div><div class="track"><div class="fill" id="f3"></div></div></div>
+          <div class="erow hk" id="r4"><div class="nm">ห้วยขาแข้ง <b id="n4">0</b></div><div class="track"><div class="fill" id="f4"></div></div></div>
+          <div class="note">ที่มา: Open-Meteo Elevation (Copernicus DEM 90 ม.)</div>
+        </div>
+      </section>
+      <section id="sc-end" class="clip" data-shot="end" data-start="97.66" data-duration="5.13" data-track-index="2"></section>
+
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="102.79" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="102.79" data-track-index="5"></div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const { $, CAP, TOTAL, at, end, atW, S, D, pop, slam, reveal, hide, punch, count } = M;
+      const W = 1080, H = 1920;
+      M.subtitles({ avTop: null });
+      // year labels on the history beats
+      slam("#y1", at("h1")); hide("#y1", end("h3") - 0.3);
+      slam("#y2", at("h5")); hide("#y2", end("h5") - 0.1);
+      slam("#y3", at("h6")); hide("#y3", end("h7") - 0.1);
+      // elevation chart (max 566 m = full bar)
+      const MAXE = 566;
+      tl.to("#elevbox", { opacity: 1, duration: 0.5 }, at("f1") - 0.2);
+      [["f2", 8, 1], ["f3", 21, 2], ["f3", 27, 3], ["f4", 566, 4]].forEach(([k, v, i]) => {
+        const t0 = i === 3 ? at("f3") + 1.0 : at(k);
+        tl.to("#r" + i, { opacity: 1, duration: 0.35 }, t0);
+        tl.fromTo("#f" + i, { scaleX: 0 }, { scaleX: Math.max(0.012, v / MAXE), duration: i === 4 ? 1.6 : 0.8, ease: "power2.out" }, t0 + 0.1);
+        count("#n" + i, 0, v, t0 + 0.1, i === 4 ? 1.6 : 0.8, 0, " ม.");
+      });
+      hide("#elevbox", end("f4") + 0.4, 0.5);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+
+    <script type="module">
+      import { MapKit, ramp, win } from "./map-kit.mjs";
+      import { Route } from "./route-kit.mjs";
+      const MK = MapKit("#gl", { w: W, h: H, ui: "#mapui", origin: [100.04, 15.38] });
+      try {
+      for (const L of window.MAP_LAYERS) MK.layer(L.file, { bbox: L.bbox });
+
+      // province outline + campus land outline (OpenStreetMap)
+      const prov = MK.fill(MK.geo.province("Uthai Thani"), { color: "#ffb547", opacity: 0.16, outline: "#ffd27a", width: 4 });
+      const campus = MK.fill(window.CAMPUS, { color: "#ffb547", opacity: 0.28, outline: "#ffe14d", width: 5 });
+      const statue = MK.label(100.0510, 15.41037, "พระบรมราชานุสาวรีย์<br>พ่อขุนรามคำแหงฯ", { cls: "sm", dy: -26 });
+      const land = MK.stat(null, "18", { unit: "ไร่", label: "ที่ดินที่ได้รับบริจาค", x: 540, y: 1080 });
+
+      // the tour: road path from OSRM (OpenStreetMap), simplified
+      const R = Route(MK, [
+        { name: "ม.ราม อุทัยธานี", lon: 100.0508, lat: 15.4094, h: 0 },
+        { lon: 100.0555, lat: 15.4104 }, { lon: 100.0435, lat: 15.4062 }, { lon: 100.0385, lat: 15.4046 }, { lon: 100.0334, lat: 15.4029 }, { lon: 100.0290, lat: 15.4011 }, { lon: 100.0267, lat: 15.3970 }, { lon: 100.0245, lat: 15.3930 }, { lon: 100.0212, lat: 15.3886 }, { lon: 100.0184, lat: 15.3849 }, { lon: 100.0202, lat: 15.3805 }, { lon: 100.0190, lat: 15.3768 },
+        { name: "เขาสะแกกรัง", lon: 100.0172, lat: 15.3753, h: 0.13, stage: "ม.ราม → เขาสะแกกรัง" },
+        { lon: 100.0200, lat: 15.3726 }, { lon: 100.0247, lat: 15.3704 }, { lon: 100.0297, lat: 15.3694 }, { lon: 100.0349, lat: 15.3692 }, { lon: 100.0401, lat: 15.3690 }, { lon: 100.0449, lat: 15.3716 }, { lon: 100.0460, lat: 15.3760 }, { lon: 100.0448, lat: 15.3795 }, { lon: 100.0476, lat: 15.3835 }, { lon: 100.0456, lat: 15.3854 }, { lon: 100.0405, lat: 15.3862 }, { lon: 100.0345, lat: 15.3853 },
+        { name: "วัดอุโปสถาราม", lon: 100.0309, lat: 15.3842, h: 0.38, stage: "เขาสะแกกรัง → วัดโบสถ์" },
+        { lon: 100.0391, lat: 15.3861 }, { lon: 100.0484, lat: 15.3849 }, { lon: 100.0460, lat: 15.3813 }, { lon: 100.0454, lat: 15.3777 }, { lon: 100.0465, lat: 15.3737 }, { lon: 100.0436, lat: 15.3699 }, { lon: 100.0442, lat: 15.3664 }, { lon: 100.0488, lat: 15.3622 }, { lon: 100.0523, lat: 15.3589 }, { lon: 100.0555, lat: 15.3548 }, { lon: 100.0578, lat: 15.3507 }, { lon: 100.0607, lat: 15.3463 }, { lon: 100.0641, lat: 15.3427 }, { lon: 100.0716, lat: 15.3385 }, { lon: 100.0734, lat: 15.3353 },
+        { name: "วัดท่าซุง", lon: 100.0701, lat: 15.3309, h: 0.68, stage: "วัดโบสถ์ → วัดท่าซุง" },
+      ], { color: "#ffb547", totalKm: 25.4, approx: true, labels: false });
+      const SL = [["ม.ราม อุทัยธานี", 100.0508, 15.4094, 1], ["เขาสะแกกรัง", 100.0172, 15.3753, 1], ["วัดอุโปสถาราม", 100.0309, 15.3842, -1], ["วัดท่าซุง", 100.0701, 15.3309, -1]]
+        .map(([n, lo, la, sd]) => MK.label(lo, la, n, { cls: "sm", clamp: false, dy: -34, dx: sd * (Array.from(n).length * 10 + 76), anchor: "center" }));
+
+      // photo cards (Wikimedia Commons, credited on the card)
+      const cSk = MK.card("assets/photos/sakaekrang.jpg", { caption: "วัดสังกัสรัตนคีรี", credit: "VN.NguyenDucDuy · CC BY-SA 4.0", w: 420, x: 540, y: 1050, rot: -3 });
+      const cBot = MK.card("assets/photos/watbot.jpg", { caption: "วัดอุโปสถาราม", credit: "::::=UT=:::: · CC BY-SA 3.0", w: 300, h: 330, x: 290, y: 1030, rot: -4 });
+      const cRiv = MK.card("assets/photos/river.jpg", { caption: "เรือนแพ แม่น้ำสะแกกรัง", credit: "::::=UT=:::: · CC BY-SA 3.0", w: 300, h: 330, x: 760, y: 1050, rot: 3 });
+      const cTs = MK.card("assets/photos/tasung.jpg", { caption: "วัดท่าซุง", credit: "Meneerke bloem · CC BY-SA 3.0", w: 420, x: 540, y: 1050, rot: 2 });
+      const cTg = MK.card("assets/photos/tiger.jpg", { caption: "เสือโคร่งใน*ห้วยขาแข้ง*", credit: "Pailoolom · CC BY-SA 4.0", w: 440, x: 540, y: 1050, rot: -2 });
+      const hkPin = MK.pin(99.2426, 15.4030, { color: "#2fae5a" });
+      const hkLbl = MK.label(99.2426, 15.4030, "ห้วยขาแข้ง", { dy: -100 });
+      MK.credits({ mode: "end", total: TOTAL, extra: "ภาพ: Wikimedia Commons" });
+
+      R.schedule([
+        { arrive: at("h1"), depart: at("b1") + 0.1 },
+        { arrive: atW("b1", "เขาสะแกกรัง") + 0.4, depart: at("c1") + 0.1 },
+        { arrive: atW("c1", "วัดอุโปสถาราม") + 0.5, depart: at("d1") + 0.1 },
+        { arrive: atW("d1", "วัดท่าซุง") + 0.4 },
+      ]);
+
+      const TH = { lon: 100.4, lat: 13.9, zoom: 5.7, up: 0 };
+      const PROV = { lon: 99.55, lat: 15.05, zoom: 8.6, up: 0 };
+      const CAMPUS = { lon: 100.0511, lat: 15.4065, zoom: 15.6, up: 0 };
+      const TOWN = { lon: 100.046, lat: 15.372, zoom: 12.2, up: 0 };
+      const HKK = { lon: 99.40, lat: 15.25, zoom: 9.4, up: 0 };
+      const CAM = [
+        [0, { ...TH, zoomRate: 0.03 }],
+        [at("a2") - 0.2, { ...PROV, zoomRate: 0.02, dur: 2.0 }],
+        [at("h1") - 0.3, { ...CAMPUS, zoomRate: 0.015, dur: 2.6 }],
+        [at("h6"), { ...CAMPUS, zoom: 14.3, lat: 15.402, zoomRate: 0.01, dur: 2.2 }],
+        [at("b1") - 0.4, { follow: true, zoom: 13.4, dur: 1.4 }],
+        [at("d3") - 0.1, { ...TOWN, zoomRate: 0.01, dur: 1.8 }],
+        [at("e1") - 0.2, { ...HKK, zoomRate: 0.02, dur: 2.4 }],
+        [at("g1") - 0.3, { ...PROV, zoomRate: 0.02, dur: 2.0 }],
+      ];
+      slam("#h-t", 0.15); hide("#h-t", at("h1") - 0.5);
+
+      await MK.ready();
+      MapKit.clock(tl, TOTAL, (t) => {
+        R.cam(t, CAM);
+        R.frame(t);
+        prov.set(ramp(t, at("a2"), at("a2") + 1.6) * (1 - ramp(t, at("h1") - 0.4, at("h1"))) + ramp(t, at("e1") + 1.9, at("e1") + 3.0), 1);
+        campus.set(ramp(t, at("h1") + 0.6, at("h1") + 2.2));
+        statue.set(win(t, at("h2"), at("h3") + 0.5));
+        land.set(win(t, atW("h4", "18") - 0.2, end("h4") + 0.3), t);
+        cSk.set(win(t, at("b2"), end("b3")), t);
+        cBot.set(win(t, at("c2"), end("c2") + 0.2), t);
+        cRiv.set(win(t, at("c2") + 0.6, end("c2") + 0.2), t);
+        cTs.set(win(t, at("d2"), end("d2")), t);
+        hkPin.set(ramp(t, at("e1") + 1.2, at("e1") + 2.0), t);
+        hkLbl.set(ramp(t, at("e1") + 1.6, at("e1") + 2.2) * (1 - ramp(t, at("f1") - 0.2, at("f1") + 0.2)) + ramp(t, at("g1"), at("g1") + 0.6));
+        const sch = R.sched, e1 = at("e1");
+        SL[0].set(win(t, at("h1") + 0.8, at("b1") + 1.5) + win(t, at("d3") + 0.6, e1));
+        for (let i = 1; i < 4; i++) SL[i].set(win(t, sch[i].arrive, e1));
+        cTg.set(win(t, at("e2"), end("e2") + 0.2), t);
+      }, MK);
+      tl.seek(0);
+      } finally { window.__mapReady(); }
+    </script>
+  </body>
+</html>
+<!-- genhaha:915fb0ee0889 -->

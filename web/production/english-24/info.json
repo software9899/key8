@@ -1,0 +1,22 @@
+{
+  "id": "english-24",
+  "type": "english",
+  "group_index": 0,
+  "title": "ชวนเพื่อน",
+  "duration_s": 11.890544,
+  "video": "/production/english-24/video.mp4",
+  "poster": "/production/english-24/poster.jpg",
+  "captions": "/production/english-24/captions.srt",
+  "script": "/production/english-24/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "77483ab9e4c486fdd9d41d0b4af4ecb1b86108d146ca5e3dddf1f7b883663482",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "chat-19",
+  "type": "chat",
+  "group_index": 0,
+  "title": "หนังสือที่คั่นไว้ · คุยกับเพื่อน",
+  "duration_s": 15.083984,
+  "video": "/production/chat-19/video.mp4",
+  "poster": "/production/chat-19/poster.jpg",
+  "captions": "/production/chat-19/captions.srt",
+  "script": "/production/chat-19/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "67a7d95b20e667c330ee6616967f86d4b663b902c9d7ecaab3297b32805ddad5",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

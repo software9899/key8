@@ -1,0 +1,22 @@
+{
+  "id": "kids-30",
+  "type": "kids",
+  "group_index": 0,
+  "title": "บ้านของทุกคน",
+  "duration_s": 11.773193,
+  "video": "/production/kids-30/video.mp4",
+  "poster": "/production/kids-30/poster.jpg",
+  "captions": "/production/kids-30/captions.srt",
+  "script": "/production/kids-30/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "18b5ab8b9a2f699deda1cf0ea8ed8fb5b22cfcd89649dd47b05450cc254bdcdf",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

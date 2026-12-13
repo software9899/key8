@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-stickman",
+  "var": "ST",
+  "driver": "stickman",
+  "prefix": "ST",
+  "images": false,
+  "imageWhy": "a stickman clip is drawn by code (no AI pictures)"
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- Demo "ถังขยะมีคนอยู่" — Stick2D theme "ink": a thick black line man + a round black blob living in a trash can. One narrator.
+     data-start / data-duration are rewritten by `voice` (one <section data-shot="id"> per shot in captions.js). -->
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="motion.js"></script>
+    <script src="stick2d-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <link rel="stylesheet" href="stick.css" />
+  </head>
+  <body class="theme-stick ink">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.19" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="32.19" data-track-index="0"></div>
+      <section id="sc-walk" class="clip" data-shot="walk" data-start="0" data-duration="4.65" data-track-index="1"></section>
+      <section id="sc-peek" class="clip" data-shot="peek" data-start="4.05" data-duration="6.28" data-track-index="2"></section>
+      <section id="sc-push" class="clip" data-shot="push" data-start="9.73" data-duration="4.02" data-track-index="3"></section>
+      <section id="sc-loop" class="clip" data-shot="loop" data-start="13.15" data-duration="6.63" data-track-index="4"></section>
+      <section id="sc-rage" class="clip" data-shot="rage" data-start="19.18" data-duration="3.77" data-track-index="6"></section>
+      <section id="sc-gift" class="clip" data-shot="gift" data-start="22.35" data-duration="9.84" data-track-index="7"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="32.19" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="32.19" data-track-index="5"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const S = Stick2D(tl, M, { theme: "ink" });
+      const { at, end, atW, TOTAL } = M, { T, O, add } = S, FLOOR = 1230, L = T.line;
+      // camera that keeps the feet on screen y 1300 at any zoom, so the subtitle (from y 1335) always sits UNDER the feet: cam(t, focusX, zoom ≤ 1.4, dur, ease)
+      const cam = (t, fx, z = 1, d = 0.6, ease) => S.cam(t, fx, FLOOR - (1300 - 960) / z, z, d, ease);
+      const BAG = `<g transform="translate(0 -10) scale(0.8)"><path d="M-36 0 Q-52 -48 -20 -72 L-12 -92 L12 -92 L20 -72 Q52 -48 36 0 Q0 12 -36 0Z" fill="#f4f4f4" stroke="${L}" stroke-width="7" stroke-linejoin="round"/><path d="M-14 -92 Q0 -108 14 -92" fill="none" stroke="${L}" stroke-width="7" stroke-linecap="round"/><path d="M-20 -30 q10 -14 20 0" fill="none" stroke="${L}" stroke-width="4" opacity="0.5"/></g>`;
+
+      const man = S.char({ x: -200, y: FLOOR, s: 1.0, face: "neutral" });
+      const bin = S.can({ x: 800, y: FLOOR, s: 1.15 });
+      const blob = S.blob({ layer: bin.slot, x: 0, y: -60, s: 1.15 });
+      blob.root.setAttribute("opacity", 1); gsap.set(blob.root, { opacity: 0 });
+      const held = man.hold("R", BAG);
+      man.sway(0, TOTAL, 1.2, 1.4);
+      const HIDE = -80, UP = -330;                       // blob y inside the can: hidden / popped (can-local)
+      const popUp = (t, y = UP) => { tl.set(blob.root, { opacity: 1 }, t); tl.to(blob.root, { y, scaleY: 1.22, scaleX: 0.9, duration: 0.13, ease: "power2.out" }, t); tl.to(blob.root, { scaleY: 1.15, scaleX: 1.15, duration: 0.18, ease: "back.out(3)" }, t + 0.13); };
+      const sink = (t) => { tl.to(blob.root, { scaleY: 0.6, scaleX: 1.35, duration: 0.08 }, t); tl.to(blob.root, { y: HIDE, scaleY: 1.15, scaleX: 1.15, duration: 0.12, ease: "power2.in" }, t + 0.08); bin.bump(t + 0.02, 3); };
+      const PRESS = { L: [10, 8], R: [58, 22] };
+
+      // ---------- shot 1 · walk + throw ----------
+      S.title("ถังขยะ<em>มีคนอยู่</em>?!", 0.15, 3.0);
+      cam(0, 540, 1.0, 0.01);
+      man.walk(0.1, 2.0, 470);
+      man.face(0.1, "neutral"); man.pose({ L: [10, 8], R: [26, 110] }, 0.1, 0.1);
+      bin.lidTo(2.0, -72, 0.3);
+      man.pose("grab", 2.3, 0.25); man.face(2.3, "smug");
+      const bag = add(S.world, BAG); gsap.set(bag, { x: 700, y: 780, opacity: 0, ...O(0, 0) });
+      const tThrow = Math.max(2.7, end("a1") - 0.5);
+      tl.set(held, { opacity: 0 }, tThrow); man.pose({ L: [10, 8], R: [30, 20] }, tThrow, 0.2);
+      tl.set(bag, { opacity: 1 }, tThrow);
+      tl.fromTo(bag, { x: 690, y: 800 }, { x: 800, duration: 0.5, ease: "none" }, tThrow);
+      tl.fromTo(bag, { y: 800 }, { y: 560, duration: 0.25, ease: "power2.out" }, tThrow).to(bag, { y: 930, duration: 0.25, ease: "power2.in" }, tThrow + 0.25);
+      tl.fromTo(bag, { rotation: 0 }, { rotation: 300, duration: 0.5, ease: "none", ...O(0, 0) }, tThrow);
+      tl.set(bag, { opacity: 0 }, tThrow + 0.5); bin.bump(tThrow + 0.5, 4);
+
+      // ---------- shot 2 · peek ----------
+      cam(at("p1") - 0.1, 640, 1.18, 0.7, "sine.inOut");
+      man.face(at("p1"), "worried"); man.pose("idle", at("p1"), 0.3);
+      tl.set(blob.root, { opacity: 1 }, at("p1") - 0.3);
+      tl.fromTo(blob.root, { y: HIDE, scaleX: 1.15, scaleY: 1.15 }, { y: -250, duration: 1.2, ease: "sine.out" }, atW("p1", "โผล่ออก") - 0.2);
+      man.face(atW("p1", "โผล่ออก") + 0.4, "surprised"); S.icon("bang", 560, 600, atW("p1", "โผล่ออก") + 0.5, 1.1, 1.1);
+      blob.look(at("p1") + 1.2, -12, 2);
+      popUp(at("p2") + 0.1); blob.wiggle(at("p2") + 0.35, 4, 14); S.shake(at("p2") + 0.1, 8, 4);
+      cam(at("p2") - 0.1, 680, 1.35, 0.7, "sine.inOut");
+
+      // ---------- shot 3 · push ----------
+      cam(at("q1") - 0.15, 640, 1.2, 0.5);
+      man.face(at("q1"), "angry"); man.pose(PRESS, at("q1") - 0.1, 0.18);
+      sink(atW("q1", "กดมัน") + 0.1); bin.lidTo(atW("q1", "กดมัน") + 0.05, -20, 0.1);
+      man.pose({ L: [10, 8], R: [58, 22] }, at("q1") + 0.35, 0.2);
+      bin.lidTo(at("q2") - 0.05, -72, 0.15);
+      popUp(atW("q2", "โผล่ขึ้น")); blob.mood(atW("q2", "โผล่ขึ้น"), "smile"); S.icon("vein", 490, 560, atW("q2", "โผล่ขึ้น") + 0.1, 1.0, 1.0);
+      man.pose("idle", atW("q2", "โผล่ขึ้น") + 0.2, 0.25); man.face(atW("q2", "โผล่ขึ้น") + 0.1, "angry");
+
+      // ---------- shot 4 · loop ----------
+      const r0 = at("r1"), rd = (end("r1") - r0) / 4;
+      cam(r0 - 0.1, 620, 1.15, 0.5);
+      for (let k = 0; k < 4; k++) { const t = r0 + k * rd; man.pose(PRESS, t, 0.1); sink(t + 0.12); man.pose({ L: [10, 8], R: [40, 40] }, t + 0.35, 0.12); popUp(t + 0.5 * rd + 0.05); if (k % 2) S.shake(t + rd * 0.5, 7, 3); }
+      for (let k = 0; k < 3; k++) S.icon("sweat", 440 + k * 30, 540 - k * 10, r0 + 0.3 + k * 0.9, 0.8, 0.9);
+      man.lean(end("r1") + 0.1, 8, 0.4); man.face(end("r1") + 0.1, "worried");
+      cam(at("r2") - 0.1, 640, 1.4, 0.8, "sine.inOut");
+      blob.wiggle(at("r2") + 0.2, 6, 14); blob.mood(at("r2"), "smile"); blob.look(at("r2") + 0.5, 12, 0); blob.look(at("r2") + 1.6, -12, 0);
+      man.pose({ L: [10, 8], R: [8, 6] }, at("r2"), 0.5); man.lean(at("r2") + 1.2, 14, 0.5);
+
+      // ---------- shot 5 · rage + grab ----------
+      cam(at("s1") - 0.15, 600, 1.2, 0.5);
+      man.lean(at("s1") - 0.1, 0, 0.2); man.face(at("s1") - 0.05, "angry");
+      S.icon("vein", 520, 560, atW("s1", "โมโห"), 1.2, 1.3); S.shake(atW("s1", "โมโห"), 12, 6);
+      man.pose({ L: [38, 100], R: [38, 100] }, atW("s1", "โมโห"), 0.2);
+      S.flash(atW("s1", "คว้า"), 0.45);
+      man.pose({ L: [10, 8], R: [66, 14] }, atW("s1", "คว้า") - 0.2, 0.2);
+      tl.to(blob.root, { y: -470, x: -86, duration: 0.3, ease: "power2.out" }, atW("s1", "คว้า"));
+      man.pose({ L: [10, 8], R: [100, 30] }, atW("s1", "คว้า"), 0.3);
+      blob.mood(atW("s1", "คว้า"), "sad"); blob.look(atW("s1", "คว้า"), 0, 4); S.icon("quest", 700, 580, atW("s1", "คว้า") + 0.3, 1.1, 1.0);
+      tl.to(blob.root, { rotation: 8, duration: 0.2, yoyo: true, repeat: 5, ...O(0, 0) }, atW("s1", "คว้า") + 0.4);
+
+      // ---------- shot 6 · flower ----------
+      const flower = add(S.world, `<g transform="scale(1.1)"><path d="M0 0 Q-10 60 4 130" fill="none" stroke="${L}" stroke-width="9" stroke-linecap="round"/><g stroke="${L}" stroke-width="5">${[[-30, -12, "#ff4b3e"], [30, -12, "#ffd23f"], [-20, 24, "#3fa9ff"], [22, 24, "#ff4b3e"], [0, -34, "#ffd23f"]].map(([x, y, c]) => `<path d="M${x - 24} ${y + 4} q10 -26 28 -22 q18 6 14 28 q-8 20 -30 14 q-12 -6 -12 -20Z" fill="${c}"/>`).join("")}<circle cx="0" cy="2" r="19" fill="#ddd"/><circle cx="0" cy="2" r="9" fill="${L}" stroke="none"/></g></g>`);
+      gsap.set(flower, { x: 680, y: 640, opacity: 0, ...O(0, 0) });
+      S.pop(flower, atW("g1", "ดอกไม้") - 0.1, 0, 0, 0.35); tl.to(flower, { x: 560, y: 700, rotation: -10, duration: 0.7, ease: "sine.inOut", ...O(0, 0) }, at("g1") + 1.4);
+      cam(at("g1") - 0.15, 640, 1.2, 0.6);
+      blob.mood(at("g1") - 0.05, "smile"); blob.look(at("g1"), -14, 0); blob.wiggle(at("g1") + 0.3, 3, 10);
+      man.face(at("g1") + 0.3, "surprised"); man.pose({ L: [10, 8], R: [10, 8] }, at("g1") + 0.1, 0.3);
+      man.face(at("g1") + 1.8, "happy"); S.icon("heart", 470, 520, at("g1") + 2.0, 1.3, 1.1);
+      tl.to(blob.root, { x: 0, y: -340, duration: 0.35, ease: "back.out(2)" }, at("g2") - 0.2); man.pose("grab", at("g2") - 0.3, 0.3);
+      S.icon("heart", 780, 560, at("g2") + 0.5, 1.4, 1.2); S.icon("heart", 700, 500, at("g2") + 1.1, 1.4, 0.9);
+      man.face(atW("g2", "ทุกวัน"), "grin"); man.hop(atW("g2", "ทุกวัน"), 30);
+      cam(atW("g2", "ทุกวัน"), 560, 1.0, 1.4, "sine.inOut");
+      blob.wiggle(atW("g3", "เพื่อน"), 5, 14); man.wave(atW("g3", "เพื่อน") + 0.2, 4, 28); man.pose("pointUp", atW("g3", "เพื่อน") + 0.1, 0.3);
+
+      window.SUB_GLUE = ["ถังขยะ", "ไข่ดาว", "ดอกไม้"];   // words the subtitle must never break across rows
+      M.subtitles();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:381a7fa71147 -->

@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-stickman-ink",
+  "var": "IK",
+  "driver": "stickman-ink",
+  "prefix": "IK",
+  "images": false,
+  "imageWhy": "a stickman-ink clip is drawn by code (no AI pictures)"
+}

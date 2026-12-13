@@ -1,0 +1,56 @@
+// ascii-3d · "Voyager 1: one light-day from Earth" — demo, 7 shots ≈ 29 s. DATA ONLY: one statement `const SCENE = {…}`, no functions.
+// Every valid name: node "$SK" catalog · rules and recipes: references/ascii-3d-craft.md
+const SCENE = {
+  look: { palette: "green", cell: 12, ramp: "classic", exposure: 1.4 },
+  seed: 7,
+  hud: { title: "voyager://link" },
+  lines: {
+    v1: { cap: [["ยานโวเอเจอร์ 1", "ยานโวเอเจอร์หนึ่ง"], "กำลังจะอยู่ไกลจากโลก", ["ครบ 1 วันแสง", "ครบหนึ่งวันแสง"]], en: ["Voyager 1", "is about to be", "one light-day from Earth"], hi: ["1 วันแสง"] },
+    v2: { cap: ["แปลว่าสัญญาณวิทยุจากโลก", ["ต้องใช้เวลาราว 24 ชั่วโมง", "ต้องใช้เวลาราวยี่สิบสี่ชั่วโมง"], "กว่าจะไปถึง"], en: ["A radio signal from Earth", "needs about 24 hours", "to reach it."], hi: ["24 ชั่วโมง"] },
+    v3: { cap: [["ออกเดินทางตั้งแต่ปี 1977", "มันออกเดินทางตั้งแต่ปีหนึ่งเก้าเจ็ดเจ็ด"], ["เร็วราว 17 กม./วินาที", "ด้วยความเร็วราวสิบเจ็ดกิโลเมตรต่อวินาที"]], en: ["It left in 1977", "and flies at about 17 km/s."], hi: ["17 กม./วินาที"] },
+    v4: { cap: ["แต่คอมพิวเตอร์บนยาน", ["มีหน่วยความจำแค่ราว 69 KB", "มีหน่วยความจำแค่ราวหกสิบเก้ากิโลไบต์"]], en: ["Yet its computers", "hold only about 69 KB of memory,"], hi: ["69 KB"] },
+    v5: { cap: ["น้อยกว่ารูปถ่ายรูปเดียวในมือถือคุณ", "หลายสิบเท่า"], en: ["dozens of times less", "than one photo on your phone."], hi: ["หลายสิบเท่า"] },
+    v6: { cap: ["แต่วันนี้", "มันยังส่งข้อมูลกลับมาหาเรา", "จากอวกาศระหว่างดวงดาว"], en: ["And today", "it still sends data home", "from interstellar space."], hi: ["อวกาศระหว่างดวงดาว"] },
+    v7: { en: ["The human-made object", "farthest from us."], hi: ["ไกลจากเราที่สุด"] },
+  },
+  shots: {
+    v1: { set: "space", setOpt: { dust: true },
+      objects: [{ kind: "probe", id: "probe", pos: [0, 0, 0], spin: [0, 10, 0] }],
+      cam: { preset: "orbit", target: "probe", dist: 11, height: 3, angle: 35, speed: 9 },
+      title: { text: "1 วันแสง", sub: "ONE LIGHT-DAY FROM EARTH", mode: "ascii", y: 600, at: "@v1:ครบ" } },
+    v2: { set: "space",
+      objects: [
+        { kind: "planet", id: "earth", r: 7, land: true, color: "cyan", pos: [-4, -13, -10] },
+        { kind: "probe", id: "probe", pos: [3, 10, -10], rot: [0, -40, 0], scale: 1.1 },
+        { kind: "beam", from: "earth", to: "probe", at: 0.3, pulses: 5, travel: 1.5, color: "cyan" } ],
+      cam: { from: { pos: [0, 0, 46], look: [0, 0, -10] }, to: { pos: [3, 1, 40], look: [0, 0, -10] } },
+      ui: [{ ui: "stat", from: 0, to: 24, unit: "ชม.", label: "สัญญาณวิทยุ โลก → ยาน", x: 600, y: 860, at: "@v2:ยี่สิบสี่", dur: 1.0 }] },
+    v3: { set: "space",
+      objects: [
+        { kind: "planet", id: "jupiter", r: 26, color: "amber", pos: [-40, -34, -170] },
+        { kind: "probe", id: "probe", path: [[0, [-12, 6, -30]], ["end", [8, -2, 2]]], rot: [0, 180, 0], scale: 1.3 } ],
+      cam: { preset: "still", pos: [2, 2, 20], look: [-2, 0, -10] },
+      ui: [{ ui: "stat", from: 0, to: 17, unit: "กม./วินาที", label: "ความเร็ว (โดยประมาณ)", y: 470, at: "@v3:สิบเจ็ด", dur: 1.0 },
+           { ui: "tag", text: "ออกเดินทาง 1977", x: 540, y: 1160, kind: "amber", at: "@v3:ตั้งแต่" }] },
+    v4: { set: "void", rain: 0.45,
+      objects: [{ kind: "chip", id: "cpu", pos: [0, 0, 0], color: "amber", rot: [18, 0, 0], spin: [0, 24, 0] }],
+      cam: { preset: "orbit", target: "cpu", dist: 13, height: 8, angle: 10, speed: 14 },
+      events: [{ at: "@v4:หกสิบเก้า", do: "glitch", dur: 0.12 }],
+      ui: [{ ui: "stat", from: 0, to: 69, unit: "KB", label: "หน่วยความจำทั้งยาน", y: 470, at: "@v4:หกสิบเก้า", dur: 1.1 }] },
+    v5: { set: "grid",
+      objects: [{ kind: "bars", id: "chart", values: [69, 3000], labels: ["69 KB", "~3 MB"], colors: ["cyan", "amber"], height: 9, width: 2.6, gap: 2.2, grow: { at: 0.2, dur: 1.4 } }],
+      cam: { preset: "orbit", target: "chart", dist: 26, height: 7, angle: 25, speed: 5 },
+      ui: [{ ui: "tag", text: "ยาน vs รูปถ่าย 1 รูป", x: 540, y: 1190, kind: "main" }, { ui: "src", text: "NASA JPL · Voyager mission facts" }] },
+    v6: { set: "space",
+      objects: [
+        { kind: "probe", id: "probe", pos: [0, 0, 0], rot: [8, 20, 0] },
+        { kind: "beam", from: "probe", to: [-26, 14, 70], at: "@v6:ส่งข้อมูล", pulses: 7, travel: 1.2, color: "cyan" } ],
+      cam: { preset: "dolly", target: "probe", dist: 26, to: 13, angle: 12 },
+      ui: [{ ui: "term", lines: ["$ dsn --link voyager-1", "> RX 160 bit/s ... OK"], y: 380, at: 0.3, cps: 26 }] },
+    v7: { set: "space",
+      objects: [{ kind: "probe", id: "probe", pos: [0, -1.5, 2], move: [0.3, 0.3, -3], rot: [0, 160, 0], scale: 1.6, color: "cyan" }],
+      cam: { preset: "still", pos: [0, 2, 18], look: [0, 0, -12] },
+      title: { text: "ไกลที่สุด", sub: "FARTHEST HUMAN-MADE OBJECT", mode: "ascii", y: 520, at: 0.2 } },
+  },
+};
+// genhaha:7522acb5ce63

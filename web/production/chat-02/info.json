@@ -1,0 +1,22 @@
+{
+  "id": "chat-02",
+  "type": "chat",
+  "group_index": 0,
+  "title": "นาฬิกาปลุกห้ารอบ · คุยกับเพื่อน",
+  "duration_s": 15.11735,
+  "video": "/production/chat-02/video.mp4",
+  "poster": "/production/chat-02/poster.jpg",
+  "captions": "/production/chat-02/captions.srt",
+  "script": "/production/chat-02/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "27973bd1c01473dc9cdf38f4a78d3dd4477e12c45e5e687b5b1aebd66de699e4",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

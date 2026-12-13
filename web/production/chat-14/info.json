@@ -1,0 +1,22 @@
+{
+  "id": "chat-14",
+  "type": "chat",
+  "group_index": 0,
+  "title": "เพื่อนขอยืมปากกา · คุยกับเพื่อน",
+  "duration_s": 13.119184,
+  "video": "/production/chat-14/video.mp4",
+  "poster": "/production/chat-14/poster.jpg",
+  "captions": "/production/chat-14/captions.srt",
+  "script": "/production/chat-14/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "9b811fe77f31a421f8fc12fd0a34815bfedccc2329b7eb2ada8838bb0f6b655a",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

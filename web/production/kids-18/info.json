@@ -1,0 +1,22 @@
+{
+  "id": "kids-18",
+  "type": "kids",
+  "group_index": 0,
+  "title": "ของหายของหมี",
+  "duration_s": 11.107528,
+  "video": "/production/kids-18/video.mp4",
+  "poster": "/production/kids-18/poster.jpg",
+  "captions": "/production/kids-18/captions.srt",
+  "script": "/production/kids-18/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "fc20f4231e544616f927dc7801f00ac766555e1e94cf2f167705a14ec9792e0d",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

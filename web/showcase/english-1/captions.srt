@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,358
+Could I have a coffee, please?
+
+2
+00:00:04,358 --> 00:00:08,043
+Can I have it iced?
+
+3
+00:00:08,043 --> 00:00:13,447
+Thank you. Have a nice day.

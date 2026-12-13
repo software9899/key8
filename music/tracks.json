@@ -1,0 +1,24 @@
+[
+ {
+  "id": "calm-warm-84",
+  "file": "calm-warm-84.m4a",
+  "moods": [
+   "calm",
+   "warm",
+   "explainer"
+  ],
+  "bpm": 84,
+  "seconds": 11
+ },
+ {
+  "id": "playful-light-108",
+  "file": "playful-light-108.m4a",
+  "moods": [
+   "playful",
+   "happy",
+   "light"
+  ],
+  "bpm": 108,
+  "seconds": 9
+ }
+]

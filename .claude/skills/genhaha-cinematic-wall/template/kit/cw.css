@@ -1,0 +1,47 @@
+/* cw.css — cinematic-wall page layer (loaded AFTER look.css). The film itself is one canvas (#cw-canvas, cw-kit.js);
+   this file sizes the page per aspect and places the optional presenter, karaoke subtitles and the hook title. */
+@font-face { font-family: "Oswald"; font-weight: 200 700; src: url("fonts/Oswald.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 500; src: url("fonts/Kanit-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 700; src: url("fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 800; src: url("fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: "Noto Serif Thai"; font-weight: 100 900; src: url("assets/fonts/NotoSerifThai.ttf") format("truetype"); }
+@font-face { font-family: "Courier Prime"; font-weight: 700; src: url("fonts/CourierPrime-Bold.ttf") format("truetype"); }
+
+:root { --accent: #f6ce2e; --ink: #0c0907; --paper: #f4efe6; --bar-a: #f6ce2e; --bar-b: #e0a43a; }
+html[data-resolution="landscape"], html[data-resolution="landscape"] body { width: 1920px; height: 1080px; }
+html[data-resolution="portrait"], html[data-resolution="portrait"] body { width: 1080px; height: 1920px; }
+body { background: #0c0907; }
+#stage { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+img.asset, section img { display: none !important; }   /* MCP: <img class="asset"> tags in sections only bring uploads into the project; the kit draws them */
+#cw-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+
+/* subtitles: bottom band in 16:9 (left of the presenter when there is one); look.css var(--sub-top) in 9:16 */
+html[data-resolution="landscape"] .cap { left: 120px; right: 120px; top: auto !important; bottom: var(--sub-bottom, 96px); }   /* TV-safe: subtitles end above y 1000 */
+html[data-resolution="landscape"] .cap .line { max-width: 1560px; font-size: 54px; -webkit-text-stroke: 10px #0b0b0c; paint-order: stroke fill; }
+html[data-resolution="landscape"] body.has-presenter .cap { left: 100px; right: 540px; }
+html[data-resolution="landscape"] body.has-presenter .cap .line { max-width: 1280px; }
+html[data-resolution="portrait"] { --sub-top: 1300px; }   /* two lines end above y 1520 */
+html[data-resolution="portrait"] body.has-presenter { --sub-top: 980px; }
+html[data-resolution="portrait"] .cap .line { -webkit-text-stroke: 10px #0b0b0c; paint-order: stroke fill; }
+
+/* presenter (optional): standing on the board, warmed toward the film grade, soft floor shadow */
+html[data-resolution="landscape"] #m-wrap { left: 1450px; top: 440px; width: 420px; height: 630px; }
+#m-wrap img { filter: sepia(0.08) saturate(0.95) drop-shadow(0 26px 36px rgba(0,0,0,0.65)); }
+
+/* progress bar */
+html[data-resolution="landscape"] #progress { width: 1920px; height: 8px; }
+html[data-resolution="landscape"] #progress-track { height: 8px; }
+
+/* hook title (scene.js hook.lines), Kanit ExtraBold, "[word]" = accent */
+#cw-hook { position: absolute; z-index: 40; font-family: "Kanit", sans-serif; font-weight: 800; line-height: 1.04; color: #f4efe6;
+           -webkit-text-stroke: 9px #120d09; paint-order: stroke fill; text-shadow: 0 10px 30px rgba(0,0,0,0.6); pointer-events: none; }
+#cw-hook span { display: block; transform-origin: 50% 60%; }
+#cw-hook em { font-style: normal; color: var(--accent); }
+#cw-hook.landscape { left: 1100px; right: 150px; top: 140px; text-align: right; font-size: 96px; }
+#cw-hook.landscape.p-none, #cw-hook.landscape.p-left { left: 150px; right: auto; top: 140px; text-align: left; }
+#cw-hook.landscape .l1 { font-size: 1.18em; }
+#cw-hook.portrait { left: 110px; right: 110px; top: 1040px; text-align: center; font-size: 96px; }   /* above the subtitles, below the hero (the camera aims high in 9:16) */
+
+#cw-error { position: absolute; left: 60px; right: 60px; top: 60px; z-index: 99; padding: 28px 34px; border-radius: 18px; background: #8f1612; color: #fff;
+            font: 500 30px/1.45 "Kanit", sans-serif; }
+/* genhaha:88aa269c9c45 */

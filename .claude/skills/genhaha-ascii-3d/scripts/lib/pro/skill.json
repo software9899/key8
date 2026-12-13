@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-ascii-3d",
+  "var": "ASC",
+  "driver": "ascii-3d",
+  "prefix": "ASC",
+  "images": false,
+  "imageWhy": "the picture is real 3D drawn from code (three.js glyphs, no image provider)"
+}

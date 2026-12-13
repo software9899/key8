@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local (runs on the user's computer) | connector. access: free | paid | sub — FREE for everyone: the live value is D1 skills.access, written from this file at the FIRST publish only (default free; later versions do not change it). style: the MCP style it drives, or the skill's own style name. sort: list order.",
+  "name": "คลิปอธิบายสไตล์ Vox คอลลาจกระดาษฉีก รูปจริงตัดแปะ (Vox collage)",
+  "name_en": "Vox collage — paper-collage explainers with real photo cut-outs (free skill; the photo look needs an image model)",
+  "summary": "ทำคลิปอธิบายแนวตั้งสไตล์ Vox คอลลาจกระดาษฉีก ขอบหยัก เทป ฮาล์ฟโทน พาดหัวที่แต่ละคำอยู่บนกระดาษของมันเอง ธีม 7 แบบ ไอคอน 28 แบบ ซับคาราโอเกะ เสียงพากย์ไทยฟรี (edge-tts) เพลงและเสียงประกอบสร้างจากโค้ด แนวตั้ง 9:16 ตัวสกิลฟรีบนเครื่องคุณ ต้องมีโมเดลสร้างรูปสำหรับรูปจริงตัดแปะ แนะนำ OpenAI GPT Image ด้วย key ของคุณเอง ค่ารูปเป็นของผู้ให้บริการ (low ประมาณ $0.004 ต่อรูป ตัวเลขประมาณการ) ถ้าไม่มี key ใช้ไอคอนกับกระดาษที่โค้ดวาดได้ ฟรี แต่แบนกว่า",
+  "summary_en": "Make vertical explainers in the Vox paper-collage look: torn paper, tape, halftone, cut-out headlines (each word on its own paper chip), 7 themes, 28 icons, karaoke subtitles, a free edge-tts voice, synthesized SFX and music. The skill is free and runs on your computer. The real-photo cut-outs need an image model: OpenAI GPT Image with your own key is recommended (billed by the provider; low quality about $0.004 per picture, an estimate). With no key it falls back to drawn paper graphics: free, but flatter",
+  "kind": "skill",
+  "style": "vox-collage",
+  "access": "free",
+  "mode": "local",
+  "sort": 71
+}

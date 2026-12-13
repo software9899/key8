@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  Ukiyoe project (blank skeleton: two shots to write your own journey into). The whole picture is DATA: edit the SCENE object below (shots -> sky + layers) and the lines in captions.js.
+  Do not edit engine/*.js. One <section data-shot="..."> per shot id: `ukiyoe voice` retimes them to the narration. Every pixel is a pure function of t.
+  Layers + options + recipes: references/ukiyoe-craft.md · `ukiyoe layers` lists them.  Look at your work: `ukiyoe snapshot`, then `ukiyoe check`.
+  SUBTITLE BAND: subtitles sit at y 1330-1480 - give people y: "below" (or "above"), never a head inside y 1320-1500 (the check fails).
+-->
+<html lang="{{LANG}}" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>{{TITLE}}</title>
+<script src="vendor/gsap.min.js"></script>
+<script src="timing.js"></script>
+<script src="captions.js"></script>
+<script src="engine/motion.js"></script>
+<script src="engine/uk-kit.js"></script>
+<script src="engine/uk-validate.js"></script>
+<link rel="stylesheet" href="look.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+  <div id="stage" class="clip" data-start="0" data-duration="9" data-track-index="0"></div>
+  <section id="sc-leave" class="clip" data-shot="leave" data-start="0" data-duration="4.5" data-track-index="1"></section>
+  <section id="sc-arrive" class="clip" data-shot="arrive" data-start="4.5" data-duration="4.5" data-track-index="2"></section>
+  <div id="chrome" class="clip" data-start="0" data-duration="9" data-track-index="4"></div>
+  <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="9" data-track-index="10" data-volume="1"></audio>
+  <div id="captions" class="clip" data-start="0" data-duration="9" data-track-index="5"></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  const M = Motion(tl);
+
+  // times: seconds from the shot start, "@key" (a caption line starts), "@key:word" (that word is spoken), "@key.end", "end-0.5".
+  // People: y: "below" = under the subtitle band, y: "above" = above it. Layers are painted back -> front.
+  const SCENE = { seed: 7, shots: {
+    leave: { sky: ["#1f3a68", "#6c7fa0", "#f0c39b", "#f7e6c0"], sun: { x: 800, y: 760, r: 150 }, titleAt: "@a1:นักเดินทาง",
+      title: { x: 900, y: 250, lines: ["เดิน", "ทาง"] }, seal: ["เดิน", "ทาง"],
+      layers: [
+        { t: "clouds", y: 640, n: 3, gap: 100, vx: -16 },
+        { t: "mountain", x: 540, y: 1240, w: 1250, h: 820, stops: ["#1f3a68", "#3f5f8f"] },
+        { t: "mist", y: 1180, vx: 10 },
+        { t: "hills", y: 1480, c: "#3f5f4c", amp: 80, vx: 14 },
+        { t: "traveller", x: 400, y: "below", s: 0.95, walk: [-120, 260] },
+      ] },
+    arrive: { sky: ["#6b2a3a", "#d0452c", "#f0c39b", "#f7e6c0"], sun: { x: 540, y: 1040, r: 230, c: "#e8863a" },
+      layers: [
+        { t: "mountain", x: 540, y: 1330, w: 1350, h: 980, stops: ["#16335c", "#1f3a68"] },
+        { t: "hills", y: 1520, c: "#3f5f4c", amp: 60, vx: -6 },
+        { t: "traveller", x: 680, y: "below", s: 1.35, pose: "wave", look: "smile", hat: false },
+        { t: "petals", n: 18 },
+      ] },
+  } };
+  
+</script>
+<script>
+  // the engine: validate the data, paint the prints, or show the red error card (check / snapshot read window.__UK_VALIDATION)
+  (function () {
+    const total = +document.querySelector("#root").dataset.duration;
+    const V = (window.__UK_VALIDATION = { errors: [], warnings: [] });
+    const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const card = (list) => {
+      const d = document.createElement("div"); d.id = "ukerr";
+      d.innerHTML = `<b>SCENE data error (${list.length}) - fix index.html</b>` + list.slice(0, 4).map((p) => `<p>${esc(p.length > 520 ? p.slice(0, 520) + " ..." : p)}</p>`).join("");
+      document.querySelector("#chrome").appendChild(d); tl.to({}, { duration: total }, 0);
+    };
+    try {
+      const caps = window.CAPTIONS || [], shotIds = [...document.querySelectorAll("section[data-shot]")].map((s) => s.dataset.shot);
+      V.errors = window.UKV.validate(SCENE, { keys: caps.map((c) => c.key), texts: Object.fromEntries(caps.map((c) => [c.key, c.text])), shotIds });
+      if (V.errors.length) { card(V.errors); console.error("SCENE has " + V.errors.length + " error(s)"); }
+      else {
+        const lane = (L) => (L.y === "above" ? { ...L, y: 1300 } : L.y === "below" ? { ...L, y: Math.round(1512 + 236 * (L.s ?? 1)) } : L);
+        window.UK.build(tl, { seed: SCENE.seed, paper: SCENE.paper, shots: shotIds.map((id) => ({ id, ...SCENE.shots[id], layers: SCENE.shots[id].layers.map(lane) })) }, M);
+      }
+    } catch (e) { V.errors.push("engine error: " + (e && e.message ? e.message : e)); card(V.errors); }
+    M.subtitles();
+    window.__UK_READY = true;
+    tl.seek(0);
+  })();
+</script>
+</body>
+</html>
+<!-- genhaha:ced9e30192bd -->

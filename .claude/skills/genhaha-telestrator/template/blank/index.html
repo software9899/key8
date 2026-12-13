@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Telestrator skeleton: a top-down SVG scene + neon marks drawn on it as the narrator speaks.
+     One <section data-shot> per shot in captions.js (`voice` retimes them). Marks / camera are timed with at("key") / atW("key", "word") / end("key"). -->
+<html lang="{{LANG}}" data-resolution="{{RES}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <title>{{TITLE}}</title>
+    <script src="gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="motion.js"></script>
+    <script src="tele-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <link rel="stylesheet" href="tele.css" />
+    <style>html, body { width: {{W}}px; height: {{H}}px; }</style>   <!-- the frame size of this project (new --wide = 1920x1080) -->
+  </head>
+  <body class="theme-tele{{WIDE_CLASS}}">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="{{W}}" data-height="{{H}}">
+      <div id="stage" class="clip" data-start="0" data-duration="12" data-track-index="0"></div>
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="6" data-track-index="1"></section>
+      <section id="sc-replay" class="clip" data-shot="replay" data-start="6" data-duration="6" data-track-index="2"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="12" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="12" data-track-index="5"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const { at, end, atW, TOTAL } = M;
+      const SH = ["hook", "replay"].map((id) => parseFloat(document.querySelector("#sc-" + id).dataset.start));
+      const T = Tele(tl, M, { total: TOTAL, cuts: SH });        // camera focus: screen y 760 portrait / 450 wide (T.AY); subtitles start at y 1228 / 852 (wide)
+      const { add, C, scene } = T, CX = T.W / 2, CY = T.AY;   // 9:16: (540, 760) · 16:9: (960, 450)
+
+      // ---- scene (world coordinates = screen at zoom 1): floor + something to point at ----
+      add(scene, `<rect x="-1600" y="-1600" width="4800" height="4800" fill="${C.floor}"/><circle cx="${CX}" cy="${CY}" r="240" fill="#f1e2bd" stroke="#c9b27d" stroke-width="12"/>`);
+      const dot = add(scene, `<circle cx="${CX + 60}" cy="${CY - 40}" r="34" fill="#e4572e" stroke="#1a1a1a" stroke-width="5"/>`);
+
+      // ---- shot 1: freeze frame, then the marks ----
+      T.cam(0, CX, CY, 1.0, 0.01);
+      T.freeze(0.05, at("r1") - 0.05, "❚❚ FREEZE FRAME");
+      T.pulse(CX + 60, CY - 40, 60, atW("h1", "ตรงนี้"), { n: 2, color: C.yellow });
+      const lb = T.label("ตรงนี้!", CX + 60, CY - 150, atW("h2", "คำถาม"), 99);
+      T.hide(lb, at("r1") - 0.1);                                             // hide used marks before the next shot
+
+      // ---- shot 2: replay ----
+      const m = T.mark(CX + 60, CY - 40, 80, 70, atW("r1", "คนที่หนึ่ง"), { d: 0.5 });
+      T.arrow([[CX - 200, CY + 160], [CX - 60, CY + 60], [CX + 20, CY - 10]], atW("r1", "ก่อนใคร"), { d: 0.7, color: C.cyan });
+      T.ruler(CX - 240, CY + 220, CX + 240, CY + 220, "ระยะ ?", at("r2"), { d: 0.6 });
+      T.cam(at("r2") - 0.2, CX + 60, CY - 40, 1.15, 0.8);
+      T.stamp("จบ", atW("r2", "ยังไม่ใช่") - 0.18, { y: T.wide ? 420 : 440 });              // over the dark floor (red on the light table fails contrast); lands 0.2 s after t (sfx "stamp@w:…")
+
+      window.SUB_GLUE = [];   // Thai words the subtitle must never break across rows
+      M.subtitles();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:825b7c875374 -->

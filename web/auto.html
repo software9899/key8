@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คิดหัวข้ออัตโนมัติ · ก้างวิดีโอ</title>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/shell.css">
+<style>
+.wrap{max-width:1100px;padding:26px 24px 60px}
+.head{margin-bottom:18px}.head h1{font-size:1.8rem}
+.card{margin-bottom:22px}
+.card h2{font-size:1.2rem;display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--hi);color:#1d2340;border:2px solid var(--ink);font-size:.95rem;flex:none}
+.opts{display:flex;flex-wrap:wrap;gap:14px 22px;margin:14px 0 4px}
+.opts .lbl{display:block;font-size:.85rem;color:var(--muted);margin:0 0 4px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--sheet)}
+.seg button{border:0;background:transparent;color:var(--ink);padding:7px 14px;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gate{border:2px dashed var(--red);background:var(--sheet)}
+.gate p{margin:6px 0 12px}
+
+.topics{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.topic{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.topic.off{opacity:.55}
+.topic input[type=checkbox]{width:20px;height:20px;margin-top:9px;flex:none;accent-color:var(--ink)}
+.topic .tx{flex:1;min-width:0}
+.topic input[type=text]{background:var(--sheet);font-weight:500;padding:7px 10px}
+.topic .why{font-size:.88rem;color:var(--muted);margin:4px 2px 0}
+.topic .x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.3rem;line-height:1;padding:6px;flex:none}
+.tools{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.linkbtn{background:var(--soft);border:1px solid var(--line);color:var(--ink);cursor:pointer;font:inherit;text-decoration:none;padding:6px 10px;border-radius:8px}
+.add{display:flex;gap:8px;margin-top:10px}.add input{flex:1}
+.checks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 6px}
+.checks label{display:flex;gap:8px;align-items:center;margin:0;font-weight:400;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--ink)}
+.est{background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0 14px;font-size:.95rem}
+.est b{font-family:Mitr,sans-serif;font-weight:500}
+
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.meter{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:12px 0 4px}.meter i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.items{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.item{display:flex;gap:14px;align-items:center;background:var(--sheet);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px 10px 10px}
+.item.now{border-color:var(--ink);box-shadow:3px 3px 0 var(--hi)}
+.thumb{width:54px;aspect-ratio:9/16;border-radius:8px;border:1.5px solid var(--line);overflow:hidden;flex:none;background:var(--soft);display:grid;place-items:center;color:var(--muted)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb img.art{object-fit:contain;background:#fff;padding:3px}
+.thumb svg{width:22px;height:22px;opacity:.6}
+.item .info{flex:1;min-width:0}
+.item h3{font-size:1rem;overflow-wrap:anywhere}
+.steps{display:flex;gap:4px;margin:6px 0 2px;flex-wrap:wrap}
+.steps span{font-size:.75rem;border-radius:999px;padding:0 8px;border:1px solid var(--line);color:var(--muted);background:var(--soft)}
+.steps span.ok{color:var(--ok);border-color:var(--ok);background:var(--sheet)}
+.steps span.on{color:#1d2340;background:var(--hi);border-color:var(--ink);font-weight:600}
+.steps span.bad{color:var(--red);border-color:var(--red);background:var(--sheet)}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:620px){.item{flex-wrap:wrap}.item .acts{width:100%;justify-content:flex-start}}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.meter i{transition:none}}
+.past{list-style:none;padding:0;margin:8px 0 0}.past li{border-top:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.empty{color:var(--muted);padding:22px;border:1.5px dashed var(--line);border-radius:14px;text-align:center}
+</style>
+<style>
+.no-channel #ideaCard,.no-channel #pickCard{display:none!important}
+.voice-pick{margin-left:6px;min-height:36px;padding:4px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--sheet,#fff);font:inherit}
+#chanSel{display:block;width:100%;max-width:520px;min-height:46px;margin-top:6px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--sheet,#fff);color:var(--ink);font:inherit;font-size:1rem}
+#chanSel:focus{outline:3px solid var(--focus,#2563eb);outline-offset:1px}
+.chan-h{font-size:1rem;margin:14px 0 6px}
+.chan-clips{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;max-height:360px;overflow:auto}
+.chan-clips li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.chan-clips li b{font-weight:500}.chan-clips li small{color:var(--muted);white-space:nowrap}
+.chan-clips .pill{font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.chan-clips .pill.gone{opacity:.6}
+</style></head>
+<body>
+<div class="sb-app">
+  <aside class="sb" aria-label="เมนูหลัก">
+<div class="sb-foot">
+      <span id="who" class="sb-who"></span>
+      <span id="credits" class="small"></span>
+      <button class="btn ghost small" id="logoutBtn" type="button">ออกจากระบบ</button>
+    </div>
+  </aside>
+
+<main class="sb-main">
+<div class="wrap">
+  <div class="head">
+    <h1>คิดหัวข้อและสร้างอัตโนมัติ</h1>
+    <p class="small" style="margin:4px 0 0">ให้ AI คิดหัวข้อคลิปที่น่าสนใจ เลือกหัวข้อที่ชอบ แล้วกดสร้างทั้งหมดทีเดียว ระบบจะเขียนบท วาดภาพ พากย์เสียง และเรนเดอร์ให้ทีละคลิป ปิดหน้านี้ไปได้ งานจะขึ้นในประวัติการสร้าง</p>
+  </div>
+  <p id="status" class="status" role="status"></p>
+
+  <section class="card gate" id="gate" hidden>
+    <h2>ต้องเชื่อม Claude ก่อน</h2>
+    <p class="small">การคิดหัวข้อและเขียนบทอัตโนมัติใช้ Claude ของคุณ เชื่อมบัญชีที่หน้าสร้างวิดีโอ (กดปุ่มสถานะ Claude ในเมนูด้านซ้าย) แล้วกลับมาที่หน้านี้</p>
+    <a class="btn" href="/studio">ไปเชื่อม Claude</a>
+  </section>
+
+  <section class="card" id="chanCard" aria-labelledby="h0x">
+      <h2 id="h0x"><span class="num">1</span>เลือกช่อง</h2>
+      <label for="chanSel">สร้างคลิปให้ช่องไหน</label>
+      <select id="chanSel"><option value="">— เลือกช่อง —</option></select>
+      <div id="chanBox" hidden>
+        <p class="small" id="chanInfo"></p>
+        <h3 class="chan-h" id="chanClipsTitle"></h3>
+        <ul class="chan-clips" id="chanClipList"></ul>
+        <div class="row"><button class="btn" id="chanCreate" type="button">+ สร้างคลิปเพิ่มให้ช่องนี้</button><a class="btn ghost small" id="chanPostLink" href="#">ไปโพสต์ในหน้าช่อง</a></div>
+      </div>
+      <p class="status small" id="chanStatus" role="status"></p>
+    </section>
+    <section class="card" id="ideaCard" aria-labelledby="h1x">
+    <h2 id="h1x"><span class="num">2</span>ให้ AI คิดหัวข้อ</h2>
+    <label for="theme">ธีม หรือกลุ่มคนดู (ไม่ใส่ก็ได้)</label>
+    <input type="text" id="theme" maxlength="200" placeholder="เช่น การเงินสำหรับเด็กจบใหม่, เรื่องแมว, เคล็ดลับสอบ">
+    <div class="opts">
+      <div><span class="lbl" id="cntL">จำนวนหัวข้อ</span><div class="seg" role="group" aria-labelledby="cntL" id="cntSeg">
+        <button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="5" aria-pressed="true">5</button><button type="button" data-v="10" aria-pressed="false">10</button><button type="button" data-v="15" aria-pressed="false">15</button><button type="button" data-v="20" aria-pressed="false">20</button></div></div>
+      <div><span class="lbl" id="lenL">ความยาวต่อคลิป</span><div class="seg" role="group" aria-labelledby="lenL" id="lenSeg">
+        <button type="button" data-v="30" aria-pressed="false">30 วิ</button><button type="button" data-v="45" aria-pressed="true">45 วิ</button><button type="button" data-v="60" aria-pressed="false">60 วิ</button></div></div>
+      <div><span class="lbl" id="langL">ภาษา</span><div class="seg" role="group" aria-labelledby="langL" id="langSeg">
+        <button type="button" data-v="th" aria-pressed="true">ไทย</button><button type="button" data-v="en" aria-pressed="false">English</button></div></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="ideaBtn" type="button">คิดหัวข้อให้</button></div>
+    <p class="status small" id="ideaStatus" role="status"></p>
+  </section>
+
+  <section class="card" id="pickCard" aria-labelledby="h2x" hidden>
+    <h2 id="h2x"><span class="num">3</span>เลือกหัวข้อแล้วสร้างทั้งหมด</h2>
+    <p class="small" style="margin:0">ติ๊กหัวข้อที่อยากทำ แก้ข้อความได้ หรือเพิ่มหัวข้อของคุณเอง</p>
+    <div class="tools"><span><button class="linkbtn" type="button" id="allOn">เลือกทั้งหมด</button> · <button class="linkbtn" type="button" id="allOff">ไม่เลือกเลย</button></span>
+      <button class="btn ghost small" type="button" id="moreBtn">คิดเพิ่มอีก</button></div>
+    <ul class="topics" id="topics"></ul>
+    <div class="add"><input type="text" id="addTx" maxlength="200" placeholder="เพิ่มหัวข้อของคุณเอง" aria-label="เพิ่มหัวข้อของคุณเอง"><button class="btn ghost small" type="button" id="addBtn">เพิ่ม</button></div>
+    <div class="checks">
+      <label><input type="checkbox" id="optArt" checked> ให้ AI วาดภาพประกอบทุกฉาก</label>
+      <label><input type="checkbox" id="optRender" checked> เรนเดอร์เป็นวิดีโอเลย</label>
+          <label>เสียงพากย์ <select id="optVoice" class="voice-pick"><option value="male">ผู้ชาย (Niwat)</option><option value="female">ผู้หญิง (Premwadee)</option></select></label>
+    </div>
+    <div class="est" id="est" aria-live="polite"></div>
+    <button class="btn" id="goBtn" type="button">สร้างทั้งหมด</button>
+    <p class="status small" id="goStatus" role="status"></p>
+  </section>
+
+  <section class="card" id="runCard" aria-labelledby="h3x" hidden>
+    <div class="bhead"><h2 id="h3x" style="margin:0"><span class="num">4</span><span id="runTitle">กำลังสร้าง</span></h2>
+      <div class="row"><button class="btn small" type="button" id="resumeBtn" hidden>ทำต่อ</button>
+      <button class="btn danger small" type="button" id="stopBtn" hidden>หยุดหัวข้อที่เหลือ</button></div></div>
+    <p class="status small err" id="pausedMsg" role="status" hidden></p>
+    <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+    <p class="small" id="runSum" style="margin:0" aria-live="polite"></p>
+    <ul class="items" id="items"></ul>
+  </section>
+
+  <section class="card" id="pastCard" aria-labelledby="h4x" hidden>
+    <h2 id="h4x">ชุดที่สร้างก่อนหน้า</h2>
+    <ul class="past" id="past"></ul>
+  </section>
+</div>
+</main>
+</div>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const dt = (t) => t ? new Date(t).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }) : "–";
+const say = (el, msg, cls) => { el.textContent = msg; el.className = "status small" + (cls ? " " + cls : ""); };
+const H = { "x-kang-client": "studio", "content-type": "application/json" };
+async function api(method, path, body) {
+  const r = await fetch(path, { method, headers: H, body: body ? JSON.stringify(body) : undefined });
+  const out = await r.json().catch(() => ({}));
+  if (r.status === 401) { location.replace("/login?next=/auto"); throw new Error("sign in"); }
+  if (!r.ok) throw Object.assign(new Error(out.error || `HTTP ${r.status}`), { status: r.status });
+  return out;
+}
+const DRAFT = "kang-auto-draft";
+let CHAN = null, ME = null, RENDER = true, count = 5, seconds = 45, lang = "th", topics = [], current = null, poll = null;
+try { const d = JSON.parse(localStorage.getItem(DRAFT) || "null"); if (d) ({ topics = [], seconds = 45, lang = "th", count = 5 } = d); } catch {}
+const saveDraft = () => { try { localStorage.setItem(DRAFT, JSON.stringify({ topics, seconds, lang, count })); } catch {} };
+
+function seg(id, val, set) {
+  const g = $(id);
+  const paint = () => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === String(val())));
+  g.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; set(b.dataset.v); paint(); saveDraft(); estimate(); });
+  paint();
+}
+seg("cntSeg", () => count, (v) => (count = +v));
+seg("lenSeg", () => seconds, (v) => (seconds = +v));
+seg("langSeg", () => lang, (v) => (lang = v));
+
+async function loadMe() {
+  try {
+    const [me, v] = await Promise.all([api("GET", "/api/me"), fetch("/api/version").then((r) => r.json()).catch(() => ({}))]);
+    ME = me; RENDER = v.render !== false;
+    $("who").textContent = me.name + (me.email ? ` (${me.email})` : "");
+    $("adminLink").hidden = !me.admin;
+    const c = me.credits;
+    $("credits").textContent = (c.unlimited ? "แพ็กเกจไม่จำกัด (Unlimited)" : `เครดิตฟรีวันนี้ ${c.free_today.left}/${c.free_today.of} · กระเป๋า ${c.wallet}`);
+    $("gate").hidden = !!me.server_ai;
+    $("ideaBtn").disabled = !me.server_ai;
+    if (!RENDER) { $("optRender").checked = false; $("optRender").disabled = true; $("optRender").parentElement.title = "เซิร์ฟเวอร์นี้ยังไม่เปิดเรนเดอร์วิดีโอ"; }
+    estimate();
+  } catch (e) { if (e.message !== "sign in") say($("status"), e.message, "err"); }
+}
+
+/* ---------- step 1: ideas ---------- */
+async function think(more) {
+  const btn = more ? $("moreBtn") : $("ideaBtn");
+  const label = btn.textContent; btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>AI กำลังคิด…';
+  say($("ideaStatus"), "ใช้เวลาประมาณ 20–60 วินาที");
+  try {
+    const r = await api("POST", "/api/ideas", { count, theme: $("theme").value.trim(), language: lang, seconds, avoid: more ? topics.map((t) => t.topic) : [], channel: CHAN?.group.channel });
+    const fresh = r.topics.map((t) => ({ ...t, on: true }));
+    topics = more ? topics.concat(fresh) : fresh;
+    saveDraft(); drawTopics();
+    say($("ideaStatus"), `ได้ ${r.topics.length} หัวข้อ`, "good");
+    $("pickCard").hidden = false;
+    if (!more) $("pickCard").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  } catch (e) { say($("ideaStatus"), e.message, "err"); }
+  finally { btn.disabled = !ME?.server_ai; btn.textContent = label; }
+}
+$("ideaBtn").onclick = () => think(false);
+$("moreBtn").onclick = () => think(true);
+
+/* ---------- step 2: pick ---------- */
+function drawTopics() {
+  $("topics").innerHTML = topics.map((t, i) => `<li class="topic${t.on ? "" : " off"}">
+    <input type="checkbox" data-i="${i}" ${t.on ? "checked" : ""} aria-label="เลือกหัวข้อ ${i + 1}">
+    <div class="tx"><input type="text" data-edit="${i}" value="${esc(t.topic)}" maxlength="200" aria-label="หัวข้อ ${i + 1}">${t.why ? `<p class="why">${esc(t.why)}</p>` : ""}</div>
+    <button type="button" class="x" data-del="${i}" aria-label="ลบหัวข้อ ${esc(t.topic)}">×</button></li>`).join("");
+  $("pickCard").hidden = !topics.length;
+  estimate();
+}
+$("topics").addEventListener("change", (e) => { const i = e.target.dataset.i; if (i == null) return; topics[i].on = e.target.checked; e.target.closest(".topic").classList.toggle("off", !e.target.checked); saveDraft(); estimate(); });
+$("topics").addEventListener("input", (e) => { const i = e.target.dataset.edit; if (i == null) return; topics[i].topic = e.target.value; saveDraft(); });
+$("topics").addEventListener("click", (e) => { const b = e.target.closest("button[data-del]"); if (!b) return; topics.splice(+b.dataset.del, 1); saveDraft(); drawTopics(); });
+$("allOn").onclick = () => { topics.forEach((t) => (t.on = true)); saveDraft(); drawTopics(); };
+$("allOff").onclick = () => { topics.forEach((t) => (t.on = false)); saveDraft(); drawTopics(); };
+const addOwn = () => { const v = $("addTx").value.trim(); if (!v) return; topics.push({ topic: v, why: "", on: true }); $("addTx").value = ""; saveDraft(); drawTopics(); };
+$("addBtn").onclick = addOwn;
+$("addTx").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addOwn(); } });
+$("optArt").onchange = $("optRender").onchange = estimate;
+
+const picked = () => topics.filter((t) => t.on && t.topic.trim());
+function estimate() {
+  const n = picked().length;
+  $("goBtn").textContent = n ? `สร้างทั้งหมด (${n} หัวข้อ)` : "สร้างทั้งหมด";
+  $("goBtn").disabled = !n || !ME?.server_ai || !!(current && current.state === "running");
+  if (!ME) return ($("est").textContent = "");
+  $("est").hidden = !n;
+  if (!n) return;
+  const c = ME.credits;
+  const perClip = Math.max(1, Math.ceil(seconds / 60) - 1);
+  if (!$("optRender").checked) {
+    $("est").innerHTML = `จะเตรียมบท${$("optArt").checked ? " ภาพ" : ""} และเสียงพากย์ให้ <b>${n}</b> หัวข้อ <span class="small">ยังไม่เรนเดอร์ จึงยังไม่ใช้เครดิต${RENDER ? "" : " (เซิร์ฟเวอร์นี้ยังไม่เปิดเรนเดอร์)"}</span>`;
+    return;
+  }
+  const can = c.unlimited ? Infinity : Math.floor((c.free_today.left + c.wallet) / perClip);
+  const r = Math.min(n, can);
+  $("est").innerHTML = c.unlimited ? `แพ็กเกจไม่จำกัด: ไม่ใช้เครดิต<br>` : `ใช้ <b>${perClip} เครดิตต่อคลิป</b> · มีเครดิตฟรีวันนี้ ${c.free_today.left} + กระเป๋า ${c.wallet}<br>`
+    + (r >= n ? `เรนเดอร์ได้ครบทั้ง <b>${n}</b> คลิป ใช้ประมาณ ${n * perClip} เครดิต`
+      : `เรนเดอร์ได้ <b>${r}</b> คลิป อีก ${n - r} หัวข้อจะเตรียมบทและเสียงไว้ให้ เติมเครดิตแล้วกดเรนเดอร์ในสตูดิโอได้`);
+}
+
+$("goBtn").onclick = async () => {
+  const list = picked().map((t) => t.topic.trim());
+  if (!list.length) return;
+  const render = $("optRender").checked;
+  if (!confirm(`สร้าง ${list.length} หัวข้อ${render ? " และเรนเดอร์ (ใช้เครดิตตามที่แสดง)" : ""}?\nระบบจะทำทีละหัวข้อ ใช้เวลาประมาณ 1–3 นาทีต่อหัวข้อ`)) return;
+  $("goBtn").disabled = true;
+  try {
+    if (!CHAN) { $("goBtn").disabled = false; say($("goStatus"), "เลือกช่องก่อน (ขั้นที่ 1)", "err"); $("chanCard").scrollIntoView({ block: "start" }); return; }
+    current = await api("POST", "/api/batches", { topics: list, seconds, language: lang, art: $("optArt").checked, render, channel: CHAN.group.channel, voice: $("optVoice").value });
+    topics = topics.filter((t) => !t.on); saveDraft(); drawTopics();
+    say($("goStatus"), "เริ่มสร้างแล้ว", "good");
+    showBatch(current); watch();
+    $("runCard").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  } catch (e) { say($("goStatus"), e.message, "err"); estimate(); }
+};
+
+/* ---------- step 3: progress ---------- */
+const STEPS = [["script", "เขียนบท"], ["art", "วาดภาพ"], ["voice", "พากย์เสียง"], ["render", "เรนเดอร์"]];
+const NONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>';
+function stepChips(b, it) {
+  const order = STEPS.filter(([k]) => (k !== "art" || b.art) && (k !== "render" || b.render)).map(([k]) => k);
+  const at = it.state === "rendering" || it.state === "ready" ? order.length : order.indexOf(it.state);
+  return STEPS.filter(([k]) => order.includes(k)).map(([k, label], idx) => {
+    let cls = "";
+    if (it.state === "error") cls = idx < Math.max(0, order.indexOf(it.lastStep || "script")) ? "ok" : idx === order.indexOf(it.lastStep || "script") ? "bad" : "";
+    else if (it.state === "ready" && k === "render") cls = "";
+    else if (k === "render" && it.state === "rendering") { const v = it.video; cls = !v || v.state === "error" ? "bad" : v.state === "done" ? "ok" : "on"; }
+    else if (idx < at) cls = "ok"; else if (idx === at) cls = "on";
+    return `<span class="${cls}">${cls === "ok" ? "✓ " : ""}${label}</span>`;
+  }).join("");
+}
+function itemLine(b, it) {
+  const v = it.video;
+  const busy = ["script", "art", "voice", "render"].includes(it.state);
+  let msg = "";
+  if (it.state === "waiting") msg = "รอคิว";
+  else if (busy) msg = `<span class="spin" aria-hidden="true"></span>กำลัง${STEPS.find(([k]) => k === it.state)[1]}`;
+  else if (it.state === "cancelled") msg = "ยกเลิกแล้ว";
+  else if (it.state === "error") msg = `<span class="err">ไม่สำเร็จ: ${esc(it.error)}</span>`;
+  else if (it.state === "ready") msg = esc(it.note || "พร้อมเรนเดอร์");
+  else if (v) msg = v.state === "done" ? (v.purged ? "ไฟล์หมดอายุแล้ว" : `<span class="good">เสร็จแล้ว</span> · ${Math.round(v.duration_s)} วิ`) : v.state === "error" ? `<span class="err">เรนเดอร์ไม่สำเร็จ (คืนเครดิตแล้ว)</span>` : `<span class="spin" aria-hidden="true"></span>กำลังเรนเดอร์ ${Math.round((v.progress || 0) * 100)}%`;
+  const live = v && v.state === "done" && !v.purged;
+  const pic = live ? `<img src="${esc(v.poster_url)}" alt="" loading="lazy">` : it.cover_art ? `<img class="art" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(it.cover_art)}" alt="" loading="lazy">` : NONE;
+  return `<li class="item${busy ? " now" : ""}"><div class="thumb">${pic}</div>
+    <div class="info"><h3>${esc(it.topic)}</h3><div class="steps">${stepChips(b, it)}</div><div class="small">${msg}${it.note && it.state !== "ready" ? ` · ${esc(it.note)}` : ""}</div></div>
+    <div class="acts">${live ? `<a class="btn small" href="${esc(v.page_url)}" target="_blank" rel="noopener">ดูคลิป</a>` : ""}
+      ${it.project_id && !busy ? `<a class="btn ghost small" href="/studio?project=${encodeURIComponent(it.project_id)}">เปิดในสตูดิโอ</a>` : ""}</div></li>`;
+}
+function showBatch(b) {
+  current = b;
+  $("runCard").hidden = false;
+  const c = b.counts, finished = c.done + c.failed + c.cancelled;
+  const rendering = b.items.some((it) => it.video && (it.video.state === "queued" || it.video.state === "running"));
+  $("runTitle").textContent = b.state === "running" ? "กำลังสร้าง" : b.state === "paused" ? "หยุดชั่วคราว" : rendering ? "สร้างครบแล้ว กำลังเรนเดอร์" : "สร้างเสร็จแล้ว";
+  $("pausedMsg").hidden = b.state !== "paused"; $("pausedMsg").textContent = b.paused_reason || "";
+  $("resumeBtn").hidden = b.state !== "paused" || !c.waiting;
+  $("meter").style.width = `${Math.round((finished / c.total) * 100)}%`;
+  $("runSum").textContent = `ชุดวันที่ ${dt(b.created)} · เสร็จ ${c.done}/${c.total}${c.failed ? ` · ไม่สำเร็จ ${c.failed}` : ""}${c.cancelled ? ` · ยกเลิก ${c.cancelled}` : ""}${c.waiting ? ` · รอคิว ${c.waiting}` : ""}`;
+  $("stopBtn").hidden = !(b.state === "running" || b.state === "paused") || !c.waiting;
+  $("items").innerHTML = b.items.map((it) => itemLine(b, it)).join("");
+  estimate();
+}
+function needsPoll(b) { return b && (b.state === "running" || b.items.some((it) => it.video && (it.video.state === "queued" || it.video.state === "running"))); }
+function watch() {
+  clearInterval(poll);
+  poll = setInterval(async () => {
+    if (!current) return clearInterval(poll);
+    try { const b = await api("GET", `/api/batches/${current.batch_id}`); const wasRunning = current.state === "running"; showBatch(b); if (wasRunning && b.state !== "running") { if (CHAN) pickChannel(CHAN.group.key); loadMe(); loadPast(); } if (!needsPoll(b)) clearInterval(poll); } catch {}
+  }, 4000);
+}
+$("resumeBtn").onclick = async () => {
+  if (!current) return;
+  $("resumeBtn").disabled = true;
+  try { showBatch(await api("POST", `/api/batches/${current.batch_id}/resume`)); watch(); } catch (e) { say($("status"), e.message, "err"); }
+  finally { $("resumeBtn").disabled = false; }
+};
+$("stopBtn").onclick = async () => {
+  if (!current || !confirm("หยุดหัวข้อที่ยังไม่เริ่ม? หัวข้อที่กำลังทำอยู่จะทำต่อจนเสร็จ")) return;
+  try { showBatch(await api("POST", `/api/batches/${current.batch_id}/cancel`)); } catch (e) { say($("status"), e.message, "err"); }
+};
+
+async function loadPast() {
+  try {
+    const { batches } = await api("GET", "/api/batches");
+    if (!current && batches[0] && (needsPoll(batches[0]) || batches[0].state === "paused" || Date.now() - batches[0].created < 24 * 3600e3)) { showBatch(batches[0]); if (needsPoll(batches[0])) watch(); }
+    const rest = batches.filter((b) => b.batch_id !== current?.batch_id);
+    $("pastCard").hidden = !rest.length;
+    $("past").innerHTML = rest.map((b) => `<li><span>${dt(b.created)} · ${b.counts.total} หัวข้อ · เสร็จ ${b.counts.done}${b.counts.failed ? ` · ไม่สำเร็จ ${b.counts.failed}` : ""}</span>
+      <button class="btn ghost small" type="button" data-b="${esc(b.batch_id)}">ดูรายละเอียด</button></li>`).join("");
+  } catch {}
+}
+$("past").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-b]"); if (!b) return;
+  try { const x = await api("GET", `/api/batches/${b.dataset.b}`); showBatch(x); if (needsPoll(x)) watch(); loadPast(); $("runCard").scrollIntoView({ block: "start" }); } catch (err) { say($("status"), err.message, "err"); }
+});
+
+$("logoutBtn").onclick = async () => { await fetch("/auth/logout", { method: "POST", headers: H }); try { localStorage.removeItem("kang-studio-draft"); localStorage.removeItem(DRAFT); } catch {} location.href = "/"; };
+/* ---------- step 1: channel → its clips that are not posted yet ---------- */
+const PLAT = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", instagram: "Instagram" };
+async function loadChannels() {
+  try {
+    const [d, tax] = await Promise.all([api("GET", "/api/social"), fetch("/api/categories").then((r) => r.json()).catch(() => ({ categories: [] }))]);
+    const catName = new Map((tax.categories || []).map((c) => [c.id, c.name])), names = new Map((d.groups || []).map((g) => [g.id, g.name])), by = new Map();
+    for (const c of d.channels || []) { if (c.mock || c.library) continue; const key = c.group_id || (c.template_id ? "template_" + c.template_id : c.id);
+      const g = by.get(key) || { key, name: names.get(c.group_id) || c.name, cat: c.genre_id || c.category || "uncategorized", on: [] }; if (c.connected) g.on.push(PLAT[c.platform] || c.platform); by.set(key, g); }
+    const groups = [...by.values()].sort((a, b) => b.on.length - a.on.length || a.name.localeCompare(b.name, "th")), cats = new Map();
+    for (const g of groups) { if (!cats.has(g.cat)) cats.set(g.cat, []); cats.get(g.cat).push(g); }
+    $("chanSel").innerHTML = '<option value="">— เลือกช่อง —</option>' + [...cats].map(([cat, list]) => `<optgroup label="${esc(catName.get(cat) || (cat === "uncategorized" ? "ยังไม่จัดหมวด" : cat))}">${list.map((g) => `<option value="${esc(g.key)}">${esc(g.name)}${g.on.length ? " · ✓ " + esc(g.on.join(", ")) : ""}</option>`).join("")}</optgroup>`).join("");
+    const want = new URLSearchParams(location.search).get("channel");
+    if (want && by.has(want)) { $("chanSel").value = want; await pickChannel(want); }
+    else if (!groups.length) say($("chanStatus"), "ยังไม่มีช่อง สร้างช่องได้ที่เมนู ช่องทั้งหมด");
+  } catch (e) { if (e.message !== "sign in") say($("chanStatus"), e.message, "err"); }
+}
+async function pickChannel(key) {
+  const q = new URLSearchParams(location.search); if (key) q.set("channel", key); else q.delete("channel");
+  history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+  CHAN = null; document.body.classList.toggle("no-channel", !key); $("chanBox").hidden = true;
+  if (!key) return;
+  say($("chanStatus"), "กำลังโหลดคลิปของช่อง…");
+  try {
+    const r = await api("GET", `/api/channel-groups/${encodeURIComponent(key)}/clips`); if ($("chanSel").value !== key) return;
+    CHAN = r; const on = r.group.accounts.filter((a) => a.connected).map((a) => PLAT[a.platform] || a.platform);
+    const todo = r.clips.filter((c) => !c.posts.length), posted = r.clips.length - todo.length;
+    $("chanInfo").textContent = `${r.clips.length} คลิปในช่องนี้ · โพสต์แล้ว ${posted} · ${on.length ? "เชื่อมแล้ว: " + on.join(", ") : "ยังไม่ได้เชื่อมบัญชีโซเชียล"}`;
+    $("chanClipsTitle").textContent = `คลิปที่ยังไม่ได้โพสต์ (${todo.length})`;
+    $("chanClipList").innerHTML = todo.length ? todo.map((c) => `<li><span><b>${esc(c.title)}</b><br><small>${dt(c.created)}</small></span><span>${c.postable ? '<span class="pill">ยังไม่โพสต์</span>' : '<span class="pill gone">ไฟล์หมดอายุ</span>'} <a href="${esc(c.page_url)}" target="_blank" rel="noopener">ดู</a></span></li>`).join("") : '<li class="small">ไม่มีคลิปค้างโพสต์ กดสร้างคลิปเพิ่มได้เลย</li>';
+    $("chanPostLink").href = `/category/${encodeURIComponent(r.group.category)}?channel=${encodeURIComponent(key)}`; $("chanPostLink").hidden = !todo.length;
+    $("chanBox").hidden = false; say($("chanStatus"), "");
+  } catch (e) { say($("chanStatus"), e.message, "err"); }
+}
+$("chanSel").addEventListener("change", (e) => pickChannel(e.target.value));
+$("chanCreate").onclick = () => { $("ideaCard").scrollIntoView({ block: "start", behavior: "smooth" }); $("theme").focus({ preventScroll: true }); };
+document.body.classList.add("no-channel");
+
+drawTopics();
+loadMe().then(loadPast);
+loadChannels();
+})();
+</script>
+</body>
+</html>

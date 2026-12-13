@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- Route 3D blank 2-shot skeleton. One <section data-shot> per shot id in captions.js (`route-3d voice` retimes them). The picture is SCENE (pure data, shots keyed by id).
+     Never edit engine/*. Portrait 1080x1920 only. The city is a FICTIONAL procedural model city, not a real map. Valid names are checked: errors show as a red card and in `route-3d check`. -->
+<html lang="{{LANG}}" data-resolution="{{RES}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <title>{{TITLE}}</title>
+    <script>
+      // HyperFrames waits for this promise before capturing (the module script at the end builds the WebGL city)
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.route = new Promise((res) => { window.__rtReady = res; });
+    </script>
+    <script src="vendor/gsap.min.js"></script>
+    <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="engine/motion.js"></script>
+    <script src="engine/rt-themes.js"></script>
+    <script src="engine/rt-icons.js"></script>
+    <script src="engine/rt-validate.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <style>
+      html, body, #root, section.clip { width: {{W}}px; height: {{H}}px; }
+      body { --sub-top: {{SUBTOP}}px; }
+      #rterr { position: absolute; left: 40px; right: 40px; top: 260px; z-index: 80; background: #b3261e; color: #fff; padding: 28px 32px; border-radius: 24px; font: 600 30px/1.35 "Kanit", sans-serif; }
+      #rterr p { margin-top: 12px; font-weight: 400; font-size: 24px; word-break: break-word; }
+    </style>
+  </head>
+  <body class="{{ORIENT}}">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="{{W}}" data-height="{{H}}">
+      <div id="stage" class="clip" data-start="0" data-duration="8" data-track-index="0">
+        <canvas id="gl" width="{{W}}" height="{{H}}" data-layout-allow-overflow></canvas>
+        <div id="rtui"></div>
+      </div>
+      <section id="sc-intro" class="clip" data-shot="intro" data-start="0" data-duration="4" data-track-index="1"></section>
+      <section id="sc-more" class="clip" data-shot="more" data-start="4" data-duration="8" data-track-index="2"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="8" data-track-index="20" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="8" data-track-index="21"></div>
+      <div id="chrome" class="clip" data-start="0" data-duration="8" data-track-index="22"></div>
+    </div>
+    <script>
+const SCENE = {
+  theme: "day", recipe: "commute", seed: 3, mode: "walk",
+  route: { preset: "L" },
+  stops: [{ name: "บ้าน", icon: "house" }, { name: "คาเฟ่", icon: "coffee" }],
+  legs: [{ mode: "walk", minutes: 8, km: 0.6, start: "@a1", arrive: "@b1:ถึง" }],
+  shots: { intro: { cam: "establish" }, more: { cam: "follow" } },
+  cards: [
+    { type: "hook", at: 0.3, until: "@a1.end", title: "เดินไปคาเฟ่ 8 นาที", sub: "ตัวเลขสมมติ", icon: "footprints" },
+    { type: "question", at: "@b1", title: "คุณเดินไปไหนบ่อยที่สุด?", icon: "message-circle-question" },
+  ],
+};
+    </script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module">
+      // ---- engine (do not edit): validate the data, build the city, draw the subtitles ----
+      const root = document.querySelector("#root"), total = +root.dataset.duration;
+      const V = (window.__RT_VALIDATION = { errors: [], warnings: [] });
+      const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const showProblems = (list) => {
+        V.errors.push(...list);
+        const d = document.createElement("div"); d.id = "rterr";
+        d.innerHTML = "<b>SCENE data error (" + list.length + ")</b>" + list.slice(0, 4).map((p) => "<p>" + esc(p.length > 520 ? p.slice(0, 520) + " …" : p) + "</p>").join("");
+        root.appendChild(d);
+        tl.to({}, { duration: total }, 0);
+        console.error("route-3d: " + list.join("\n"));
+      };
+      try {
+        if (typeof SCENE === "undefined") throw Object.assign(new Error("no SCENE"), { problems: ["index.html must define const SCENE = { stops: [...], legs: [...], cards: [...] };"] });
+        if (SCENE.shots && typeof SCENE.shots === "object" && !Array.isArray(SCENE.shots)) SCENE.shots = Object.entries(SCENE.shots).map(([id, o]) => ({ ...(o && typeof o === "object" ? o : {}), id }));   // the kit wants an array
+        window.RT_SCENE = SCENE;
+        const r = window.RT_VALIDATE(SCENE, { captions: window.CAPTIONS, total });
+        const nice = (m) => String(m).replace(/RT_SCENE/g, "SCENE").replace(/\bcaptions\.js\b/g, "captions.js").replace(/\bscene\.js\b/g, "the SCENE in index.html");
+        r.warnings.forEach((w) => V.warnings.push(nice(w.msg)));
+        if (r.errors.length) throw Object.assign(new Error("invalid SCENE"), { problems: r.errors.map((e) => nice(e.msg)) });
+        const { build } = await import("./engine/rt-kit.mjs");
+        const M = Motion(tl);
+        build(tl, SCENE, M);
+        M.subtitles({ avTop: null });
+        tl.seek(0);
+      } catch (e) { showProblems(e.problems || ["engine error: " + (e && e.message ? e.message : e)]); }
+      finally { window.__RT_READY = true; window.__rtReady && window.__rtReady(); }
+    </script>
+  </body>
+</html>
+<!-- genhaha:24ef824db524 -->

@@ -1,0 +1,2 @@
+// route.mjs voice — edge th-TH-NiwatNeural
+window.TTS_TIMING = {"duration":36.13,"voice":"th-TH-NiwatNeural","chunks":[{"start":0.3,"end":3.762,"said":3.732},{"start":3.762,"end":7.036,"said":6.786},{"start":7.006,"end":10.256,"said":10.006},{"start":10.226,"end":15.012,"said":14.762},{"start":14.982,"end":18.876,"said":18.846},{"start":18.876,"end":22.102,"said":21.852},{"start":22.072,"end":27.358,"said":27.328},{"start":27.358,"end":31.328,"said":31.078},{"start":31.298,"end":33.32,"said":33.29},{"start":33.32,"end":35.778,"said":35.528}]};

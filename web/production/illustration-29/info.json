@@ -1,0 +1,22 @@
+{
+  "id": "illustration-29",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "ของฝากเพื่อน · มุมเล็กของวัน",
+  "duration_s": 11.701416,
+  "video": "/production/illustration-29/video.mp4",
+  "poster": "/production/illustration-29/poster.jpg",
+  "captions": "/production/illustration-29/captions.srt",
+  "script": "/production/illustration-29/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "df41bd311c2a70df48323668c653a641431a9b3d494f468ef8017eed26a5cb9f",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

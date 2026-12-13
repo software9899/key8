@@ -1,0 +1,22 @@
+{
+  "id": "kids-02",
+  "type": "kids",
+  "group_index": 0,
+  "title": "หมีรอชิงช้า",
+  "duration_s": 13.198662,
+  "video": "/production/kids-02/video.mp4",
+  "poster": "/production/kids-02/poster.jpg",
+  "captions": "/production/kids-02/captions.srt",
+  "script": "/production/kids-02/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "fa609789ac1abcfb71ed2e0256b46c422e88c72d47457f30b153ca526e24b6d0",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

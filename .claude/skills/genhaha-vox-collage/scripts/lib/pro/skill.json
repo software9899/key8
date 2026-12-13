@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-vox-collage",
+  "var": "VX",
+  "driver": "vox-collage",
+  "prefix": "VX",
+  "images": true,
+  "noPeople": false
+}

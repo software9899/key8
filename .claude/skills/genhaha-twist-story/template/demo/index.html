@@ -1,0 +1,182 @@
+<!doctype html>
+<!-- Twist-story demo "ออเดอร์เที่ยงคืน" (an original story). One <section data-shot> per shot id in captions.js (`twist-story voice` retimes them). The picture is SCENE (pure data: set / mood / lights / actors / props / events, keyed by shot id).
+     Never edit engine/*. Vertical 9:16 only (references/twist-story-craft.md). -->
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="engine/motion.js"></script>
+    <script src="engine/ts-rig.js"></script>
+    <script src="engine/packs/thai-house-night.js"></script>
+    <script src="engine/ts-validate.js"></script>
+    <script src="engine/ts-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <style>
+      body { --sub-top: {{SUBTOP}}px; }
+    </style>
+  </head>
+  <body class="theme-twist">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26.31" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="26.31" data-track-index="0"></div>
+      <section id="sc-alert" class="clip" data-shot="alert" data-start="0" data-duration="4.37" data-track-index="1"></section>
+      <section id="sc-deliv" class="clip" data-shot="deliv" data-start="3.77" data-duration="4.73" data-track-index="2"></section>
+      <section id="sc-chat" class="clip" data-shot="chat" data-start="7.9" data-duration="2.61" data-track-index="3"></section>
+      <section id="sc-ledger" class="clip" data-shot="ledger" data-start="9.91" data-duration="5.22" data-track-index="4"></section>
+      <section id="sc-cctv" class="clip" data-shot="cctv" data-start="14.53" data-duration="5.72" data-track-index="5"></section>
+      <section id="sc-turn" class="clip" data-shot="turn" data-start="19.65" data-duration="3.18" data-track-index="6"></section>
+      <section id="sc-last" class="clip" data-shot="last" data-start="22.23" data-duration="4.08" data-track-index="7"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="26.31" data-track-index="20" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="26.31" data-track-index="21"></div>
+      <div id="chrome" class="clip" data-start="0" data-duration="26.31" data-track-index="22"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const SCENE = { pack: "thai-house-night",
+      cast: {"girl": {"rig": "girl"}, "fig": {"rig": "figure"}, "fig2": {"rig": "figure", "back": false, "face": "grin"}},
+      shots: {
+      alert: {
+        set: "bedroom",
+        mood: "night-cold",
+        cam: {"x": 920, "y": 1010, "z": 1.4},
+        drift: {"z": 0.05},
+        props: [
+          {"id": "lamp", "type": "tablelamp", "x": 470, "y": 1250, "s": 1.15, "opts": {"on": false}}
+        ],
+        lights: [
+          {"id": "moon", "type": "slab", "x": 1400, "y": 320, "w": 330, "h": 900, "skew": -330, "color": "#9fb8e8", "a": 0.2},
+          {"id": "glow", "type": "glow", "x": 960, "y": 960, "r": 330, "color": "#9fd0ff", "a": 0.42}
+        ],
+        actors: [
+          {"id": "girl", "cast": "girl", "x": 930, "y": 1236, "s": 1, "pose": "phone", "face": "neutral", "z": 900}
+        ],
+        events: [
+          {"at": 0.3, "do": "chip", "text": "00:11", "icon": "moon"},
+          {"at": 0, "do": "hold", "who": "girl", "item": "phone", "hand": "B"},
+          {"at": "@a1:เด้ง", "do": "face", "who": "girl", "face": "worry"},
+          {"at": "@a1:เด้ง", "do": "emote", "who": "girl", "kind": "!", "dy": 460},
+          {"at": "@a1:เด้ง", "do": "phone", "kind": "alert", "clock": "00:11", "date": "ศุกร์", "rows": [{"title": "ส่งอาหาร", "text": "ข้าวต้ม 2 ชุด · ไรเดอร์วางหน้าห้องแล้ว", "at": "@a1:เด้ง"}], "until": "end"}
+        ]
+      },
+      deliv: {
+        set: "bedroom",
+        mood: "horror-dim",
+        cam: {"x": 930, "y": 905, "z": 1.9},
+        drift: {"z": 0.06},
+        vig: {"cx": 540, "cy": 900, "hole": 0.3},
+        lights: [
+          {"id": "glow", "type": "glow", "x": 1010, "y": 930, "r": 300, "color": "#9fd0ff", "a": 0.45}
+        ],
+        actors: [
+          {"id": "girl", "cast": "girl", "x": 930, "y": 1236, "s": 1, "pose": "phone", "face": "worry", "z": 900}
+        ],
+        events: [
+          {"at": 0, "do": "hold", "who": "girl", "item": "phone", "hand": "B"},
+          {"at": 0.1, "do": "phone", "kind": "alert", "clock": "00:11", "date": "ศุกร์", "rows": [{"title": "ส่งอาหาร", "text": "ข้าวต้ม 2 ชุด · ไรเดอร์วางหน้าห้องแล้ว", "at": 0.3}], "until": "end"}
+        ]
+      },
+      chat: {
+        set: "bedroom",
+        mood: "horror-dim",
+        cam: {"x": 900, "y": 960, "z": 1},
+        events: [
+          {"at": 0.1, "do": "phone", "kind": "chat", "title": "ไรเดอร์", "rows": [{"from": "them", "text": "ถึงแล้วครับ วางหน้าห้องนะครับ", "at": 0.3}, {"from": "them", "text": "ข้าวต้ม 2 ชุด ของคุณค่ะ", "at": 1}, {"from": "me", "text": "ฉันไม่ได้สั่ง", "at": "@b1:ไม่ได้"}], "x": 540, "y": 790, "until": "end"}
+        ]
+      },
+      ledger: {
+        set: "bedroom",
+        mood: "horror-dim",
+        cam: {"x": 900, "y": 960, "z": 1},
+        events: [
+          {"at": 0.1, "do": "phone", "kind": "ledger", "title": "ประวัติสั่งอาหาร", "sub": "รายการล่าสุด", "rows": [{"label": "ข้าวต้ม 2 ชุด", "sub": "เมื่อคืน · 00:11", "amount": "฿120"}, {"label": "ข้าวต้ม 2 ชุด", "sub": "2 คืนก่อน · 00:11", "amount": "฿120"}, {"label": "ข้าวต้ม 2 ชุด", "sub": "3 คืนก่อน · 00:11", "amount": "฿120"}, {"label": "ข้าวต้ม 2 ชุด", "sub": "4 คืนก่อน · 00:11", "amount": "฿120"}, {"label": "ข้าวต้ม 2 ชุด", "sub": "5 คืนก่อน · 00:11", "amount": "฿120"}], "x": 540, "y": 790, "until": "end"}
+        ]
+      },
+      cctv: {
+        set: "cctv",
+        mood: "cctv",
+        cam: {"x": 900, "y": 960, "z": 1},
+        props: [
+          {"id": "sofa", "type": "sofa", "x": 1230, "y": 1130, "s": 0.62},
+          {"id": "plant", "type": "plant", "x": 560, "y": 1090, "s": 0.7}
+        ],
+        actors: [
+          {"id": "fig", "cast": "fig", "x": 900, "y": 1040, "s": 0.78, "pose": "stiff", "idle": false}
+        ],
+        events: [
+          {"at": 0, "do": "cctv", "label": "กล้อง 3 · ห้องนั่งเล่น", "time": "00:11:20", "wash": 0.22},
+          {"at": "@d2:ยืน", "do": "ring", "on": "fig", "dy": -170, "r": 190},
+          {"at": 0.4, "do": "pushin", "to": {"x": 900, "y": 860, "z": 1.32}, "ease": "sine.inOut"}
+        ]
+      },
+      turn: {
+        set: "cctv",
+        mood: "cctv",
+        cam: {"x": 900, "y": 860, "z": 1.32},
+        props: [
+          {"id": "sofa", "type": "sofa", "x": 1230, "y": 1130, "s": 0.62},
+          {"id": "plant", "type": "plant", "x": 560, "y": 1090, "s": 0.7}
+        ],
+        actors: [
+          {"id": "fig", "cast": "fig", "x": 900, "y": 1040, "s": 0.78, "pose": "stiff", "idle": false},
+          {"id": "fig2", "cast": "fig2", "x": 900, "y": 1040, "s": 0.78, "pose": "stiff", "t": "@e1:ยิ้ม", "anim": "cut", "idle": false}
+        ],
+        events: [
+          {"at": 0, "do": "cctv", "label": "กล้อง 3 · ห้องนั่งเล่น", "time": "00:11:41", "wash": 0.22},
+          {"at": "@e1:ยิ้ม", "do": "hide", "who": "fig", "d": 0},
+          {"at": "@e1:ยิ้ม", "do": "jump", "to": {"x": 900, "y": 775, "z": 2.7}, "amp": 14}
+        ]
+      },
+      last: {
+        set: "bedroom",
+        mood: "horror-dim",
+        cam: {"x": 930, "y": 905, "z": 1.9},
+        drift: {"z": 0.08},
+        vig: {"cx": 540, "cy": 900, "hole": 0.3},
+        lights: [
+          {"id": "glow", "type": "glow", "x": 1010, "y": 930, "r": 300, "color": "#9fd0ff", "a": 0.45}
+        ],
+        actors: [
+          {"id": "girl", "cast": "girl", "x": 930, "y": 1236, "s": 1, "pose": "phone", "face": "scared", "z": 900}
+        ],
+        events: [
+          {"at": 0, "do": "hold", "who": "girl", "item": "phone", "hand": "B"},
+          {"at": "@f1:สามชุด", "do": "phone", "kind": "alert", "clock": "00:12", "date": "ศุกร์", "rows": [{"title": "ส่งอาหาร", "text": "ออเดอร์ใหม่ · ข้าวต้ม 3 ชุด", "at": "@f1:สามชุด"}], "until": "end"},
+          {"at": "end-1.2", "do": "blackout"},
+          {"at": "end-0.7", "do": "end", "text": "(จบ)", "size": 110, "d": 0.4}
+        ]
+      },
+    } };
+      // ---- engine (do not edit): validate the data, build the shots, draw the subtitles ----
+      (function () {
+        const root = document.querySelector("#root"), total = +root.dataset.duration;
+        const V = (window.__TW_VALIDATION = { errors: [], warnings: [] });
+        const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const showProblems = (list) => {
+          V.errors.push(...list);
+          const d = document.createElement("div"); d.id = "tserr";
+          d.innerHTML = "<b>SCENE data error (" + list.length + ")</b>" + list.slice(0, 4).map((p) => "<p>" + esc(p.length > 520 ? p.slice(0, 520) + " …" : p) + "</p>").join("");
+          document.querySelector("#chrome").appendChild(d);
+          tl.to({}, { duration: total }, 0);
+          console.error("twist-story: " + list.join("\n"));
+        };
+        try {
+          const caps = window.CAPTIONS || [], shotIds = [...document.querySelectorAll("section[data-shot]")].map((s) => s.dataset.shot);
+          const problems = TSV.validate(SCENE, { keys: caps.map((c) => c.key), texts: Object.fromEntries(caps.map((c) => [c.key, c.text])), shotIds });
+          if (problems.length) throw Object.assign(new Error("invalid SCENE"), { problems });
+          window.TS_SCENE = TSV.expand(SCENE, shotIds);
+          TS.build(tl, M, window.TS_SCENE);
+        } catch (e) { showProblems(e.problems || ["engine error: " + (e && e.message ? e.message : e)]); }
+        try { TS.subtitles(tl); } catch (e) { console.error(e); }
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+        window.__TW_READY = true;
+      })();
+    </script>
+  </body>
+</html>
+<!-- genhaha:2af91b8c41e8 -->

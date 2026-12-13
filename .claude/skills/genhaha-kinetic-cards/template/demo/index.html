@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- Kinetic-cards demo "ข้อความจากเบอร์ตัวเอง" (an original ghost micro-story). The WHOLE video is the SCENES data below + captions.js; the same data renders 9:16 and 16:9.
+     One empty <section data-shot> per scene (`kinetic voice` retimes them). Never edit engine/*. Scene types: opener · punch · number · list · summary (header of engine/kc-kit.js). -->
+<html lang="{{LANG}}" data-resolution="{{RES}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <title>{{TITLE}}</title>
+    <style>:root { --w: {{W}}px; --h: {{H}}px; }</style>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="engine/validate.js"></script>
+    <script src="engine/motion.js"></script>
+    <script src="engine/kc-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <link rel="stylesheet" href="engine/kc.css" />
+  </head>
+  <body class="theme-kc">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35" data-width="{{W}}" data-height="{{H}}">
+      <div id="stage" class="clip" data-start="0" data-duration="35" data-track-index="0"></div>
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="5" data-track-index="1"></section>
+      <section id="sc-room" class="clip" data-shot="room" data-start="5" data-duration="4" data-track-index="2"></section>
+      <section id="sc-batt" class="clip" data-shot="batt" data-start="9" data-duration="5" data-track-index="3"></section>
+      <section id="sc-msgs" class="clip" data-shot="msgs" data-start="14" data-duration="10" data-track-index="4"></section>
+      <section id="sc-twist" class="clip" data-shot="twist" data-start="24" data-duration="7" data-track-index="5"></section>
+      <section id="sc-end" class="clip" data-shot="end" data-start="31" data-duration="4" data-track-index="6"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="35" data-track-index="20" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+
+      // ---------- the whole video as data ----------
+      const SCENES = [
+        { shot: "hook", type: "opener", lines: [                                       // 4 short lines = a slam every ~1.2 s; line 2 splits left / right
+          { key: "a1", rows: ["ตีสาม"] },
+          { key: "a2", split: true, rows: ["มือถือ", "*สั่น*"] },
+          { key: "a3", rows: ["ข้อความ", "เข้ามา"] },
+          { key: "a4", rows: ["จาก", "*เบอร์ของ*", "*คุณเอง*"] } ] },
+        { shot: "room", type: "punch", hit: false, lines: [                             // quiet: no flash / shake
+          { key: "r1", rows: ["ห้อง", "*มืดสนิท*"] },
+          { key: "r2", rows: ["ไม่มี", "*ใคร*", "อยู่กับคุณ"] } ] },
+        { shot: "batt", type: "number", key: "b1", tok: "เหลือเพียง", from: 100, to: 1, suffix: "%", dur: 2.0, label: "แบตเตอรี่", meter: "battery" },
+        { shot: "msgs", type: "list", style: "bubble", lines: [                          // landscape: 3 items -> 2 columns
+          { key: "c1", items: [{ t: "อย่า *เปิดไฟ*", cap: "ข้อความแรก" }] },
+          { key: "c2", items: [{ t: "อย่า *หันหลัง*", cap: "ข้อความที่สอง" }] },
+          { key: "c3", items: [{ t: "*ฉันอยู่ใต้*", cap: "ข้อความที่สาม" }] } ] },
+        { shot: "twist", type: "summary", bg: "K", title: "คืนนั้น", items: [                 // the row being spoken lights up; "shown|spoken" ties a different word
+          { t: "จอดับ", key: "e1", tok: "จอก็ดับ" }, { t: "แบตหมด", key: "e1", tok: "แบตหมด" }, { t: "ข้อความไม่ครบ", key: "e2", tok: "ยังส่งมาไม่ครบ" } ],
+          fx: [{ key: "e1", tok: "ดับ", do: "black", dur: 0.55 }] },
+        { shot: "end", type: "punch", bg: "K", lines: [
+          { key: "f1", rows: ["ใต้", "*อะไร*", "กันนะ"] },
+          { key: "f2", rows: ["ลอง", "*เดาดู*"] } ], blackout: { key: "f2", after: 0.5 } },
+      ];
+      KCards(tl, M, SCENES, {});                    // 4th argument: order, palette, deco, push, flashColor, sub — see engine/kc-kit.js
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+      KCFinish();                                   // LAST line: readiness flag + one "SCENES has N error(s)" exception if a name was wrong
+    </script>
+  </body>
+</html>
+<!-- genhaha:59e457919da0 -->

@@ -1,0 +1,22 @@
+{
+  "id": "chat-27",
+  "type": "chat",
+  "group_index": 0,
+  "title": "ประตูที่ต้องผลัก · คุยกับเพื่อน",
+  "duration_s": 12.902177,
+  "video": "/production/chat-27/video.mp4",
+  "poster": "/production/chat-27/poster.jpg",
+  "captions": "/production/chat-27/captions.srt",
+  "script": "/production/chat-27/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "405079bfa7115499d12c5136424f41951ada16f257b529ba8efc76f9d78be779",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

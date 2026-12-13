@@ -1,0 +1,7 @@
+{
+  "title": "rain",
+  "logline": "line-graph example: Bangkok monthly rain 2024 (bars, ticker intro, zoom ending, neon theme).",
+  "source": "Open-Meteo Historical Weather API, ERA5 reanalysis daily precipitation_sum, 13.75N 100.5E, 2024 (fetched 2026-11-05) — model estimate, not a rain-gauge record",
+  "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.75&longitude=100.5&start_date=2024-01-01&end_date=2024-12-31&daily=precipitation_sum&timezone=Asia%2FBangkok",
+  "fact_notes": "monthly sums mm: Jan 13.6, Feb 19.9, Mar 66.5, Apr 5.3, May 269.7, Jun 178.8, Jul 331.9, Aug 162.5, Sep 293.9, Oct 219.0, Nov 66.4, Dec 9.5; total 1637. Reanalysis grid cell, may differ from TMD station data."
+}

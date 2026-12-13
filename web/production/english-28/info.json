@@ -1,0 +1,22 @@
+{
+  "id": "english-28",
+  "type": "english",
+  "group_index": 0,
+  "title": "บอกทางในตึก",
+  "duration_s": 9.774495,
+  "video": "/production/english-28/video.mp4",
+  "poster": "/production/english-28/poster.jpg",
+  "captions": "/production/english-28/captions.srt",
+  "script": "/production/english-28/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "7fdaeded1ac4fcd44c631f741e519c3199a2d6aa2e3e24be5339f69f83198826",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "stickman-21",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "วันลองเส้นทางใหม่",
+  "duration_s": 12.246907,
+  "video": "/production/stickman-21/video.mp4",
+  "poster": "/production/stickman-21/poster.jpg",
+  "captions": "/production/stickman-21/captions.srt",
+  "script": "/production/stickman-21/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "8b0c118ba7d398bc49d871a245fcd7ccaccd2d4d93141054642102d94b95065e",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

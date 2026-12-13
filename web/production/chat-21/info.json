@@ -1,0 +1,22 @@
+{
+  "id": "chat-21",
+  "type": "chat",
+  "group_index": 0,
+  "title": "วันลองเส้นทางใหม่ · คุยกับเพื่อน",
+  "duration_s": 14.001871,
+  "video": "/production/chat-21/video.mp4",
+  "poster": "/production/chat-21/poster.jpg",
+  "captions": "/production/chat-21/captions.srt",
+  "script": "/production/chat-21/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "8bbbc8fc7b83442d0689ea9be37fcfe0c1604683c8edad01cd538977eb2e0acd",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

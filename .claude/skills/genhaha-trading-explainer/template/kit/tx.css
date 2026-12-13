@@ -1,0 +1,21 @@
+@font-face { font-family: "IBM Plex Sans Thai"; font-weight: 400; src: url("fonts/IBMPlexSansThai-Regular.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans Thai"; font-weight: 600; src: url("fonts/IBMPlexSansThai-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans Thai"; font-weight: 700; src: url("fonts/IBMPlexSansThai-Bold.ttf") format("truetype"); }
+/* one Medium cut serves 400-700 so prices never get a synthetic bold */
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400 700; src: url("fonts/IBMPlexMono-Medium.ttf") format("truetype"); }
+/* colours come from the theme (tx-chart.js THEMES) via CSS variables set at boot */
+:root { --bg: #0f1216; --sub-bg: rgba(8, 10, 13, 0.84); --sub-text: #ffffff; --sub-hi: #f5c451; --edu-bg: #161a20; --edu-text: #cfd4db; --edu-line: #262c35; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); font-family: "IBM Plex Sans Thai", sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+.clip { position: absolute; inset: 0; }
+#tx-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+/* subtitles: y 1338-1472; left / width set per line from the mascot mode (corner 246/710, small 204/752, none 64/892); >= 44 px */
+.cap { position: absolute; left: 246px; top: 1338px; width: 710px; height: 134px; display: flex; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+.cap span { font: 600 46px/1.36 "IBM Plex Sans Thai", sans-serif; color: var(--sub-text); background: var(--sub-bg); padding: 2px 18px; border-radius: 12px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cap i { font-style: normal; white-space: nowrap; }
+.cap b { color: var(--sub-hi); font-weight: 700; white-space: nowrap; }
+#edu { position: absolute; left: 246px; top: 1476px; width: 710px; height: 40px; box-sizing: border-box; text-align: center; font: 600 24px/38px "IBM Plex Sans Thai", sans-serif; color: var(--edu-text); background: var(--edu-bg); border: 1px solid var(--edu-line); border-radius: 999px; white-space: nowrap; overflow: hidden; }
+#txerr { position: absolute; left: 60px; right: 60px; top: 420px; padding: 36px; border-radius: 28px; background: rgba(120, 16, 28, 0.97); color: #fff; font: 600 30px/1.4 "IBM Plex Sans Thai", sans-serif; white-space: pre-wrap; word-break: break-word; z-index: 99; }
+#mascot { pointer-events: none; }
+/* genhaha:9a081f76eea2 */

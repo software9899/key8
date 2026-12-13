@@ -1,0 +1,8 @@
+{
+  "title": "internet",
+  "logline": "line-graph template POC remake: Thai internet users 2000→2024, one line drawing itself in 5 beats, one counting number.",
+  "source": "World Bank WDI IT.NET.USER.ZS (Individuals using the Internet, % of population; source ITU), Thailand 2000–2024, API lastupdated 2026-10-08",
+  "source_url": "https://api.worldbank.org/v2/country/THA/indicator/IT.NET.USER.ZS?format=json&date=2000:2024&per_page=100",
+  "data_file": "data/worldbank_THA_IT.NET.USER.ZS.json",
+  "fact_notes": "2000 3.69% (≈4 of 100), 2010 22.4%, 2017 52.89% (>half), 2020 77.84% (~80), 2024 90.87% (~91). COVID band 2020–2021 is context, not a causal claim beyond 'people stayed home'. Screen shows 1 decimal; narration rounds."
+}

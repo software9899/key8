@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-stickman-talk",
+  "var": "TK",
+  "driver": "stickman-talk",
+  "prefix": "TK",
+  "images": false,
+  "imageWhy": "a stickman-talk clip is drawn by code (no AI pictures)"
+}

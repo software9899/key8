@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,380
+I would like a coffee, please.
+
+2
+00:00:04,380 --> 00:00:08,065
+Can I have it iced?
+
+3
+00:00:08,065 --> 00:00:11,617
+No sugar, please.

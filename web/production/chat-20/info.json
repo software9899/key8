@@ -1,0 +1,22 @@
+{
+  "id": "chat-20",
+  "type": "chat",
+  "group_index": 0,
+  "title": "เก้าอี้กองเสื้อ · คุยกับเพื่อน",
+  "duration_s": 11.515543,
+  "video": "/production/chat-20/video.mp4",
+  "poster": "/production/chat-20/poster.jpg",
+  "captions": "/production/chat-20/captions.srt",
+  "script": "/production/chat-20/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "f7b5cdfadc78ddb3554fc2cdc751c4d2a582988baf79e849966323392e07430c",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

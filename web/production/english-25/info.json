@@ -1,0 +1,22 @@
+{
+  "id": "english-25",
+  "type": "english",
+  "group_index": 0,
+  "title": "ปฏิเสธสุภาพ",
+  "duration_s": 10.350249,
+  "video": "/production/english-25/video.mp4",
+  "poster": "/production/english-25/poster.jpg",
+  "captions": "/production/english-25/captions.srt",
+  "script": "/production/english-25/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "b240de716567f7945c9f1425eddc197f67b0e0bdd53e511985c0dfe0dd81a168",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

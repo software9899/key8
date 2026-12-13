@@ -1,0 +1,16 @@
+{
+  "id": "music-3",
+  "type": "music",
+  "group_index": 3,
+  "title": "Home Guitar",
+  "duration_s": 19.273193,
+  "video": "/showcase/music-3/video.mp4",
+  "poster": "/showcase/music-3/poster.jpg",
+  "captions": "/showcase/music-3/captions.srt",
+  "script": "/showcase/music-3/script.txt",
+  "playable": true,
+  "published": false,
+  "example": true,
+  "production": "original procedural music",
+  "has_vocals": false
+}

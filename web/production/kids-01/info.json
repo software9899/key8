@@ -1,0 +1,22 @@
+{
+  "id": "kids-01",
+  "type": "kids",
+  "group_index": 0,
+  "title": "กระต่ายแบ่งแครอท",
+  "duration_s": 12.90424,
+  "video": "/production/kids-01/video.mp4",
+  "poster": "/production/kids-01/poster.jpg",
+  "captions": "/production/kids-01/captions.srt",
+  "script": "/production/kids-01/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "4446b923c5261ad8b97d13a0fff9f1fafd8e94315378c5b8314021d9b45ed5a1",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

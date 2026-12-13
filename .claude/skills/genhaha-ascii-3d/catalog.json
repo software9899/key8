@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local (runs on the user's computer) | connector. access: free | paid | sub. style: the MCP style it drives, or the skill's own style name. sort: list order.",
+  "name": "ASCII 3D โลกตัวอักษร ฉาก 3 มิติจริงวาดเป็นตัวอักษรเรืองแสงบนจอ CRT (ASCII 3D)",
+  "name_en": "ASCII 3D — real 3D scenes drawn as glowing terminal glyphs, CRT glow, glitch cuts (free)",
+  "summary": "ทำคลิปแนวตั้งสายแฮ็กเกอร์ อวกาศ คอมพิวเตอร์ ข้อมูล และไซไฟ ที่ทุกภาพเป็นฉาก 3 มิติจริง (three.js) แต่ถูกวาดเป็นตัวอักษรเรืองแสง ช่องละหนึ่งตัวอักษร สีตามวัตถุ แสง CRT เส้นสแกน รอยกระตุกตอนตัดฉาก ซับไทยและตัวเลขคมชัดอยู่ด้านบน ชื่อเรื่องใหญ่สร้างจากตัวอักษรได้ 7 ฉาก (อวกาศ เมือง ห้องเซิร์ฟเวอร์ ภูเขา อุโมงค์ กริด ฝนตัวอักษร) 18 วัตถุ (ยาน ดาวเคราะห์ ชิป กราฟแท่ง แม่กุญแจ) 5 สีจอ มีเสียงพากย์ไทยฟรี (edge-tts) เพลงและเสียงประกอบสร้างจากโค้ด แนวตั้ง 9:16 ฟรีสำหรับทุกคนบนเครื่องคุณ ไม่ต้องมี API key ไม่เหมาะกับคน ใบหน้า สัตว์ อาหาร",
+  "summary_en": "Make a vertical clip for hacker, space, computer-and-data and sci-fi topics where every frame is a real 3D scene (three.js) drawn as glowing terminal glyphs, one character per cell, colour by object, CRT glow, scanlines and glitch cuts, with crisp Thai subtitles and numbers on top and big titles built from glyphs. 7 sets (space, city, server room, terrain, tunnel, grid, glyph rain), 18 objects (ships, planets, chips, 3D bar chart, padlock), 5 screen colours, a free edge-tts voice, synthesized music and SFX. 9:16. Free for everyone on your computer, no API key. Not for people, faces, animals or food.",
+  "kind": "skill",
+  "style": "ascii-3d",
+  "access": "free",
+  "mode": "local",
+  "sort": 86
+}

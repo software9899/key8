@@ -1,0 +1,22 @@
+{
+  "id": "illustration-17",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "เสียงในห้องประชุม · มุมเล็กของวัน",
+  "duration_s": 10.869887,
+  "video": "/production/illustration-17/video.mp4",
+  "poster": "/production/illustration-17/poster.jpg",
+  "captions": "/production/illustration-17/captions.srt",
+  "script": "/production/illustration-17/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "18d1725de892d9fd7081e3ca5ae33eb99eafd1535808502ec9aea22d79f3c9a5",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

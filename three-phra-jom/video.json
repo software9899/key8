@@ -1,0 +1,24 @@
+{
+  "name": "three-phra-jom",
+  "title": "3 พระจอม อยู่ตรงไหน ห่างกันกี่กิโล",
+  "created": "2026-11-18",
+  "style": "map-route",
+  "voice": {
+    "provider": "edge",
+    "language": "th",
+    "voice": "th-TH-NiwatNeural"
+  },
+  "gap_phrase": 0.03,
+  "gap_shot": 0.22,
+  "tail": 0.6,
+  "ai_disclosure": "Map scenes drawn in code (Three.js). Satellite: Sentinel-2 cloudless by EOX (CC BY 4.0). Borders: geoBoundaries / Natural Earth.",
+  "sources": [
+    "Driving distance/time: OSRM (router.project-osrm.org, OpenStreetMap data © OpenStreetMap contributors, ODbL), queried 2026-11-18, free-flow (no traffic)",
+    "Campus coordinates: Wikipedia (KMUTT, KMUTNB, KMITL)",
+    "Sentinel-2 cloudless – https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0"
+  ],
+  "music": {
+    "mood": "warm",
+    "level": 0.12
+  }
+}

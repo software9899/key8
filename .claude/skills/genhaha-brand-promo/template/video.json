@@ -1,0 +1,22 @@
+{
+  "name": "{{SLUG}}",
+  "title": "{{TITLE}}",
+  "created": "{{DATE}}",
+  "style": "brand-promo",
+  "voice": {
+    "provider": "edge",
+    "language": "{{LANG}}",
+    "voice": "{{VOICE}}",
+    "rate": {{RATE}},
+    "edge_rate": "+0%",
+    "edge_pitch": "+0Hz"
+  },
+  "gap_phrase": 0.03,
+  "gap_shot": 0.22,
+  "tail": 2.6,
+  "sfx": { "scene_cut": "whoosh", "scene_cut_gain": 0.6 },
+  "music": { "mood": "none", "level": 0.09 },
+  "cover": { "at": 1.0, "title": null, "seconds": 0.1 },
+  "brand": { "accent": "#e2572b", "note": "colours / fonts / logo come from the user's files; see assets/user/manifest.json" },
+  "sources": []
+}

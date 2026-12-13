@@ -1,0 +1,188 @@
+<!doctype html>
+<!-- Demo "ใครกินเค้กชิ้นสุดท้าย?" — Telestrator: sports-broadcast replay analysis of a comic case on a top-down birthday table. One analyst narrator.
+     data-start / data-duration are rewritten by `voice` (one <section data-shot="id"> per shot in captions.js). Marks are timed with atW(key, "word"). -->
+<html lang="{{LANG}}" data-resolution="{{RES}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <title>{{TITLE}}</title>
+    <script src="gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="motion.js"></script>
+    <script src="tele-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <link rel="stylesheet" href="tele.css" />
+    <style>html, body { width: {{W}}px; height: {{H}}px; }</style>   <!-- the frame size of this project (new --wide = 1920x1080) -->
+  </head>
+  <body class="theme-tele{{WIDE_CLASS}}">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.84" data-width="{{W}}" data-height="{{H}}">
+      <div id="stage" class="clip" data-start="0" data-duration="30.84" data-track-index="0"></div>
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="6.52" data-track-index="1"></section>
+      <section id="sc-reach" class="clip" data-shot="reach" data-start="5.92" data-duration="5.83" data-track-index="2"></section>
+      <section id="sc-sight" class="clip" data-shot="sight" data-start="11.45" data-duration="4.57" data-track-index="3"></section>
+      <section id="sc-dark" class="clip" data-shot="dark" data-start="15.72" data-duration="4.49" data-track-index="4"></section>
+      <section id="sc-trail" class="clip" data-shot="trail" data-start="19.91" data-duration="4.73" data-track-index="6"></section>
+      <section id="sc-cat" class="clip" data-shot="cat" data-start="24.34" data-duration="6.5" data-track-index="7"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="30.84" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="30.84" data-track-index="5"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const { at, end, atW, TOTAL } = M;
+      const SH = ["hook", "reach", "sight", "dark", "trail", "cat"].map((id) => parseFloat(document.querySelector("#sc-" + id).dataset.start));
+      const T = Tele(tl, M, { total: TOTAL, cuts: SH });
+      const { add, O, C, scene } = T;
+      // layout: portrait (1080x1920) = the original numbers; wide (1920x1080) re-flows the same scene — table left of centre, the cat's rug on the right, the trail runs sideways
+      const WIDE = T.wide;
+      const L = WIDE
+        ? { CX: 700, CY: 450, TABLE: 225, SEAT: 315, camDx: 250, CATX: 1530, CATY: 540, TRAIL: [[850, 490], [1000, 545], [1150, 600], [1290, 640], [1370, 650]], trailCam: [1010, 530, 1.2], lbTrail: [1110, 470], catCam: [1400, 550, 2.0], stamp: { x: 500, y: 440, rot: -8 } }
+        : { CX: 540, CY: 760, TABLE: 250, SEAT: 350, camDx: 0, CATX: 190, CATY: 1238, TRAIL: [[505, 845], [445, 930], [365, 1012], [292, 1105], [232, 1185]], trailCam: [380, 1020, 1.25], lbTrail: [560, 1000], catCam: [200, 1250, 2.0], stamp: { x: 540, y: 500, rot: -8 } };
+      const { CX, CY, TABLE, SEAT } = L, PLATE = 96;
+      const rad = (d) => (d * Math.PI) / 180;
+
+      // ---------- scene: floor, table, cake, guests (top-down) ----------
+      const floorLines = []; for (let v = -1500; v <= 2700; v += 140) floorLines.push(`<path d="M${v} -1500 V2700 M-1500 ${v} H2700"/>`);
+      const floor = add(scene, `<rect x="-1600" y="-1600" width="4800" height="4800" fill="${C.floor}"/><g stroke="#fff" stroke-opacity="0.05" stroke-width="3" fill="none">${floorLines.join("")}</g><ellipse cx="${CX}" cy="${CY + 30}" rx="${TABLE + 130}" ry="${TABLE + 130}" fill="#000" opacity="0.22" filter="url(#soft)"/>`);
+      if (WIDE) add(scene, `<rect x="1180" y="250" width="650" height="560" rx="46" fill="#2b3d5e" stroke="#52678f" stroke-width="10"/><rect x="1214" y="284" width="582" height="492" rx="30" fill="none" stroke="#a9bbd8" stroke-width="5" stroke-dasharray="4 20" stroke-linecap="round" opacity="0.7"/>`);   // the rug the cat sleeps on
+      // paw-print trail (under the table; revealed in the "trail" shot)
+      const TRAIL = L.TRAIL;
+      const trailCv = T.curve(TRAIL, 18), paws = [];
+      { const pts = [trailCv[0]]; let acc = 0, last = trailCv[0];
+        for (let i = 1; i < trailCv.length; i++) { acc += Math.hypot(trailCv[i][0] - last[0], trailCv[i][1] - last[1]); last = trailCv[i]; if (acc >= 50) { pts.push(trailCv[i]); acc = 0; } }
+        pts.forEach((p, n) => { const q = pts[n + 1] || null, pr = pts[n - 1] || null, a = q ? Math.atan2(q[1] - p[1], q[0] - p[0]) : Math.atan2(p[1] - pr[1], p[0] - pr[0]), s = n % 2 ? 1 : -1, ox = -Math.sin(a) * 15 * s, oy = Math.cos(a) * 15 * s;
+          const px = p[0] + ox, py = p[1] + oy, g = add(scene, `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(a * 180 / Math.PI + 90).toFixed(1)}) scale(1.35)"><ellipse cx="0" cy="6" rx="12" ry="10" fill="#fff0cd"/><circle cx="-12" cy="-7" r="5" fill="#fff0cd"/><circle cx="-4" cy="-13" r="5" fill="#fff0cd"/><circle cx="5" cy="-13" r="5" fill="#fff0cd"/><circle cx="13" cy="-7" r="5" fill="#fff0cd"/></g>`); g.px = px; g.py = py;
+          gsap.set(g, { opacity: 0 }); paws.push(g); }); }
+
+      const table = add(scene, `<circle cx="${CX + 10}" cy="${CY + 22}" r="${TABLE + 6}" fill="#000" opacity="0.35" filter="url(#soft)"/>
+        <circle cx="${CX}" cy="${CY}" r="${TABLE}" fill="#f1e2bd" stroke="#c9b27d" stroke-width="12"/>
+        <circle cx="${CX}" cy="${CY}" r="${TABLE - 26}" fill="none" stroke="#e1cf9f" stroke-width="4" stroke-dasharray="3 16" stroke-linecap="round"/>`);
+      // little plates + forks in front of each guest
+      const GUEST = [0, 72, 144, 216, 288].map((th, i) => { const s = Math.sin(rad(th)), c = Math.cos(rad(th)); const p = [CX + SEAT * s, CY - SEAT * c]; const d = [CX - p[0], CY - p[1]]; return { n: i + 1, th, p, rot: (Math.atan2(-d[0], d[1]) * 180) / Math.PI }; });
+      GUEST.forEach((g) => { const q = [CX + (TABLE - 70) * Math.sin(rad(g.th)), CY - (TABLE - 70) * Math.cos(rad(g.th))];
+        add(scene, `<g transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) rotate(${g.rot.toFixed(1)})"><circle r="34" fill="#fff" stroke="#d8c9a3" stroke-width="4"/><circle r="22" fill="none" stroke="#e8e0cc" stroke-width="3"/><rect x="-62" y="-26" width="8" height="52" rx="4" fill="#b9b9c4"/><rect x="54" y="-26" width="8" height="52" rx="4" fill="#b9b9c4"/></g>`); });
+      // cake plate + the LAST slice (points left, towards guest 5) + crumbs
+      const SL = 80, a0 = rad(158), a1 = rad(202), sx = (a) => (CX + Math.cos(a) * SL).toFixed(1), sy = (a) => (CY + Math.sin(a) * SL).toFixed(1);
+      add(scene, `<circle cx="${CX}" cy="${CY}" r="${PLATE}" fill="#fafafa" stroke="#d5d5dc" stroke-width="6"/><circle cx="${CX}" cy="${CY}" r="${PLATE - 14}" fill="none" stroke="#e7e7ee" stroke-width="3"/>`);
+      const crumbs = add(scene, `<g fill="#f6b8cc"><circle cx="${CX + 30}" cy="${CY - 20}" r="5"/><circle cx="${CX + 52}" cy="${CY + 12}" r="4"/><circle cx="${CX + 8}" cy="${CY + 38}" r="5"/><circle cx="${CX - 12}" cy="${CY - 44}" r="4"/></g><path d="M${CX + 20} ${CY - 6} q18 10 36 -4" stroke="#ffd9e6" stroke-width="7" fill="none" stroke-linecap="round"/>`); gsap.set(crumbs, { opacity: 0 });
+      const slice = add(scene, `<path d="M${CX} ${CY} L${sx(a0)} ${sy(a0)} A${SL} ${SL} 0 0 1 ${sx(a1)} ${sy(a1)} Z" fill="#fff3d6" stroke="#caa66b" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M${CX - 6} ${CY} L${sx(rad(161))} ${sy(rad(161))} A${SL - 7} ${SL - 7} 0 0 1 ${(CX + Math.cos(rad(199)) * (SL - 7)).toFixed(1)} ${(CY + Math.sin(rad(199)) * (SL - 7)).toFixed(1)} Z" fill="#f48fb1"/>
+        <path d="M${CX - 8} ${CY} L${CX - 74} ${CY - 12} M${CX - 8} ${CY} L${CX - 74} ${CY + 12}" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+        <circle cx="${CX - 60}" cy="${CY}" r="11" fill="#d62839" stroke="#8c1424" stroke-width="3"/>`);
+      const guestEls = [], ARM = {};
+      GUEST.forEach((g) => {
+        const skin = ["#f1c9a0", "#d9a073", "#8d5a3b", "#f5d4b4", "#c68a5c"][g.n - 1], shirt = ["#e4572e", "#29a19c", "#f2b134", "#7b5ea7", "#4a90d9"][g.n - 1], hair = ["#2b1b12", "#c9a23f", "#141414", "#a64b2a", "#3a2a22"][g.n - 1];
+        const root = add(scene, ""); root.setAttribute("transform", `translate(${g.p[0].toFixed(1)} ${g.p[1].toFixed(1)}) rotate(${g.rot.toFixed(1)})`);
+        const arm = (side) => {
+          const sxn = side * 66, hx = side * 44, hy = 108;
+          const o = add(root, `<line x1="${sxn}" y1="6" x2="${hx}" y2="${hy}" stroke="#1a1a1a" stroke-width="36" stroke-linecap="round"/>`).firstChild;
+          const f = add(root, `<line x1="${sxn}" y1="6" x2="${hx}" y2="${hy}" stroke="${shirt}" stroke-width="26" stroke-linecap="round"/>`).firstChild;
+          const h = add(root, `<circle cx="${hx}" cy="${hy}" r="17" fill="${skin}" stroke="#1a1a1a" stroke-width="4"/>`).firstChild;
+          return { o, f, h, sx: sxn, home: [hx, hy] };
+        };
+        const aL = arm(-1), aR = arm(1); ARM[g.n] = { L: aL, R: aR };
+        add(root, `<ellipse cx="0" cy="0" rx="86" ry="38" fill="${shirt}" stroke="#1a1a1a" stroke-width="5"/>`);
+        const head = add(root, `<circle cx="-46" cy="4" r="9" fill="${skin}" stroke="#1a1a1a" stroke-width="3"/><circle cx="46" cy="4" r="9" fill="${skin}" stroke="#1a1a1a" stroke-width="3"/><circle cx="0" cy="0" r="46" fill="${skin}" stroke="#1a1a1a" stroke-width="5"/><path d="M-46 4 A46 46 0 1 1 46 4 Q36 -16 0 -18 Q-36 -16 -46 4Z" fill="${hair}"/><path d="M-14 34 L0 52 L14 34" fill="${skin}" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round"/>`);
+        g.head = head; g.root = root; guestEls.push(root);
+        // world position of a point in the guest's local space
+        g.w = (lx, ly) => { const r = rad(g.rot); return [g.p[0] + lx * Math.cos(r) - ly * Math.sin(r), g.p[1] + lx * Math.sin(r) + ly * Math.cos(r)]; };
+      });
+      // arm reach: tween the arm's end point (local coords) — outline, sleeve and hand together
+      const reach = (n, side, t, d, to, ease = "power2.inOut") => { const a = ARM[n][side]; tl.to([a.o, a.f], { attr: { x2: to[0], y2: to[1] }, duration: d, ease }, t); tl.to(a.h, { attr: { cx: to[0], cy: to[1] }, duration: d, ease }, t); };
+      const rest = (n, side, t, d = 0.3) => reach(n, side, t, d, ARM[n][side].home);
+      const hop = (g, t, k = 1.25) => T.scl(g.head, t, 0.12, 1, k, 0, 0, "power2.out", true);
+
+      // ---------- cat (revealed in the last shot) ----------
+      const { CATX, CATY } = L;
+      const cat = add(scene, `<ellipse cx="${CATX}" cy="${CATY + 130}" rx="95" ry="20" fill="#000" opacity="0.3" filter="url(#soft4)"/>
+        <path d="M${CATX + 50} ${CATY + 105} C${CATX + 150} ${CATY + 110} ${CATX + 160} ${CATY + 20} ${CATX + 108} ${CATY + 8}" fill="none" stroke="#e8923a" stroke-width="26" stroke-linecap="round"/>
+        <ellipse cx="${CATX}" cy="${CATY + 76}" rx="78" ry="62" fill="#f2a13d" stroke="#8a4a14" stroke-width="5"/>
+        <path d="M${CATX - 50} ${CATY + 40} q12 18 6 40 M${CATX + 50} ${CATY + 40} q-12 18 -6 40 M${CATX} ${CATY + 22} v26" stroke="#c4701c" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <ellipse cx="${CATX - 32}" cy="${CATY + 128}" rx="21" ry="14" fill="#fff0cd" stroke="#8a4a14" stroke-width="4"/><ellipse cx="${CATX + 32}" cy="${CATY + 128}" rx="21" ry="14" fill="#fff0cd" stroke="#8a4a14" stroke-width="4"/>
+        <path d="M${CATX - 62} ${CATY - 24} L${CATX - 68} ${CATY - 80} L${CATX - 22} ${CATY - 46}Z M${CATX + 62} ${CATY - 24} L${CATX + 68} ${CATY - 80} L${CATX + 22} ${CATY - 46}Z" fill="#f2a13d" stroke="#8a4a14" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M${CATX - 55} ${CATY - 36} L${CATX - 58} ${CATY - 62} L${CATX - 34} ${CATY - 46}Z M${CATX + 55} ${CATY - 36} L${CATX + 58} ${CATY - 62} L${CATX + 34} ${CATY - 46}Z" fill="#f48fb1"/>
+        <ellipse cx="${CATX}" cy="${CATY}" rx="78" ry="64" fill="#f2a13d" stroke="#8a4a14" stroke-width="5"/>
+        <path d="M${CATX - 18} ${CATY - 60} v22 M${CATX} ${CATY - 62} v26 M${CATX + 18} ${CATY - 60} v22" stroke="#c4701c" stroke-width="7" stroke-linecap="round"/>
+        <path d="M${CATX - 46} ${CATY - 8} q14 -16 28 0 M${CATX + 18} ${CATY - 8} q14 -16 28 0" stroke="#2b1608" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M${CATX - 40} ${CATY + 24} q-2 -22 40 -22 q42 0 40 22 q-4 30 -40 30 q-36 0 -40 -30Z" fill="#fff0cd"/>
+        <path d="M${CATX - 7} ${CATY + 8} h14 l-7 10Z" fill="#e85d8a"/><path d="M${CATX} ${CATY + 18} v10 q-12 12 -22 2 M${CATX} ${CATY + 28} q12 12 22 2" stroke="#2b1608" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M${CATX - 44} ${CATY + 14} l-52 -8 M${CATX - 44} ${CATY + 24} l-54 10 M${CATX + 44} ${CATY + 14} l52 -8 M${CATX + 44} ${CATY + 24} l54 10" stroke="#2b1608" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#f8b6cc"><circle cx="${CATX - 30}" cy="${CATY + 42}" r="11"/><circle cx="${CATX + 22}" cy="${CATY + 46}" r="9"/><circle cx="${CATX + 6}" cy="${CATY + 52}" r="7"/><circle cx="${CATX - 52}" cy="${CATY + 28}" r="7"/></g>`);
+      gsap.set(cat, { opacity: 0 });
+
+      // ---------- shot 1 · hook: freeze frame + the five suspects ----------
+      T.cam(0, CX + L.camDx, CY + 20, 1.0, 0.01);
+      T.cam(0.1, CX + L.camDx, CY + 20, 1.05, at("r1") - 0.2, "none");
+      T.freeze(0.05, at("r1") - 0.05, "❚❚ FREEZE FRAME");
+      const pins = GUEST.map((g, i) => { const u = [(g.p[0] - CX) / SEAT, (g.p[1] - CY) / SEAT], side = g.n === 1;     // pin 1 sits beside the head: a pin above it would put its digit under the y 250 safe line
+        return T.pin(g.n, g.p[0] + (side ? 96 : u[0] * 62), g.p[1] + (side ? 40 + (WIDE ? 36 : 0) : u[1] * 62 + 30), atW("h2", "ผู้ต้องสงสัย") + i * 0.32); });
+      T.pulse(CX - 20, CY, 100, atW("h1", "เค้ก"), { n: 2, color: C.yellow });
+      T.label("เค้กชิ้นสุดท้าย", CX, CY - 150, atW("h1", "เหลือ"), at("h2") + 0.4, {});
+
+      // ---------- shot 2 · guest 3 reaches first ----------
+      const g3 = GUEST[2], g5 = GUEST[4];
+      const REACH = [-8, SEAT - 154];
+      const m3 = T.mark(g3.p[0], g3.p[1], 112, 90, atW("r1", "คนที่สาม"), { d: 0.55, seed: 33 });
+      const tReach = atW("r1", "เอื้อม");
+      reach(3, "R", tReach, 1.2, REACH, "power3.out"); 
+      const h0 = g3.w(ARM[3].R.home[0], ARM[3].R.home[1]), h1 = g3.w(REACH[0], REACH[1]);
+      const ar3 = T.arrow([h0, [(h0[0] + h1[0]) / 2 + 26, (h0[1] + h1[1]) / 2 + 10], h1], tReach, { d: 1.0, color: C.cyan });
+      const lb3 = T.label("ไวที่สุด", g3.p[0] + 10, g3.p[1] + 104, atW("r1", "ก่อนใคร"), 2.4, {});
+      const gapDots = T.dots([h1, [CX + 40, CY + 50], [CX - 6, CY + 6]], atW("r2", "ยัง"), { d: 1.2, color: C.red, gap: 30, r: 8 });
+      const lb3b = T.label("ยังไม่ถึง!", g3.w(-130, SEAT - 135)[0], g3.w(-130, SEAT - 135)[1], atW("r2", "ด้วยซ้ำ"), 99, { color: C.red });
+      hop(g3, atW("r2", "ด้วยซ้ำ"));
+      [m3, ar3, lb3, lb3b, gapDots].forEach((e) => T.hide(e, at("s1") - 0.05));
+
+      // ---------- shot 3 · guest 5: line of sight + ruler ----------
+      const t5 = at("s1"), SLICE = [CX - 60, CY];
+      T.spot(g5.p[0], g5.p[1], 130, t5 - 0.05, at("s2") - 0.1, { dim: 0.55 });
+      const m5 = T.mark(g5.p[0], g5.p[1], 110, 88, t5 + 0.05, { color: C.cyan, d: 0.5, seed: 91 });
+      const cn5 = T.cone(g5.p[0] + 30, g5.p[1] + 8, SLICE[0] - 4, SLICE[1], 24, atW("s1", "จ้อง"), { d: 0.6 });
+      T.pulse(SLICE[0], SLICE[1], 40, atW("s1", "เค้ก"), { n: 2, color: C.yellow });
+      const rl5 = T.ruler(g5.p[0] + 56, g5.p[1] + 24, SLICE[0] - 22, SLICE[1] - 6, "0.5 ม.", at("s2"), { d: 0.7, side: -1 });
+      hop(g5, atW("s1", "จ้อง"), 1.18);
+
+      // ---------- shot 4 · lights out: the slice vanishes ----------
+      // the flicker is short (≤ 0.6 s, `check` warns on longer blackouts): the slice disappears on a dark step, lights come back on the next word
+      const tDark = atW("d1", "กะพริบ"), FL = [0.9, 0.2, 0.95, 0.95, 0.3, 0.9, 0.1], tOut = tDark + 2 * (0.55 / FL.length);
+      [m5, cn5, rl5.line, rl5.label].forEach((e) => T.hide(e, tOut));
+      T.flicker(tDark, tDark + 0.55, FL);
+      tl.set(slice, { opacity: 0 }, tOut); tl.set(crumbs, { opacity: 1 }, tOut);
+      [ [3, "R"] ].forEach(([n, s]) => rest(n, s, tOut, 0.1));
+      GUEST.forEach((g) => hop(g, atW("d2", "ไฟติด"), 1.2));
+      T.shake(atW("d2", "ไฟติด"), 12);
+      T.pulse(CX, CY, 100, atW("d2", "เค้ก"), { n: 3, color: C.red });
+      const lbGone = T.label("หายไปแล้ว!", CX, CY - 150, atW("d2", "หายไป"), 99, { color: C.red });
+
+      // ---------- shot 5 · x-ray: look under the table ----------
+      const tT = at("t1");
+      T.hide(lbGone, tT - 0.25); pins.forEach((e) => T.hide(e, tT - 0.25));
+      T.cam(tT - 0.2, L.trailCam[0], L.trailCam[1], L.trailCam[2], 0.8);
+      tl.to(table, { opacity: 0.12, duration: 0.5 }, tT - 0.2); tl.to(guestEls, { opacity: 0.28, duration: 0.5 }, tT - 0.2);
+      paws.forEach((p, i) => T.pop(p, atW("t1", "รอยครีม") + i * 0.2, p.px, p.py, 0.2, 0.3));
+      const trailMark = T.dots(TRAIL, atW("t1", "รอยครีม") + 0.1, { d: 1.4, gap: 38, r: 7, color: C.cyan });
+      const lbTrail = T.label("รอยครีม", L.lbTrail[0], L.lbTrail[1], atW("t1", "รอยครีม"), 99, { color: C.yellow });   // beside the trail, not on the table
+      const paw = paws[2];
+      const rlPaw = T.ruler(TRAIL[2][0] - 38, TRAIL[2][1] + 38, TRAIL[2][0] + 14, TRAIL[2][1] + 40, "3 ซม.", at("t2") + 0.05, { d: 0.5, side: 1 });
+
+      // ---------- shot 6 · the culprit ----------
+      const tC = at("c1");
+      [lbTrail, rlPaw.line, rlPaw.label, trailMark].forEach((e) => T.hide(e, tC - 0.3));
+      T.cam(tC - 0.35, L.catCam[0], L.catCam[1], L.catCam[2], 0.9);
+      T.spot(CATX, CATY + 40, 190, tC + 0.5, end("c1") + 0.1, { dim: 0.6 });
+      T.pop(cat, tC + 0.25, CATX, CATY + 100, 0.35, 0.7);
+      T.mark(CATX, CATY + 40, 130, 120, atW("c1", "เจ้าอ้วน"), { d: 0.55, seed: 7, color: C.red });
+      T.pulse(CATX, CATY + 50, 100, atW("c1", "เปื้อน"), { n: 3, color: C.yellow });
+      T.cam(tC + 0.6, L.catCam[0], L.catCam[1], L.catCam[2] + 0.12, 3.6, "none");
+      T.stamp("คดีปิด", at("c2") - 0.02, L.stamp);
+
+      window.SUB_GLUE = ["ผู้ต้องสงสัย", "ครึ่งเมตร", "รอยครีม", "พริบตา", "ไฟติด"];   // Thai words the subtitle must never break across rows
+      M.subtitles();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:825b7c875374 -->

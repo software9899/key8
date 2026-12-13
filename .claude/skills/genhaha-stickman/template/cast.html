@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- Cast sheet: every preset of StickKit.cast, every pose, every face and every prop — documentation AND visual test of stickman-kit.js.
+     Landscape 1920×1080, 10 s, 5 pages of 2 s:  0 roster · 2 poses · 4 faces · 6 props (1/2) · 8 props (2/2).
+     Run: copy this file + stickman-kit.js + fonts into a scratch project (see README) and `hyperframes snapshot --at 1,3,5,7,9`. -->
+<html lang="th" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Stickman cast sheet</title>
+    <script src="gsap.min.js"></script>
+    <script src="stickman-kit.js"></script>
+    <style>
+      @font-face { font-family: "Kanit"; font-weight: 700; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #faf4e3; }
+      #root { position: relative; width: 1920px; height: 1080px; background: #faf4e3; }
+      #svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+      <div id="stage" class="clip" data-start="0" data-duration="10" data-track-index="0"></div>
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg" font-family="Kanit, sans-serif"></svg>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const K = StickKit("#svg", { W: 1920, H: 1080 }), TOTAL = 10, upd = {};
+      const label = (S, x, y, s, size = 34) => K.text(S.pop, x, y, s, { "font-size": size, "font-weight": 700, fill: K.INK });
+      const cell = (S, i, cols, rows) => { const cw = 1920 / cols, ch = 1080 / rows; return { cx: (i % cols) * cw + cw / 2, cy: Math.floor(i / cols) * ch, cw, ch }; };
+      const ground = (S, x, y, w) => K.line(S.pop, x - w / 2, y, x + w / 2, y, "#d9cfae", 4);
+
+      // page 1: roster (every preset, standing) — names are stable, use them as K.man(parent, "boss")
+      { const S = K.scene("roster", { bg: "cream", deco: false }), names = StickKit.castNames, cols = 6, rows = 3, list = [];
+        names.forEach((n, i) => { const c = cell(S, i, cols, rows), fl = c.cy + 282; ground(S, c.cx, fl, 220); const m = K.man(S.pop, n); list.push([m, c.cx, fl]); label(S, c.cx, fl + 50, n); });
+        upd.roster = (t) => list.forEach(([m, x, y]) => m.at(x, y, 0.52).face("happy").pose("stand", t)); }
+
+      // page 2: every pose (hero)
+      { const S = K.scene("poses", { bg: "cream", deco: false }), names = ["stand", "wave", "wave2", "point", "point-up", "shrug", "cheeks", "hold", "scroll", "sit", "sitchair", "walk", "run", "jump", "lie", "think", "facepalm", "clap", "carry", "bow", "lean", "arms-cross", "cheer", "fall"], cols = 7, rows = 4, list = [];
+        names.forEach((n, i) => { const c = cell(S, i, cols, rows), fl = c.cy + 206; ground(S, c.cx, fl, 200); const m = K.man(S.pop, "hero"), pr = n === "scroll" ? K.prop(S.pop, "phone") : n === "carry" ? K.prop(S.pop, "gift") : n === "hold" ? K.prop(S.pop, "mug") : null; if (pr) m.hold(pr, { s: n === "carry" ? 0.55 : 0.6 }); list.push([m, c.cx, fl, n, n === "lie" ? fl - 20 : fl]); label(S, c.cx, fl + 44, n); });
+        upd.poses = (t) => list.forEach(([m, x, y, n]) => m.at(n === "lie" ? x + 90 : x, y, 0.4).face(n === "fall" || n === "cheer" ? "shout" : n === "facepalm" ? "tired" : n === "think" ? "think" : "happy").pose(n, t)); }
+
+      // page 3: every face (hero, head close-up scale)
+      { const S = K.scene("faces", { bg: "cream", deco: false }), names = ["neutral", "happy", "sad", "worried", "surprised", "think", "angry", "tired", "sleep", "smirk", "shout", "cry", "sleepy", "blush-love", "sweat-smile", "wink", "laugh"], cols = 6, rows = 3, list = [];
+        names.forEach((n, i) => { const c = cell(S, i, cols, rows), fl = c.cy + 282; const m = K.man(S.pop, i % 2 ? "heroine" : "hero"); list.push([m, c.cx, fl, n]); label(S, c.cx, fl + 50, n); });
+        upd.faces = (t) => list.forEach(([m, x, y, n]) => m.at(x, y, 0.62).face(n).pose("stand", t)); }
+
+      // pages 4–5: props
+      const PRS = K.props, per = 28, big = { bed: 0.3, sofa: 0.55, desk: 0.5, table: 0.7, tv: 0.8, cart: 0.8, chair: 0.8, thought: 0.55, bars: 0.8, megaphone: 0.8, signboard: 0.55, pan: 0.7, flag: 0.6, key: 1.0, cane: 0.6, moon: 0.9, umbrella: 0.7, balloon: 0.7 };
+      [0, 1].forEach((pg) => { const id = "props" + pg, S = K.scene(id, { bg: "cream", deco: false }), names = PRS.filter((n) => n !== "bars").slice(pg * per, pg * per + per), cols = 7, rows = 4, ps = [];
+        names.forEach((n, i) => { const c = cell(S, i, cols, rows), p = K.prop(S.pop, n, { x: c.cx, y: c.cy + 140, s: big[n] || 0.85, label: "ป้าย", kind: "star" }); p.static(); ps.push(p); label(S, c.cx, c.cy + 250, n); });
+        upd[id] = (t) => ps.forEach((p) => p.api.tick && p.api.tick(t)); });
+
+      const LIST = [[0, "roster"], [2, "poses"], [4, "faces"], [6, "props0"], [8, "props1"]], cut = K.cuts(LIST, TOTAL);
+      StickKit.clock(tl, TOTAL, (t) => { const b = cut(t); K.show(b.id, t); upd[b.id](t, b); });
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:918e567437d5 -->

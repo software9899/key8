@@ -1,0 +1,490 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"stage\"> is a timeline element that contains nested <canvas id=\"gl\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/th15012824/Documents/MCP/kang-video/three-phra-jom/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"stage\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"sc-hook\"> is a timeline element that contains nested <div id=\"h-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#sc-hook",
+        "dataAttributes": {},
+        "sourceFile": "/Users/th15012824/Documents/MCP/kang-video/three-phra-jom/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"sc-hook\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 2,
+    "infoCount": 5,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 13.853,
+        "selector": "#mapui > div:nth-of-type(3) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 142.6,
+          "top": 1344.71,
+          "right": 315.4,
+          "bottom": 1394.71,
+          "width": 172.8,
+          "height": 50
+        },
+        "containerSelector": "#cap-3 > span:nth-of-type(1) > span:nth-of-type(10)",
+        "text": "มจธ. บางมด",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 142.6,
+          "y": 1344.71,
+          "width": 172.8,
+          "height": 50
+        },
+        "firstSeen": 13.479,
+        "lastSeen": 14.977,
+        "occurrences": 13,
+        "heldMs": 1498.0000000000011,
+        "times": [
+          13.479,
+          13.604,
+          13.638,
+          13.853,
+          13.978,
+          14.103,
+          14.228,
+          14.352,
+          14.477,
+          14.602,
+          14.727,
+          14.852,
+          14.977
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 13.978,
+        "selector": "#mapui > div:nth-of-type(2) > div:nth-of-type(1) > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 402.04,
+          "top": 1353.2,
+          "right": 409.36,
+          "bottom": 1383.2,
+          "width": 7.32,
+          "height": 30
+        },
+        "containerSelector": "#cap-3 > span:nth-of-type(1) > span:nth-of-type(10)",
+        "text": "1",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 402.04,
+          "y": 1353.2,
+          "width": 7.32,
+          "height": 30
+        },
+        "firstSeen": 13.604,
+        "lastSeen": 16.349,
+        "occurrences": 13,
+        "heldMs": 1373.0000000000011,
+        "times": [
+          13.604,
+          13.638,
+          13.728,
+          13.978,
+          14.103,
+          14.228,
+          14.352,
+          14.477,
+          14.602,
+          14.727,
+          14.852,
+          14.977,
+          16.349
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 17.098,
+        "selector": "#mapui > div:nth-of-type(4) > div:nth-of-type(1) > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 404.47,
+          "top": 423,
+          "right": 414.93,
+          "bottom": 453,
+          "width": 10.46,
+          "height": 30
+        },
+        "containerSelector": "div.rk-chip > span:nth-of-type(1)",
+        "text": "2",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 404.47,
+          "y": 423,
+          "width": 10.46,
+          "height": 30
+        },
+        "firstSeen": 17.098,
+        "lastSeen": 17.223,
+        "occurrences": 2,
+        "heldMs": 125,
+        "times": [
+          17.098,
+          17.223
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 17.223,
+        "selector": "#mapui > div:nth-of-type(5) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 501.2,
+          "top": 410.11,
+          "right": 677.6,
+          "bottom": 460.11,
+          "width": 176.4,
+          "height": 50
+        },
+        "containerSelector": "div.rk-chip > span:nth-of-type(2)",
+        "text": "มจพ. บางซื่อ",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 501.2,
+          "y": 410.11,
+          "width": 176.4,
+          "height": 50
+        },
+        "firstSeen": 17.223,
+        "lastSeen": 18.596,
+        "occurrences": 6,
+        "heldMs": 1373.0000000000011,
+        "times": [
+          17.223,
+          17.348,
+          18.221,
+          18.346,
+          18.471,
+          18.596
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 17.535,
+        "selector": "#mapui > div:nth-of-type(3) > div:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -24.2,
+          "top": 1139.21,
+          "right": 148.6,
+          "bottom": 1189.21,
+          "width": 172.8,
+          "height": 50
+        },
+        "containerSelector": "#root",
+        "text": "มจธ. บางมด",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 24.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -24.2,
+          "y": 1139.21,
+          "width": 172.8,
+          "height": 50
+        },
+        "firstSeen": 17.535,
+        "lastSeen": 33.122,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          17.535,
+          21.432,
+          25.328,
+          29.225,
+          33.122
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 17.535,
+        "selector": "#mapui > div:nth-of-type(5) > div:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 434.7,
+          "top": 374.31,
+          "right": 611.1,
+          "bottom": 424.31,
+          "width": 176.41,
+          "height": 50
+        },
+        "containerSelector": "div.rk-chip",
+        "text": "มจพ. บางซื่อ",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.67,
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 434.7,
+          "y": 374.31,
+          "width": 176.41,
+          "height": 50
+        },
+        "firstSeen": 17.535,
+        "lastSeen": 17.535,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.535
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 21.432,
+        "selector": "#mapui > div:nth-of-type(2) > div:nth-of-type(1) > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -672.06,
+          "top": 1011.5,
+          "right": -664.74,
+          "bottom": 1041.5,
+          "width": 7.32,
+          "height": 30
+        },
+        "containerSelector": "#root",
+        "text": "1",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 672.06
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -672.06,
+          "y": 1011.5,
+          "width": 7.32,
+          "height": 30
+        },
+        "firstSeen": 21.432,
+        "lastSeen": 21.432,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.432
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 21.432,
+        "selector": "#mapui > div:nth-of-type(4) > div:nth-of-type(1) > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -584.83,
+          "top": 246.6,
+          "right": -574.37,
+          "bottom": 276.6,
+          "width": 10.46,
+          "height": 30
+        },
+        "containerSelector": "#root",
+        "text": "2",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 584.83
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -584.83,
+          "y": 246.6,
+          "width": 10.46,
+          "height": 30
+        },
+        "firstSeen": 21.432,
+        "lastSeen": 21.432,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.432
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 21.432,
+        "selector": "#mapui > div:nth-of-type(5) > div:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -471.8,
+          "top": 254.01,
+          "right": -295.4,
+          "bottom": 304.01,
+          "width": 176.4,
+          "height": 50
+        },
+        "containerSelector": "#root",
+        "text": "มจพ. บางซื่อ",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 471.8
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -471.8,
+          "y": 254.01,
+          "width": 176.4,
+          "height": 50
+        },
+        "firstSeen": 21.432,
+        "lastSeen": 21.432,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.432
+        ]
+      }
+    ],
+    "duration": 35.07,
+    "samples": [
+      1.948,
+      5.845,
+      9.742,
+      13.638,
+      17.535,
+      21.432,
+      25.328,
+      29.225,
+      33.122
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 9,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.948,
+      9.742,
+      17.535,
+      25.328,
+      33.122
+    ],
+    "checked": 65,
+    "passed": 65
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

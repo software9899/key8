@@ -1,0 +1,22 @@
+{
+  "id": "english-07",
+  "type": "english",
+  "group_index": 0,
+  "title": "โรงแรม",
+  "duration_s": 11.288492,
+  "video": "/production/english-07/video.mp4",
+  "poster": "/production/english-07/poster.jpg",
+  "captions": "/production/english-07/captions.srt",
+  "script": "/production/english-07/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "30f6ee6a8d617f9cf1da8e530d2b14a56f53cfdd17571390e7db2065eceb3a44",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local (runs on the user's computer) | connector. access: free | paid | sub. style: the MCP style it drives, or the skill's own style name. sort: list order.",
+  "name": "คลิปนิทานสมุดสเก็ตช์ หมึกซีเปียบนกระดาษเก่า วาดทีละเส้น 16:9 และ 9:16 (Sketchbook)",
+  "name_en": "Sketchbook — storybook narration drawn stroke by stroke in sepia ink on old paper (16:9 and 9:16)",
+  "summary": "ทำคลิปเล่าเรื่อง/นิทานที่ทุกฉากคือหน้ากระดาษเก่าซึ่งถูกวาดขึ้นทีละเส้นด้วยหมึกซีเปีย ไม่มีรูป AI วาดจากโค้ดทั้งหมด มีตัวละครหุ่นหมึก ฝน ตะเกียง กระดิ่ง ทรานซิชันหยดหมึกและพลิกหน้ากระดาษ ซับคาราโอเกะลายมือ เสียงพากย์ไทยฟรี (edge-tts) เพลงและเสียงประกอบสร้างจากโค้ด เลือกได้ทั้งแนวนอน 16:9 (YouTube/TV) และแนวตั้ง 9:16 (TikTok/Reels/Shorts) ฟรีบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make narrated storybook clips where every shot is an old paper page drawn stroke by stroke in sepia ink (self-drawing SVG line art, no AI pictures): ink figures, rain, lanterns, bells, ink-blot and page-turn transitions, handwritten karaoke subtitles, a free edge-tts voice, synthesized SFX and music. Choose wide 16:9 (YouTube/TV) or vertical 9:16 (TikTok/Reels/Shorts) from the same scene data. Free on your computer, no API key",
+  "kind": "skill",
+  "style": "sketchbook",
+  "access": "free",
+  "mode": "local",
+  "sort": 63
+}

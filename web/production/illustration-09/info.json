@@ -1,0 +1,22 @@
+{
+  "id": "illustration-09",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "สมุดหน้าแรก · มุมเล็กของวัน",
+  "duration_s": 12.698079,
+  "video": "/production/illustration-09/video.mp4",
+  "poster": "/production/illustration-09/poster.jpg",
+  "captions": "/production/illustration-09/captions.srt",
+  "script": "/production/illustration-09/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "3df162ea1e71ab6b2832e4ff6c48ab7863f977a5823b2dfd1da2018d3960234e",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

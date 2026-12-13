@@ -1,0 +1,22 @@
+{
+  "id": "chat-11",
+  "type": "chat",
+  "group_index": 0,
+  "title": "รองเท้าคนละคู่ · คุยกับเพื่อน",
+  "duration_s": 14.265896,
+  "video": "/production/chat-11/video.mp4",
+  "poster": "/production/chat-11/poster.jpg",
+  "captions": "/production/chat-11/captions.srt",
+  "script": "/production/chat-11/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "5807d32406fa330cd6b0a888b86ad5638da8592108c76629141930fb88eaf042",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

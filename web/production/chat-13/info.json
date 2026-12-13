@@ -1,0 +1,22 @@
+{
+  "id": "chat-13",
+  "type": "chat",
+  "group_index": 0,
+  "title": "ร่มในวันแดดออก · คุยกับเพื่อน",
+  "duration_s": 12.262858,
+  "video": "/production/chat-13/video.mp4",
+  "poster": "/production/chat-13/poster.jpg",
+  "captions": "/production/chat-13/captions.srt",
+  "script": "/production/chat-13/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "613d01cfd88f70b6559ec532912fad95d7e483955b3822a864186b13a45acb02",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

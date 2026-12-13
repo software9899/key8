@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-woodcut",
+  "var": "WC",
+  "driver": "woodcut",
+  "prefix": "WC",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (self-drawing SVG ink strokes on paper)"
+}

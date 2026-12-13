@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-line-graph",
+  "var": "LG",
+  "driver": "line-graph",
+  "prefix": "LG",
+  "images": false,
+  "imageWhy": "the chart is drawn from code (self-drawing SVG line on a flat background)"
+}

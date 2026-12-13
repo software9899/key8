@@ -1,0 +1,22 @@
+{
+  "id": "kids-19",
+  "type": "kids",
+  "group_index": 0,
+  "title": "กระต่ายยอมแพ้",
+  "duration_s": 12.067871,
+  "video": "/production/kids-19/video.mp4",
+  "poster": "/production/kids-19/poster.jpg",
+  "captions": "/production/kids-19/captions.srt",
+  "script": "/production/kids-19/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "d6b34c6d1e847ed645fa8a6c6b6807148ff771cc9f8df958a0cc3283dd161b06",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

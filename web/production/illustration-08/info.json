@@ -1,0 +1,22 @@
+{
+  "id": "illustration-08",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "ถุงผ้าติดประตู · มุมเล็กของวัน",
+  "duration_s": 11.411132,
+  "video": "/production/illustration-08/video.mp4",
+  "poster": "/production/illustration-08/poster.jpg",
+  "captions": "/production/illustration-08/captions.srt",
+  "script": "/production/illustration-08/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "11d7d4022c1b1d65897c3df3c045c9db0229560e90612b4339744aeacbab3f5f",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

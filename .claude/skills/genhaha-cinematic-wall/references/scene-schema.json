@@ -1,0 +1,809 @@
+{
+ "$comment": "cinematic-wall scene.js keys (generated from kit/cw-validate.js; the page and `sync` use the same lists). scene.js = ONE statement const SCENE = {...} of plain data.",
+ "top": [
+  "look",
+  "grade",
+  "presenter",
+  "hook",
+  "clusters",
+  "shots",
+  "cues",
+  "gap",
+  "fadeIn",
+  "fadeOut",
+  "layout",
+  "end",
+  "subTop",
+  "subBottom",
+  "flow"
+ ],
+ "looks": [
+  "wall",
+  "slate",
+  "charcoal",
+  "paper",
+  "studio",
+  "blueprint",
+  "night",
+  "office",
+  "casefile",
+  "graphpaper",
+  "cyanotype",
+  "velvet"
+ ],
+ "grade": [
+  "sepia",
+  "bw",
+  "natural",
+  "duotone",
+  "cold",
+  "warm-film",
+  "noir"
+ ],
+ "presenter": [
+  "right",
+  "left",
+  "bottom",
+  "none"
+ ],
+ "cluster": [
+  "id",
+  "at",
+  "dx",
+  "dy",
+  "map",
+  "items",
+  "layout",
+  "pad",
+  "cols",
+  "hub",
+  "step",
+  "backdrop"
+ ],
+ "map": [
+  "center",
+  "span",
+  "w",
+  "h",
+  "look",
+  "places"
+ ],
+ "map_looks": [
+  "period",
+  "explainer",
+  "night"
+ ],
+ "item": {
+  "photo": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "src",
+    "w",
+    "rot",
+    "label",
+    "labelAt",
+    "labelColor",
+    "paper",
+    "pin",
+    "tone",
+    "grade",
+    "aspect",
+    "dim",
+    "frame",
+    "caption"
+   ],
+   "required": [
+    "src"
+   ]
+  },
+  "doc": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "w",
+    "h",
+    "rot",
+    "header",
+    "rows",
+    "sentence",
+    "sentenceRow",
+    "sentenceSize",
+    "pin",
+    "seed"
+   ],
+   "required": []
+  },
+  "card": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "w",
+    "h",
+    "rot",
+    "title",
+    "lines",
+    "color",
+    "textColor",
+    "accent",
+    "titleSize",
+    "bodySize"
+   ],
+   "required": []
+  },
+  "text": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "text",
+    "size",
+    "font",
+    "color",
+    "bar",
+    "block",
+    "type_on",
+    "hit",
+    "shadow",
+    "grunge",
+    "track"
+   ],
+   "required": [
+    "text"
+   ]
+  },
+  "counter": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "value",
+    "from",
+    "prefix",
+    "suffix",
+    "caption",
+    "size",
+    "dur",
+    "color"
+   ],
+   "required": [
+    "value"
+   ]
+  },
+  "stamp": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "text",
+    "size",
+    "rot",
+    "color",
+    "shake",
+    "solid"
+   ],
+   "required": [
+    "text"
+   ]
+  },
+  "pen": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "kind",
+    "w",
+    "h",
+    "width",
+    "dur",
+    "rot",
+    "color",
+    "seed"
+   ],
+   "required": []
+  },
+  "string": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "from",
+    "to",
+    "sag",
+    "dur",
+    "width",
+    "keep",
+    "hold",
+    "color"
+   ],
+   "required": [
+    "from",
+    "to"
+   ]
+  },
+  "route": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "from",
+    "to",
+    "bend",
+    "dur",
+    "width",
+    "color"
+   ],
+   "required": [
+    "from",
+    "to"
+   ]
+  },
+  "marker": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "label",
+    "side",
+    "k",
+    "labelSize",
+    "color"
+   ],
+   "required": []
+  },
+  "pin": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "label",
+    "side",
+    "k",
+    "labelSize",
+    "color"
+   ],
+   "required": []
+  },
+  "fill": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "regions",
+    "color",
+    "to",
+    "change",
+    "alpha",
+    "map"
+   ],
+   "required": [
+    "regions"
+   ]
+  },
+  "dots": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "around",
+    "points",
+    "n",
+    "r",
+    "until",
+    "color",
+    "seed"
+   ],
+   "required": []
+  },
+  "note": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "text",
+    "lines",
+    "color",
+    "textColor",
+    "w",
+    "h",
+    "rot",
+    "size",
+    "by",
+    "tape"
+   ],
+   "required": []
+  },
+  "receipt": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "title",
+    "sub",
+    "rows",
+    "total",
+    "w",
+    "h",
+    "rot",
+    "size",
+    "step",
+    "barcode"
+   ],
+   "required": [
+    "rows"
+   ]
+  },
+  "headline": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "text",
+    "kicker",
+    "sub",
+    "w",
+    "h",
+    "rot",
+    "size",
+    "color"
+   ],
+   "required": [
+    "text"
+   ]
+  },
+  "timeline": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "ticks",
+    "w",
+    "h",
+    "dur",
+    "size",
+    "color",
+    "vertical"
+   ],
+   "required": [
+    "ticks"
+   ]
+  },
+  "plate": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "text",
+    "sub",
+    "style",
+    "size",
+    "rot",
+    "color"
+   ],
+   "required": [
+    "text"
+   ]
+  },
+  "list": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "title",
+    "items",
+    "mark",
+    "w",
+    "h",
+    "rot",
+    "size",
+    "step",
+    "color",
+    "accent",
+    "textColor"
+   ],
+   "required": [
+    "items"
+   ]
+  },
+  "redact": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "w",
+    "h",
+    "rot",
+    "color",
+    "dur",
+    "label"
+   ],
+   "required": []
+  },
+  "art": {
+   "fields": [
+    "id",
+    "type",
+    "at",
+    "out",
+    "z",
+    "x",
+    "y",
+    "on",
+    "fx",
+    "fy",
+    "dx",
+    "dy",
+    "place",
+    "src",
+    "w",
+    "h",
+    "rot",
+    "aspect",
+    "behind",
+    "shadow",
+    "tone",
+    "frame",
+    "label",
+    "labelAt",
+    "labelColor"
+   ],
+   "required": [
+    "src"
+   ]
+  }
+ },
+ "shot": [
+  "at",
+  "on",
+  "zoom",
+  "fx",
+  "fy",
+  "dx",
+  "dy",
+  "rot",
+  "wide",
+  "spot",
+  "r",
+  "fill"
+ ],
+ "pen_kinds": [
+  "ellipse",
+  "underline",
+  "strike",
+  "arrow",
+  "highlight"
+ ],
+ "fonts": [
+  "cond",
+  "label",
+  "serif",
+  "serifb",
+  "mono",
+  "hand"
+ ],
+ "photo_tones": [
+  "photo",
+  "paper",
+  "doc",
+  "color"
+ ],
+ "layouts": [
+  "free",
+  "row",
+  "column",
+  "grid",
+  "ring",
+  "timeline",
+  "stack",
+  "scatter"
+ ],
+ "end_modes": [
+  "wall",
+  "last",
+  "hero",
+  "<item or cluster id>"
+ ],
+ "flow": [
+  "right",
+  "down",
+  "auto"
+ ],
+ "hook": [
+  "lines",
+  "until",
+  "pos",
+  "size"
+ ],
+ "hook_pos": [
+  "top-left",
+  "top-right",
+  "top",
+  "center",
+  "low"
+ ],
+ "photo_frames": [
+  "border",
+  "polaroid",
+  "tape",
+  "clip"
+ ],
+ "art_frames": [
+  "none",
+  "tape",
+  "pin",
+  "paper"
+ ],
+ "art_tones": [
+  "none",
+  "sepia",
+  "bw",
+  "natural",
+  "duotone",
+  "cold",
+  "warm-film",
+  "noir"
+ ],
+ "art_src": "assets/user/<name>.svg (add_svg or a hand-written file) | assets/user|photos|gen/<name>.png|webp|jpg (alpha kept); .svg only from assets/user/",
+ "backdrop": [
+  "src",
+  "w",
+  "h",
+  "x",
+  "y",
+  "rot",
+  "at",
+  "out",
+  "aspect",
+  "shadow",
+  "tone",
+  "frame",
+  "z"
+ ],
+ "plate_styles": [
+  "dymo",
+  "brass",
+  "tag",
+  "badge"
+ ],
+ "list_marks": [
+  "dot",
+  "check",
+  "cross",
+  "number",
+  "dash"
+ ],
+ "colors": [
+  "red",
+  "rust",
+  "mustard",
+  "yellow",
+  "teal",
+  "ink",
+  "cream",
+  "white",
+  "black",
+  "blue",
+  "green",
+  "pink",
+  "orange",
+  "purple"
+ ],
+ "cue_sfx": [
+  "pop",
+  "slide",
+  "whoosh",
+  "marker",
+  "pencil",
+  "stamp",
+  "impact",
+  "ticks",
+  "shimmer",
+  "riser",
+  "boom"
+ ],
+ "times": "\"e2\" line start · \"e2>\" line end · \"e2@word\" when the word is said (#2 second time) · +0.3 / -0.2 · \"end\" · seconds",
+ "countries": "217 countries (English Natural Earth names)"
+}

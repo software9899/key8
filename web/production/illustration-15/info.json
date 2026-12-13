@@ -1,0 +1,22 @@
+{
+  "id": "illustration-15",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "ลิ้นชักแห่งความลับ · มุมเล็กของวัน",
+  "duration_s": 11.216236,
+  "video": "/production/illustration-15/video.mp4",
+  "poster": "/production/illustration-15/poster.jpg",
+  "captions": "/production/illustration-15/captions.srt",
+  "script": "/production/illustration-15/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "e522cedf08d1536f68136b2f8386f531e93e1a89214709a833279778f6ce6644",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

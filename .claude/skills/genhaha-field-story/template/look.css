@@ -1,0 +1,16 @@
+/* look.css - field-story base: fonts, reset, the canvas stage. Subtitles and every graphic are drawn ON the canvas by engine/fs-kit.js. */
+@font-face { font-family: "IBM Plex Sans Thai"; font-weight: 400; src: url("assets/fonts/IBMPlexSansThai-Regular.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans Thai"; font-weight: 500; src: url("assets/fonts/IBMPlexSansThai-Medium.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans Thai"; font-weight: 600; src: url("assets/fonts/IBMPlexSansThai-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans Thai"; font-weight: 700; src: url("assets/fonts/IBMPlexSansThai-Bold.ttf") format("truetype"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: "IBM Plex Sans Thai", sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.clip { position: absolute; inset: 0; }
+#stage canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#captions { display: none; }
+#fserr { position: absolute; left: 60px; right: 60px; top: 300px; z-index: 99; background: #b3121a; color: #fff; border: 6px solid #fff; border-radius: 22px; padding: 28px 32px; font: 600 30px/1.35 "IBM Plex Sans Thai", sans-serif; }
+#fserr b { display: block; font-size: 38px; margin-bottom: 14px; }
+#fserr p { margin: 0 0 12px; word-break: break-word; }
+#fserr i { display: block; font-style: normal; opacity: 0.85; font-size: 26px; }
+/* genhaha:35fbd1a5dda6 */

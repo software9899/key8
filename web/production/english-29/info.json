@@ -1,0 +1,22 @@
+{
+  "id": "english-29",
+  "type": "english",
+  "group_index": 0,
+  "title": "แผนวันหยุด",
+  "duration_s": 11.566077,
+  "video": "/production/english-29/video.mp4",
+  "poster": "/production/english-29/poster.jpg",
+  "captions": "/production/english-29/captions.srt",
+  "script": "/production/english-29/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "1365df198b757254cc6e7683d8069f0315880a51061e64ecceda366712446c98",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

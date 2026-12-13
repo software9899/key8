@@ -1,0 +1,30 @@
+/* hl.css — hairline look (docs/52). Flat only: no filter / blur / blend / mask / css animation (fast HyperFrames capture).
+   Colours come from CSS variables set by hl-kit.js from the scene theme (--bg --fg --soft --acc). Not look.css (its blur rules slow capture). */
+@font-face { font-family: "Kanit"; font-weight: 400; src: url("assets/fonts/Kanit-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 500; src: url("assets/fonts/Kanit-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+:root { --bg: #000; --fg: #f4f4f4; --soft: #767676; --acc: #fff; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: "Kanit", system-ui, sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+.clip { position: absolute; inset: 0; }
+#stage svg { position: absolute; left: 0; top: 0; }
+.hl-bgr { fill: var(--bg); }
+.hl-fg, .hl-soft, .hl-acc { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hl-fg { stroke: var(--fg); } .hl-soft { stroke: var(--soft); } .hl-acc { stroke: var(--acc); }
+.hl-fgf { fill: var(--fg); } .hl-softf { fill: var(--soft); } .hl-accf { fill: var(--acc); } .hl-dot { fill: var(--acc); }
+.hl-label { fill: var(--soft); stroke: none; font-family: "Kanit", sans-serif; font-weight: 400; }
+#hl-text { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
+.hl-line { position: absolute; display: flex; flex-direction: column; justify-content: center; opacity: 0; color: var(--fg);
+  font-weight: 400; line-height: 1.45; letter-spacing: 0.01em; text-wrap: balance; }
+.hl-center { text-align: center; align-items: center; } .hl-left { text-align: left; align-items: flex-start; }
+.hl-line .em { color: var(--acc); font-weight: 500; }
+/* optional karaoke subtitles (scene.subtitles: true) */
+#captions { z-index: 50; pointer-events: none; }
+.cap { position: absolute; left: 90px; right: 120px; top: var(--sub-top, 1360px); text-align: center; opacity: 0; }
+.cap .line { display: inline-block; max-width: 860px; font-size: 44px; font-weight: 500; line-height: 1.3; color: var(--fg); }
+.cap .hl { color: var(--acc); } .cap .w { display: inline-block; white-space: pre; }
+/* 16:9 (1920x1080): body.land is set by hl-run.js from #root data-width / data-height */
+.land .cap { left: 260px; right: 260px; }
+.land .cap .line { max-width: 1400px; font-size: 48px; }
+/* genhaha:821d400e91b5 */

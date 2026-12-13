@@ -1,0 +1,22 @@
+{
+  "id": "stickman-22",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "ขนมชิ้นสุดท้าย",
+  "duration_s": 11.026667,
+  "video": "/production/stickman-22/video.mp4",
+  "poster": "/production/stickman-22/poster.jpg",
+  "captions": "/production/stickman-22/captions.srt",
+  "script": "/production/stickman-22/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "3dae0b73322116b4911056202ebc581131ca0b38f16eeae6b2421f4873e28763",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

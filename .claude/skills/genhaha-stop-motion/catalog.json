@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local (runs on the user's computer) | connector. access: free | paid | sub. style: the MCP style it drives, or the skill's own style name. sort: list order.",
+  "name": "สต็อปโมชันกระดาษ (Paper stop-motion)",
+  "name_en": "Paper stop-motion — handmade paper-cut explainer shorts",
+  "summary": "ทำคลิปอธิบายแนวตั้งสไตล์สต็อปโมชันกระดาษตัด ชิ้นกระดาษขอบขาวมีเงานุ่มวางบนโต๊ะไม้ แผ่นรองตัดเขียว กระดานดำ กระดาษคราฟต์ กระดาษกรมท่า หรือฉากท้องฟ้า ขยับ 12 ท่าต่อวินาที ซับไม่สั่น มี 45 ชิ้น (ผึ้ง แมว ตุ๊กตุ๊กกระดาษ การ์ดตัวเลขนับขึ้น กราฟแท่ง เซลล์ ฯลฯ) เหมาะกับความรู้ วิทยาศาสตร์ ของทำงานอย่างไร และเรื่องที่ถามว่ากี่ชิ้น/เท่าไหร่ เสียงพากย์ไทยฟรี เพลงและเสียงประกอบสร้างจากโค้ด ฟรีบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make vertical paper-cut stop-motion explainers: white-edged cut-outs with soft shadows on a wooden desk, green cutting mat, chalkboard, kraft, night paper or a sky diorama, moving on 12 poses per second while the subtitles never shake. 45 paper pieces (bee, cat, paper-doll people, counting number cards, bar charts, cells and more) for facts, science, how-it-works and \"how much / how many\" stories, with a free edge-tts voice and synthesized SFX and music. Free on your computer, no API key",
+  "kind": "skill",
+  "style": "stop-motion",
+  "access": "free",
+  "mode": "local",
+  "sort": 87
+}

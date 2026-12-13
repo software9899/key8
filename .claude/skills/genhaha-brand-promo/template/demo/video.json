@@ -1,0 +1,24 @@
+{
+  "name": "{{SLUG}}",
+  "title": "{{TITLE}}",
+  "created": "{{DATE}}",
+  "style": "brand-promo",
+  "voice": {
+    "provider": "edge",
+    "language": "{{LANG}}",
+    "voice": "{{VOICE}}",
+    "rate": {{RATE}},
+    "edge_rate": "+0%",
+    "edge_pitch": "+0Hz"
+  },
+  "gap_phrase": 0.03,
+  "gap_shot": 0.22,
+  "tail": 2.6,
+  "sfx": { "scene_cut": "whoosh", "scene_cut_gain": 0.6 },
+  "music": { "mood": "calm", "level": 0.09 },
+  "cover": { "at": 1.6, "title": "กาแฟดีๆ|[ไม่ต้องรอคิว]", "seconds": 0.1, "top": 520 },
+  "brand": { "accent": "#d9532b", "note": "colours / fonts / logo come from the user's files; see assets/user/manifest.json" },
+  "sources": [],
+  "ai_disclosure": "fictional café and details made for a demo; logo and illustration drawn in code",
+  "assets_note": "demo files in assets/user are made for this sample, not a real brand"
+}

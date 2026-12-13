@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-pen-plotter",
+  "var": "PPL",
+  "driver": "pen-plotter",
+  "prefix": "PPL",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (self-drawing SVG ink strokes on paper)"
+}

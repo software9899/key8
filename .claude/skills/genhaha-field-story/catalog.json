@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local | connector. access: free | paid | sub — written at the FIRST publish only. style: the MCP style it drives, or the skill's own style name. sort: list order.",
+  "name": "คลิปเอาตัวรอด “ถ้าเจอเหตุนี้ ต้องทำอย่างไร” ฉากตัดกระดาษใต้แสงหนัง เช็กลิสต์ติ๊กตามเสียง การ์ดข้อเท็จจริงพร้อมที่มา (Field story)",
+  "name_en": "Field story — calm “what to do if…” survival shorts, paper-cut scenery under film light, a ticking checklist, fact cards with sources (free)",
+  "summary": "ทำคลิปเอาตัวรอดและความปลอดภัยในชีวิตประจำวันแนวตั้ง 9:16 ฉากตัดกระดาษหลายชั้นใต้แสงอุ่นแบบหนัง คนผอมหัวกลมที่หันหน้าได้ ของที่ขยับได้ (กระทะติดไฟ ฝาเลื่อนปิด) นาฬิกา HUD เช็กลิสต์ที่ติ๊กตามคำที่พูด การ์ดข้อเท็จจริงพร้อมบรรทัดแหล่งที่มา ซับไทยพร้อมอังกฤษ เสียงพากย์ไทยฟรี (edge-tts) เพลงและเสียงประกอบสร้างจากโค้ด ฟรีสำหรับทุกคนบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make vertical 9:16 survival and everyday-safety shorts: layered paper-cut scenery under warm film light, slim round-headed people, props that act (a pan catches fire, a lid slides on), a HUD clock, a checklist that ticks with the spoken line, fact cards with a source line, Thai + English subtitles, a free edge-tts voice, synthesized SFX and music. Free for everyone on your computer, no API key",
+  "kind": "skill",
+  "style": "field-story",
+  "access": "free",
+  "mode": "local",
+  "sort": 85
+}

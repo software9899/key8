@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:03,682
+I have a reservation.
+
+2
+00:00:03,682 --> 00:00:06,999
+What time is check-out?
+
+3
+00:00:06,999 --> 00:00:11,237
+Could I leave my bag here?

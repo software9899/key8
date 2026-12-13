@@ -1,0 +1,22 @@
+{
+  "id": "stickman-12",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "ตู้เย็นกับโพสต์อิท",
+  "duration_s": 11.43986,
+  "video": "/production/stickman-12/video.mp4",
+  "poster": "/production/stickman-12/poster.jpg",
+  "captions": "/production/stickman-12/captions.srt",
+  "script": "/production/stickman-12/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "4ef346407c8cbb2555cee5f44aeaf81b0b2b7cd76a7e94aa440bd9580550debc",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

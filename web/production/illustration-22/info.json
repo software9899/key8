@@ -1,0 +1,22 @@
+{
+  "id": "illustration-22",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "ขนมชิ้นสุดท้าย · มุมเล็กของวัน",
+  "duration_s": 11.026667,
+  "video": "/production/illustration-22/video.mp4",
+  "poster": "/production/illustration-22/poster.jpg",
+  "captions": "/production/illustration-22/captions.srt",
+  "script": "/production/illustration-22/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "fbdfce53bc0c595444746a036f5638f82f2a4e7c19da81402aba626be7b9fa95",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

@@ -1,0 +1,11 @@
+(()=>{
+ const views=['overview','results','plan','channels'];
+ const hashView=()=>['#socialPerformance','#analysisHub'].includes(location.hash)?'results':location.hash==='#annualSection'?'plan':null;
+ function show(view,write=true){if(!views.includes(view))view='overview';if(view==='plan'&&location.hash==='#annualSection')document.querySelector('.production-plan').open=true;for(const v of views){const button=document.getElementById('tab-'+v);button.setAttribute('aria-selected',String(v===view));button.tabIndex=v===view?0:-1;document.getElementById('panel-'+v).hidden=v!==view;}if(write){const url=new URL(location.href);url.searchParams.set('view',view);url.hash='';history.replaceState({},'',url);}}
+ for(const button of document.querySelectorAll('[data-view]')){button.onclick=()=>show(button.dataset.view);button.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const available=views.filter(v=>!document.getElementById('tab-'+v).hidden),i=available.indexOf(button.dataset.view),next=e.key==='Home'?0:e.key==='End'?available.length-1:(i+(e.key==='ArrowRight'?1:available.length-1))%available.length;show(available[next]);document.getElementById('tab-'+available[next]).focus();};}
+ window.addEventListener('hashchange',()=>{if(hashView())show(hashView(),false);});
+ show(hashView()||new URLSearchParams(location.search).get('view')||'overview',false);
+ const fmt=n=>Number.isFinite(n)?n.toLocaleString('th-TH'):'—';
+ document.addEventListener('dashboard:social',e=>{const r=e.detail;for(const [key,id]of [['views','Views'],['likes','Likes']]){document.getElementById('overview'+id).textContent=fmt(r.latest[key].value);document.getElementById(key+'Coverage').textContent=`มีข้อมูล ${r.latest[key].known}/${r.latest[key].expected} โพสต์`;}document.getElementById('overviewScope').textContent=(r.selected_channel||'ทุกช่อง')+' · '+({facebook:'Facebook',instagram:'Instagram',youtube:'YouTube',tiktok:'TikTok'}[r.selected_platform]||'ทุกแพลตฟอร์ม')+' · ยอด Social สะสมล่าสุด';});
+ document.addEventListener('dashboard:production',e=>{document.getElementById('overviewStock').textContent=fmt(e.detail.stock);document.getElementById('overviewScheduled').textContent=fmt(e.detail.scheduled);});
+})();

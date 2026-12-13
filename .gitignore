@@ -1,0 +1,9 @@
+node_modules
+data
+.env
+music/*.m4a
+mms
+
+# Local Docker runtime and private configuration
+data-local/
+.env.local

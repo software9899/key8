@@ -1,0 +1,16 @@
+{
+  "id": "chat-4",
+  "type": "chat",
+  "group_index": 4,
+  "title": "ตั้งใจออกกำลัง",
+  "duration_s": 10.00887,
+  "video": "/showcase/chat-4/video.mp4",
+  "poster": "/showcase/chat-4/poster.jpg",
+  "captions": "/showcase/chat-4/captions.srt",
+  "script": "/showcase/chat-4/script.txt",
+  "playable": true,
+  "published": false,
+  "example": true,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null
+}

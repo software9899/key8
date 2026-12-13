@@ -1,0 +1,22 @@
+{
+  "id": "chat-09",
+  "type": "chat",
+  "group_index": 0,
+  "title": "สมุดหน้าแรก · คุยกับเพื่อน",
+  "duration_s": 14.448079,
+  "video": "/production/chat-09/video.mp4",
+  "poster": "/production/chat-09/poster.jpg",
+  "captions": "/production/chat-09/captions.srt",
+  "script": "/production/chat-09/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "62ef0918a6e720b1e1e77a3a3de62f352b0e2e029baedc13d1e8facefa631be7",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

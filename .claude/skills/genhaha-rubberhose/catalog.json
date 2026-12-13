@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local | connector. access: free | paid | sub.",
+  "name": "การ์ตูนแขนขาเส้นหมี่ยุค 1930",
+  "name_en": "Rubber-hose cartoon (1930s)",
+  "summary": "ทำคลิปการ์ตูนขาวดำยุค 1930 แขนขาเส้นหมี่ ถุงมือขาว เด้งตามจังหวะ ลุคฟิล์มเก่า ปิดท้ายด้วยวงกลมหุบ เสียงผู้บรรยายคนเดียว ในเครื่องคุณ ฟรี",
+  "summary_en": "Make a vertical 1930s rubber-hose cartoon short with noodle limbs, white gloves, a steady bounce, old-film grain and an iris-out, one narrator voice, free, on your computer",
+  "kind": "skill",
+  "style": "rubberhose",
+  "access": "free",
+  "mode": "local",
+  "sort": 64
+}

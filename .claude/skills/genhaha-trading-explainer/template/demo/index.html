@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- trading-explainer project. Data: captions.js (spoken lines + keys) + scene.js (window.TX_SCENE, data only). Kit (do not edit): tx-lib.js (markets,
+     generator, data replay, orders), tx-chart.js (themes + chart), tx-media.js (your images), tx-book.js (order book / depth / tape / plan),
+     tx-lesson.js (lesson cards), tx-mascot.js (optional mascot), tx-validate.js ("did you mean" + safety rules), tx-kit.js (layout, clock, subtitles).
+     One <section data-shot> per shot (`trading-explainer sync` writes them, `trading-explainer voice` retimes them). Canvas = pure function of time. -->
+<html lang="th" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script>
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.tx = new Promise((res) => { window.__txReady = res; });
+    </script>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="tx-lib.js"></script>
+    <script src="tx-chart.js"></script>
+    <script src="tx-media.js"></script>
+    <script src="tx-book.js"></script>
+    <script src="tx-lesson.js"></script>
+    <script src="tx-mascot.js"></script>
+    <script src="tx-validate.js"></script>
+    <script src="scene.js"></script>
+    <script src="tx-kit.js"></script>
+    <link rel="stylesheet" href="tx.css" />
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="30" data-track-index="0"></div>
+      <!-- tx:sections -->
+      <!-- /tx:sections -->
+      <div id="mascot" class="clip" data-start="0" data-duration="30" data-track-index="20"></div>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="30" data-track-index="30" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="30" data-track-index="31"></div>
+      <div id="chrome" class="clip" data-start="0" data-duration="30" data-track-index="32">
+        <div id="edu">ข้อมูลจำลอง · เพื่อการศึกษา · ไม่ใช่คำแนะนำการลงทุน</div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      const built = TX.boot(tl, window.TX_SCENE);
+      tl.seek(0);
+      Promise.resolve(built && built.ready).finally(() => window.__txReady && window.__txReady());
+    </script>
+  </body>
+</html>
+<!-- genhaha:9a081f76eea2 -->

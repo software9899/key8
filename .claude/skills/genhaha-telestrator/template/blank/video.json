@@ -1,0 +1,28 @@
+{
+  "name": "{{SLUG}}",
+  "title": "{{TITLE}}",
+  "aspect": "{{ASPECT}}",
+  "width": {{W}},
+  "height": {{H}},
+  "series": { "name": "ขีดทับภาพรีเพลย์" },
+  "created": "{{DATE}}",
+  "voice": {
+    "provider": "edge",
+    "language": "{{LANG}}",
+    "voice": "{{VOICE}}",
+    "english": "en-US-AriaNeural",
+    "rate": {{RATE}},
+    "edge_rate": "+0%",
+    "edge_pitch": "+0Hz"
+  },
+  "narrator": { "role": "analyst", "name": "นักวิเคราะห์" },
+  "gap_phrase": 0.2,
+  "gap_shot": 0.3,
+  "tail": 1.8,
+  "sfx": { "scene_cut": null },
+  "music": { "mood": "tense", "level": 0.08 },
+  "cover": { "at": 1.2, "top": {{COVER_TOP}}, "size": "{{COVER_SIZE}}", "title": "{{TITLE_COVER}}", "seconds": 0.1 },
+  "story": { "kind": "", "fact_notes": "" },
+  "sources": [],
+  "ai_disclosure": "เสียงพากย์สร้างด้วย AI · ภาพเคลื่อนไหวสร้างด้วยโค้ด"
+}

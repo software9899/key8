@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-hairline",
+  "var": "HL",
+  "driver": "hairline",
+  "prefix": "HL",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (self-drawing SVG ink strokes on paper)"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "chat-0",
+  "type": "chat",
+  "group_index": 0,
+  "title": "อยู่ไหนแล้วเพื่อน",
+  "duration_s": 9.833061,
+  "video": "/showcase/chat-0/video.mp4",
+  "poster": "/showcase/chat-0/poster.jpg",
+  "captions": "/showcase/chat-0/captions.srt",
+  "script": "/showcase/chat-0/script.txt",
+  "playable": true,
+  "published": false,
+  "example": true,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null
+}

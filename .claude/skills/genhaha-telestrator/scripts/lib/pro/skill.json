@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-telestrator",
+  "var": "TE",
+  "driver": "telestrator",
+  "prefix": "TE",
+  "images": false,
+  "imageWhy": "a telestrator clip is drawn by code (no AI pictures)"
+}

@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="th">
+<head><script src="/cost-label.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สร้างวิดีโอ · ก้างวิดีโอ</title>
+<link rel="stylesheet" href="/shell.css">
+<style>
+[hidden]{display:none!important}
+.viaClaude{margin-top:14px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:12px;background:var(--soft)}.viaClaude ol{margin:6px 0 10px;padding-left:20px}
+@font-face{font-family:Mitr;font-weight:600;src:url(/fonts/mitr/mitr-thai-600-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Mitr;font-weight:600;src:url(/fonts/mitr/mitr-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Mitr;font-weight:500;src:url(/fonts/mitr/mitr-thai-500-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Mitr;font-weight:500;src:url(/fonts/mitr/mitr-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:400;src:url(/fonts/plex/ibm-plex-sans-thai-thai-400-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Plex;font-weight:400;src:url(/fonts/plex/ibm-plex-sans-thai-latin-400-normal.woff2) format("woff2")}
+:root{--paper:#f6f8fc;--sheet:#fff;--ink:#1d2340;--muted:#5b6382;--line:#d5dbea;--grid:#e6ecf8;--hi:#ffe14d;--red:#e0312b;--ok:#1f9d5a;--focus:#2f6bff;--soft:#eef2fb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#141829;--sheet:#1c2136;--ink:#e9ecf7;--muted:#a3aac6;--line:#323a5a;--grid:#1a1f33;--red:#ff5a4f;--ok:#4cc98a;--focus:#7aa2ff;--soft:#232a45;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Plex,"Noto Sans Thai",system-ui,sans-serif;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+h1,h2,h3{font-family:Mitr,sans-serif;font-weight:500;margin:0;line-height:1.25}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 24px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+header h1{font-size:1.9rem;font-weight:600}
+.acct{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+.acct input{width:200px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+@media (max-width:1180px){.grid{grid-template-columns:1fr}.stage{position:static!important}}
+.step{background:var(--sheet);border:2px solid var(--ink);border-radius:18px;padding:20px;margin-bottom:22px}
+.step h2{font-size:1.2rem;display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--hi);color:#1d2340;border:2px solid var(--ink);font-size:.95rem;flex:none}
+label{display:block;font-weight:500;margin:10px 0 6px}
+textarea,input[type=text],input[type=password],select{width:100%;font:inherit;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px}
+textarea:focus,input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);padding:8px 16px;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.btn{font:500 1rem Mitr,sans-serif;border:2px solid var(--ink);background:var(--hi);color:#1d2340;border-radius:12px;padding:9px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-decoration:none;display:inline-block}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:var(--sheet);color:var(--ink)}
+.small{font-size:.9rem;color:var(--muted)}
+.status{margin-top:10px;min-height:1.6em}
+.err{color:var(--red)} .good{color:var(--ok)}
+.shot{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:12px;background:var(--soft)}
+.ver{display:inline-block;margin-top:2px}.ver.old{color:var(--red);font-weight:600}
+.art{display:flex;align-items:center;gap:10px;margin:8px 0}.art img{width:72px;height:72px;background:var(--sheet);border:1.5px solid var(--line);border-radius:10px}
+.art button{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;text-decoration:none}
+.shot.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--hi) inset}
+.shot-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.shot-head strong{font-family:Mitr,sans-serif;font-weight:500}
+.shot-head button{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;text-decoration:none}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.three{grid-template-columns:1fr 1fr}}
+.three label,.lbl{margin:4px 0 2px;font-size:.85rem;color:var(--muted);font-weight:400}
+.stage{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain}
+.phone{background:#1d2340;border-radius:34px;padding:12px;box-shadow:6px 6px 0 var(--hi),6px 6px 0 2px var(--ink)}
+canvas{display:block;width:100%;aspect-ratio:9/16;border-radius:24px;background:#fff}
+.bar{height:6px;background:var(--line);border-radius:6px;margin:14px 0 10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--red)}
+.plan{border:2px dashed var(--ink);border-radius:14px;padding:14px;margin-top:14px;background:var(--soft)}
+.plan dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px}.plan dt{color:var(--muted)}.plan dd{margin:0}
+.vids a{color:var(--ink)}
+.empty{color:var(--muted);padding:14px;border:1.5px dashed var(--line);border-radius:12px;text-align:center}
+/* AI status (same idea as orgpert: amber "กดเพื่อ Login" when Claude is not ready) */
+.aiBtn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:6px 12px;font:500 .8rem Plex,sans-serif;cursor:pointer;white-space:nowrap}
+.aiBtn.warn{background:#fef3c7;color:#92400e;animation:aiPulse 2s cubic-bezier(.4,0,.6,1) infinite}.aiBtn.warn:hover{background:#fde68a}
+.aiBtn.ok{background:transparent;color:var(--ok);font-size:1.1rem;padding:4px 8px}
+.aiBtn svg{width:16px;height:16px;flex:none}
+@keyframes aiPulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.aiBtn.warn{animation:none}}
+dialog.aiDlg{border:2px solid var(--ink);border-radius:18px;padding:22px;width:min(480px,calc(100vw - 32px));background:var(--sheet);color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+dialog.aiDlg::backdrop{background:rgba(20,24,41,.45)}
+.aiDlg h2{font-size:1.25rem;margin-bottom:6px}
+.aiDlg .badge{display:inline-block;font-size:.8rem;padding:2px 10px;border-radius:999px;border:1.5px solid currentColor}
+.aiDlg .badge.ok{color:var(--ok)}.aiDlg .badge.warn{color:#b45309}
+.aiDlg ol{padding-left:20px;margin:8px 0}.aiDlg .url{word-break:break-all;font-size:.8rem;background:var(--soft);border-radius:8px;padding:8px;margin:6px 0}
+.aiDlg .note{background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.9rem}.aiDlg .note.ok{border-color:var(--ok)}
+.aiDlg .stepl{display:flex;align-items:center;gap:8px;font-weight:500;margin:14px 0 6px}.aiDlg .sn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--focus);color:#fff;font-size:.8rem;flex:none}
+.aiDlg .mockTag{background:#fef3c7;color:#92400e;border-radius:8px;padding:4px 10px;font-size:.8rem;font-weight:600;text-align:center;margin:0 0 10px}
+.aiDlg .note.info{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.aiDlg .mono{font-family:ui-monospace,Menlo,monospace;font-size:.8rem}
+.aiDlg .x{float:right;background:none;border:0;font-size:1.3rem;color:var(--muted);cursor:pointer;line-height:1}
+</style>
+<style>.voice-pick{min-height:42px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--sheet,#fff);color:var(--ink);font:inherit;margin-right:8px}</style>
+</head>
+<body>
+<div class="sb-app">
+  <aside class="sb" aria-label="เมนูหลัก">
+<div class="sb-foot">
+      <button type="button" id="aiBtn" class="aiBtn" hidden></button>
+      <span id="who" class="sb-who"></span>
+      <span id="credits" class="small" role="status"></span>
+      <a href="/login?next=/studio" id="loginLink" class="btn ghost" hidden>เข้าสู่ระบบ / สมัครสมาชิก</a>
+      <details id="keyBox" class="small"><summary>ใช้คีย์ API แทน</summary>
+        <label for="key" style="margin:0">คีย์ API</label>
+        <input type="password" id="key" autocomplete="off" placeholder="ใส่คีย์ของคุณ">
+        <button class="btn ghost" id="saveKey" type="button">ใช้คีย์นี้</button></details>
+      <button class="btn ghost" id="logoutBtn" type="button" hidden>ออกจากระบบ</button>
+    </div>
+  </aside>
+<main class="sb-main">
+<div class="wrap">
+  <header>
+    <div><h1>สร้างวิดีโอ</h1><span id="ver" class="ver small" role="status"></span></div>
+    <button class="btn" id="studioGptLogin" type="button">Login ChatGPT</button>
+  </header>
+
+  <nav class="step studio-shortcuts" aria-label="รายงานทีมและความพร้อมช่อง">
+    <h2>ติดตามทีมและตรวจช่องก่อนสร้างคลิป</h2>
+    <p class="small">ดูรายงานทีม AI งานที่ต้องแก้ และความพร้อมของช่องที่จะเผยแพร่</p>
+    <div class="row">
+      <a class="btn" href="/dashboard/team">รายงานทีม AI</a>
+      <a class="btn ghost" href="/dashboard/priorities">ปัญหาและงานที่ต้องทำ</a>
+      <a class="btn ghost" href="/dashboard/priorities#channelActions">ตรวจความพร้อมช่อง</a>
+    </div>
+  </nav>
+
+  <p id="studioGptStatus" class="small" role="status" aria-live="polite">เชื่อมบัญชี ChatGPT ของเจ้าของ เพื่อใช้เขียนบทและสร้างภาพ</p>
+  <dialog id="aiDlg" class="aiDlg" aria-labelledby="aiDlgTitle" aria-describedby="aiDlgSub">
+    <button type="button" class="x" id="aiClose" aria-label="ปิด">×</button>
+    <h2 id="aiDlgTitle">🤖 เชื่อม AI ของคุณ</h2>
+    <p id="aiDlgSub" class="small">เชื่อม Claude หรือ ChatGPT ของคุณเพื่อให้ช่วยเขียนบทและวาดภาพ</p>
+    <p class="row" style="justify-content:space-between;margin:12px 0"><span class="small">สถานะ:</span><span id="aiBadge" class="badge warn">ยังไม่ได้เชื่อมต่อ</span></p>
+    <section id="aiOwner" hidden>
+      <div id="aiOwner0">
+        <p class="note">เชื่อมต่อ Claude account ของคุณเพื่อใช้ AI features<br><span class="small">(ต้องมี Claude Pro หรือ Claude Max subscription · ใช้ได้เฉพาะบัญชีของคุณ ไม่แชร์กับใคร)</span></p>
+        <button class="btn" id="aiOwnerStart" type="button" style="width:100%">🔐 เชื่อมต่อ Claude Account</button>
+      </div>
+      <div id="aiOwner1" hidden>
+        <p class="note info">เปิด URL ใน browser แล้ว login จากนั้น copy code กลับมากรอก</p>
+        <p class="stepl"><span class="sn">1</span>เปิด URL เพื่อ Login</p>
+        <div class="row" style="flex-wrap:nowrap"><input type="text" id="aiOwnerUrl" readonly aria-label="URL สำหรับ login" class="mono">
+          <button class="btn ghost" id="aiOwnerCopy" type="button" title="Copy URL" style="white-space:nowrap;flex:none">คัดลอก</button></div>
+        <a class="btn" id="aiOwnerOpen" href="#" target="_blank" rel="noopener noreferrer" style="width:100%;text-align:center;margin-top:8px">เปิดใน Browser</a>
+        <p class="stepl"><span class="sn">2</span>กรอก Code ที่ได้จาก Browser</p>
+        <div class="row" style="flex-wrap:nowrap"><input type="text" id="aiOwnerCode" class="mono" placeholder="วาง code ที่นี่..." aria-label="Code" autocomplete="off" spellcheck="false">
+          <button class="btn" id="aiOwnerSubmit" type="button" style="white-space:nowrap;flex:none" disabled>ยืนยัน</button></div>
+        <div class="note small" style="margin-top:12px"><strong>วิธีการ:</strong><ol class="small" style="margin:4px 0 0"><li>คลิก "เปิดใน Browser"</li><li>Login ด้วย Claude account ของคุณ</li><li>หลัง login จะเห็นหน้าแสดง <strong>code</strong></li><li>Copy code แล้วมาวางในช่องด้านบน</li><li>กด "ยืนยัน"</li></ol></div>
+      </div>
+    </section>
+    <section id="aiGpt" hidden>
+      <p class="note">ใช้ <strong>ChatGPT ของคุณ</strong> (Plus / Pro) เขียนบทและวาดภาพแทน Claude ได้<br><span class="small">ล็อกอินผ่าน Codex CLI ของ OpenAI บนเซิร์ฟเวอร์ · ใช้ได้เฉพาะบัญชีเจ้าของ ไม่แชร์กับสมาชิก · ใช้โควตา Codex ของแพ็กเกจคุณ</span></p>
+      <p class="small" id="aiGptState" role="status"></p>
+      <div id="aiGpt0">
+        <button class="btn" id="aiGptDevice" type="button" style="width:100%">🔐 เชื่อม ChatGPT ด้วยรหัสอุปกรณ์ (แนะนำ)</button>
+        <button class="btn ghost" id="aiGptBrowser" type="button" style="width:100%;margin-top:8px">เชื่อมผ่านหน้า Login ปกติ</button>
+      </div>
+      <div id="aiGptDev" hidden>
+        <p class="stepl"><span class="sn">1</span>เปิดลิงก์แล้ว login ChatGPT</p>
+        <a class="btn" id="aiGptDevOpen" href="#" target="_blank" rel="noopener noreferrer" style="width:100%;text-align:center">เปิดหน้า OpenAI</a>
+        <p class="stepl"><span class="sn">2</span>กรอกรหัสนี้ (หมดอายุใน 15 นาที)</p>
+        <p class="mono" id="aiGptCode" style="font-size:1.6rem;text-align:center;letter-spacing:2px;margin:6px 0"></p>
+        <p class="note small">ถ้าขึ้นว่าไม่อนุญาต device code ให้เปิด “Device code authorization for Codex” ใน ChatGPT → Settings → Security หรือใช้ปุ่ม “เชื่อมผ่านหน้า Login ปกติ” · หน้านี้จะเปลี่ยนเป็นเชื่อมแล้วเอง</p>
+      </div>
+      <div id="aiGptCb" hidden>
+        <p class="stepl"><span class="sn">1</span>เปิดลิงก์แล้ว login ChatGPT</p>
+        <a class="btn" id="aiGptCbOpen" href="#" target="_blank" rel="noopener noreferrer" style="width:100%;text-align:center">เปิดหน้า Login ของ OpenAI</a>
+        <p class="stepl"><span class="sn">2</span>หลัง login เบราว์เซอร์จะไปหน้า <span class="mono">localhost:1455</span> ที่เปิดไม่ขึ้น — คัดลอกลิงก์ทั้งบรรทัดจากแถบที่อยู่มาวาง</p>
+        <div class="row" style="flex-wrap:nowrap"><input type="text" id="aiGptCbUrl" class="mono" placeholder="http://localhost:1455/auth/callback?code=…" aria-label="ลิงก์ callback" autocomplete="off" spellcheck="false">
+          <button class="btn" id="aiGptCbSubmit" type="button" style="white-space:nowrap;flex:none">ยืนยัน</button></div>
+      </div>
+      <div id="aiGptOn" hidden>
+        <p class="row" style="gap:8px"><button class="btn" id="aiGptUse" type="button">ใช้ ChatGPT เขียนบท</button><button class="btn ghost" id="aiGptUseClaude" type="button">ใช้ Claude เขียนบท</button></p>
+        <button class="btn ghost" id="aiGptLogout" type="button" style="width:100%">ออกจากบัญชี ChatGPT</button>
+      </div>
+      <button class="btn ghost" id="aiGptCancel" type="button" style="width:100%;margin-top:8px" hidden>ยกเลิก</button>
+    </section>
+    <section id="aiMock" hidden>
+      <p class="mockTag">MOCKUP สาธิตบนเครื่องนี้ (localhost) ไม่ได้ล็อกอิน Claude จริง</p>
+      <div id="aiMock0">
+        <p class="note">เชื่อมต่อ Claude account ของคุณเพื่อใช้ AI features<br><span class="small">(ต้องมี Claude Pro หรือ Claude Max subscription)</span></p>
+        <button class="btn" id="aiMockStart" type="button" style="width:100%">🔐 เชื่อมต่อ Claude Account</button>
+      </div>
+      <div id="aiMock1" hidden>
+        <p class="note info">เปิด URL ใน browser แล้ว login จากนั้น copy code กลับมากรอก</p>
+        <p class="stepl"><span class="sn">1</span>เปิด URL เพื่อ Login</p>
+        <div class="row" style="flex-wrap:nowrap"><input type="text" id="aiMockUrl" readonly aria-label="URL สำหรับ login" class="mono">
+          <button class="btn ghost" id="aiMockCopy" type="button" title="Copy URL" style="white-space:nowrap;flex:none">คัดลอก</button></div>
+        <a class="btn" id="aiMockOpen" href="#" target="_blank" rel="noopener noreferrer" style="width:100%;text-align:center;margin-top:8px">เปิดใน Browser</a>
+        <p class="stepl"><span class="sn">2</span>กรอก Code ที่ได้จาก Browser</p>
+        <div class="row" style="flex-wrap:nowrap"><input type="text" id="aiMockCode" class="mono" placeholder="วาง code ที่นี่..." aria-label="Code" autocomplete="off" spellcheck="false">
+          <button class="btn" id="aiMockSubmit" type="button" style="white-space:nowrap;flex:none" disabled>ยืนยัน</button></div>
+        <div class="note small" style="margin-top:12px"><strong>วิธีการ:</strong><ol class="small" style="margin:4px 0 0"><li>คลิก "เปิดใน Browser"</li><li>Login ด้วย Claude account ของคุณ</li><li>หลัง login จะเห็นหน้าแสดง <strong>code</strong></li><li>Copy code แล้วมาวางในช่องด้านบน</li><li>กด "ยืนยัน"</li></ol></div>
+      </div>
+    </section>
+    <section id="aiConnect">
+      <div class="seg" role="group" aria-label="เลือก AI ที่จะเชื่อม" id="aiProvSeg" style="margin-bottom:10px">
+        <button type="button" data-prov="claude" aria-pressed="true">Claude</button>
+        <button type="button" data-prov="chatgpt" aria-pressed="false">ChatGPT</button>
+      </div>
+      <p class="note" data-for="claude">ใช้ Claude Pro / Max / Team ของคุณเอง ไม่ต้องมี API key และไม่ใช้ร่วมกับใคร คุณล็อกอินในหน้าของ Claude เท่านั้น เว็บนี้ไม่เห็นรหัสผ่านหรือ token ของบัญชี Claude</p>
+      <p class="note" data-for="chatgpt" hidden>ใช้ ChatGPT Plus / Pro / Business ของคุณเอง ไม่ต้องมี API key และไม่ใช้ร่วมกับใคร คุณล็อกอินในหน้าของ ChatGPT เท่านั้น เว็บนี้ไม่เห็นรหัสผ่านหรือ token ของบัญชี ChatGPT</p>
+      <p class="stepl"><span class="sn">1</span>คัดลอกลิงก์ connector</p>
+      <div class="row" style="flex-wrap:nowrap"><input type="text" id="aiUrl" readonly aria-label="ลิงก์ connector" class="mono">
+        <button class="btn ghost" id="aiCopyUrl" type="button" title="คัดลอกลิงก์" style="white-space:nowrap;flex:none">คัดลอก</button></div>
+      <div data-for="claude">
+        <p class="stepl"><span class="sn">2</span>เพิ่มใน Claude</p>
+        <a class="btn" id="aiOpenClaude" href="https://claude.ai/settings/connectors" target="_blank" rel="noopener noreferrer" style="width:100%;text-align:center">เปิด Claude → Connectors</a>
+        <ol class="small">
+          <li>กด <strong>Add custom connector</strong> ตั้งชื่อ "ก้างวิดีโอ" แล้ววางลิงก์จากข้อ 1 กด Add</li>
+          <li>กด <strong>Connect</strong> แล้วล็อกอิน Claude ของคุณ (หน้าของ Claude)</li>
+          <li>จะเด้งมาหน้า "อนุญาต" ของเว็บนี้ กด <strong>อนุญาต</strong></li>
+        </ol>
+      </div>
+      <div data-for="chatgpt" hidden>
+        <p class="stepl"><span class="sn">2</span>เพิ่มใน ChatGPT</p>
+        <a class="btn" id="aiOpenChatgpt" href="https://chatgpt.com/#settings/Connectors" target="_blank" rel="noopener noreferrer" style="width:100%;text-align:center">เปิด ChatGPT → Settings</a>
+        <ol class="small">
+          <li>ไปที่ <strong>Settings → Apps &amp; Connectors → Advanced settings</strong> แล้วเปิด <strong>Developer mode</strong> (ทำครั้งเดียว)</li>
+          <li>กลับมาที่ Apps &amp; Connectors กด <strong>Create</strong> ตั้งชื่อ "ก้างวิดีโอ" วางลิงก์จากข้อ 1 ในช่อง <strong>MCP Server URL</strong> เลือก Authentication เป็น <strong>OAuth</strong> ติ๊กยอมรับ แล้วกด Create</li>
+          <li>จะเด้งมาหน้า "อนุญาต" ของเว็บนี้ ล็อกอินแล้วกด <strong>อนุญาต</strong></li>
+          <li>ตอนใช้งาน ในแชทใหม่กด <strong>+</strong> → Developer mode แล้วเลือก "ก้างวิดีโอ" ก่อนพิมพ์คำสั่ง</li>
+        </ol>
+        <p class="small">Developer mode ใช้ได้กับแพ็กเกจ ChatGPT แบบเสียเงิน (Plus, Pro, Business, Enterprise, Edu) ยังไม่มีในแพ็กเกจฟรี</p>
+      </div>
+      <p class="small" id="aiWait" role="status">หน้าต่างนี้จะเปลี่ยนเป็น "เชื่อมต่อแล้ว" เองเมื่อเสร็จ</p>
+    </section>
+    <section id="aiDone" hidden>
+      <p class="note ok" id="aiApps"></p>
+      <button class="btn" id="aiWriteNow" type="button" style="width:100%">เขียนบทด้วย Claude ของฉัน</button>
+      <div class="row" style="margin-top:10px"><button class="btn ghost" id="aiDisconnect" type="button">ยกเลิกการเชื่อมต่อ</button></div>
+    </section>
+    <p id="aiStatus" class="status small" role="status"></p>
+  </dialog>
+
+  <div class="grid">
+    <main>
+      <section class="step" aria-labelledby="s1">
+        <h2 id="s1"><span class="num">1</span>อยากเล่าเรื่องอะไร</h2>
+        <label for="topic">หัวข้อคลิป</label>
+        <label for="studioVisual">รูปแบบภาพ</label><select id="studioVisual"><option value="stickman">การ์ตูนตัวไม้ขีด</option><option value="illustration">ภาพประกอบ + Caption</option><option value="kids">การ์ตูนเด็ก</option><option value="chat">บับเบิลแชตซ้าย–ขวา</option></select><p class="small">เพลงร้องและดนตรีบรรเลงสร้างผ่านแท็บระบบอัตโนมัติของช่อง</p>
+        <label for="targetChannel">สร้างคลิปให้ช่อง</label><select id="targetChannel"><option value="">ยังไม่เลือกช่อง</option></select><p id="channelBrief" class="small"></p>
+        <textarea id="topic" rows="2" placeholder="เช่น ทำไมคนถึงอิจฉากัน"></textarea>
+        <div class="row" style="margin-top:12px">
+          <div class="seg" role="group" aria-label="ความยาว" id="lenSeg">
+            <button type="button" data-len="30" aria-pressed="false">30 วิ</button>
+            <button type="button" data-len="45" aria-pressed="false">45 วิ</button>
+            <button type="button" data-len="60" aria-pressed="true">60 วิ</button>
+          </div>
+          <div class="seg" role="group" aria-label="ภาษา" id="langSeg">
+            <button type="button" data-lang="th" aria-pressed="true">ไทย</button>
+            <button type="button" data-lang="en" aria-pressed="false">English</button>
+          </div>
+        </div>
+        <div class="viaClaude" id="viaClaude" hidden>
+          <strong>ให้ Claude ของคุณเขียนบทและวาดภาพ</strong>
+          <ol class="small">
+            <li>เชื่อมบัญชีนี้กับ Claude ครั้งเดียว ที่ <a href="/my#connect">ประวัติการสร้าง → ใช้ Claude ของคุณ</a></li>
+            <li>กดปุ่มด้านล่างเพื่อคัดลอกคำสั่ง แล้ววางในแชทของ Claude</li>
+            <li>งานที่ Claude ทำจะขึ้นใน <a href="/my">ประวัติการสร้าง</a> กด "เปิดในสตูดิโอ" เพื่อแก้ต่อได้</li>
+          </ol>
+          <div class="row"><button class="btn" id="copyPrompt" type="button">คัดลอกคำสั่งไปวางใน Claude</button><a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">เปิด Claude</a></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn" id="genBtn" type="button">เขียนบทให้</button>
+          <button class="btn ghost" id="demoBtn" type="button">ใช้บทตัวอย่าง</button>
+        </div>
+        <div class="status small" id="s1Status" role="status"></div>
+      </section>
+
+      <section class="step" aria-labelledby="s2">
+        <h2 id="s2"><span class="num">2</span>ปรับบทและฉาก</h2>
+        <p class="small" style="margin:0">หนึ่งบรรทัดคือหนึ่งประโยคพากย์ ใส่ [คำ] เพื่อเน้นสีเหลืองในซับ แก้แล้วต้องสร้างเสียงใหม่</p>
+        <label for="titleIn">ชื่อคลิป</label>
+        <input type="text" id="titleIn">
+        <div id="shots"><div class="empty">ยังไม่มีบท เขียนบทจากหัวข้อหรือใช้บทตัวอย่าง</div></div>
+        <div class="row" style="margin-top:12px"><button class="btn ghost" id="addShot" type="button">เพิ่มฉาก</button> <button class="btn ghost" id="artBtn" type="button">วาดภาพประกอบตามเรื่อง</button></div>
+        <p id="artStatus" class="status small" role="status"></p>
+      </section>
+
+      <section class="step" aria-labelledby="s4">
+        <h2 id="s4">วิดีโอของฉัน</h2>
+        <div id="vids" class="vids small">ใส่คีย์เพื่อดูรายการ</div>
+      </section>
+    </main>
+
+    <aside class="stage" aria-labelledby="s3">
+      <h2 id="s3" style="font-size:1.2rem;margin-bottom:12px;display:flex;gap:10px;align-items:center"><span class="num">3</span>เสียง ดูตัวอย่าง และเรนเดอร์</h2>
+      <div class="phone"><canvas id="cv" width="1080" height="1920" aria-label="ตัวอย่างคลิป"></canvas></div>
+      <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+      <div class="row">
+        <button class="btn ghost" id="playBtn" type="button">เล่น</button>
+        <select id="voicePick" aria-label="เสียงพากย์" class="voice-pick"><option value="male">เสียงผู้ชาย (Niwat)</option><option value="female">เสียงผู้หญิง (Premwadee)</option></select><button class="btn" id="voiceBtn" type="button">สร้างเสียงพากย์</button>
+        <span class="small" id="timeLbl"></span>
+      </div>
+      <div class="status small" id="s3Status" role="status"></div>
+      <div class="row" style="margin-top:6px">
+        <label for="music" class="lbl" style="margin:0">เพลงพื้นหลัง</label>
+        <select id="music" style="width:auto"></select>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="planBtn" type="button" disabled>ดูสรุปก่อนเรนเดอร์</button></div>
+      <div id="planBox"></div>
+    </aside>
+  </div>
+</div>
+</main>
+</div>
+<audio id="narr" preload="auto"></audio>
+<script src="/kit/stickman.js"></script><script src="/kit/illustration.js"></script><script src="/kit/chat.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const kit = KangKit.make($("cv").getContext("2d"));
+let customDraw=null,previewVersion=0;
+async function loadPreview(){const version=++previewVersion,snapshot=data;customDraw=null;if(!snapshot)return;snapshot.visual_style=$("studioVisual").value;await KangKit.loadArt(snapshot);const draw=['illustration','kids'].includes(snapshot.visual_style)?await IllustrationKit.make($("cv"),snapshot):snapshot.visual_style==='chat'?ChatKit.make($("cv"),snapshot):null;if(version===previewVersion)customDraw=draw;}
+$("studioVisual").onchange=async()=>{try{if(project)await api('PUT',`/api/projects/${project}/presentation`,{style:$("studioVisual").value});renderEditor();visualsChanged();}catch(e){say('s1Status',e.message,'err');}};
+let KEY = ""; try { KEY = localStorage.getItem("kang-key") || ""; } catch {}
+let project = null, script = null, data = null, voiced = false, len = 60, lang = "th";
+let playing = false, T = 0, last = 0;
+
+const DEMO = {"title":"ทำไมเราชอบผัดวันประกันพรุ่ง","shots":[
+{"bg":"lemon","layout":"solo","prop":"clock","face":"worried","pose":"think","chip":"งานส่ง[พรุ่งนี้]","lines":["งานต้องส่งพรุ่งนี้ แต่คุณยัง[ไม่เริ่ม]","แล้วก็หยิบมือถือขึ้นมาอีกครั้ง"]},
+{"bg":"lilac","layout":"big-prop","prop":"brain","face":"think","pose":"point","chip":"ไม่ใช่เรื่อง[ขี้เกียจ]","lines":["การผัดวันไม่ใช่เรื่อง[ขี้เกียจ]เสมอไป","แต่เป็นวิธีที่สมองใช้หนี[ความรู้สึกแย่]"]},
+{"bg":"night","layout":"solo","prop":"phone","face":"neutral","pose":"stand","chip":"หนีความ[เครียด]","lines":["งานที่ยากหรือน่าเบื่อทำให้เราเครียด","มือถือจึงเป็น[ทางหนี]ที่ใกล้ที่สุด"]},
+{"bg":"peach","layout":"duo","prop":"warning","face":"sad","pose":"shrug","chip":"ยิ่งเลื่อน ยิ่ง[หนัก]","lines":["แต่ยิ่งเลื่อน งานก็ยิ่ง[ดูใหญ่]ขึ้น"]},
+{"bg":"mint","layout":"solo","prop":"check","face":"happy","pose":"cheer","chip":"เริ่มแค่[ห้านาที]","lines":["ลองตั้งใจทำแค่[ห้านาที]","พอเริ่มได้ ส่วนใหญ่เราจะทำต่อเอง"]},
+{"bg":"sky","layout":"crowd","prop":"star","face":"happy","pose":"wave","chip":"วันนี้[เริ่มอะไรดี]","lines":["งานไหนที่คุณเลื่อนมานานที่สุด","ลองเริ่มมันวันนี้ ห้านาทีก็พอ"]}]};
+
+/* ---------- api ---------- */
+async function api(method, path, body) {
+  const r = await fetch(path, { method, headers: { ...(KEY ? { "x-api-key": KEY } : {}), "x-kang-client": "studio", "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  const out = (r.headers.get("content-type") || "").includes("json") ? await r.json() : null;
+  if (!r.ok) throw Object.assign(new Error((out && out.error) || `HTTP ${r.status}`), { status: r.status });
+  return out;
+}
+const say = (el, msg, cls) => { const e = $(el); e.textContent = msg; e.className = "status small" + (cls ? " " + cls : ""); };
+
+let ME = null;
+async function refreshMe() {
+  try {
+    const me = ME = await api("GET", "/api/me"); const c = me.credits;
+    $("adminLink").hidden = !me.admin; $("loginLink").hidden = true;
+    $("who").textContent = me.name; $("logoutBtn").hidden = me.via === "key"; $("keyBox").hidden = me.via !== "key";
+    $("credits").textContent = (c.unlimited ? "แพ็กเกจไม่จำกัด (Unlimited)" : `เครดิตฟรีวันนี้ ${c.free_today.left}/${c.free_today.of} · กระเป๋า ${c.wallet}`);
+    const st = await api("GET", "/api/styles");
+    $("music").innerHTML = `<option value="none">ไม่มีเพลง</option>` + st.music.map((m, i) => `<option value="${m.id}"${i === 0 ? " selected" : ""}>${m.id}</option>`).join("");
+    loadVideos(); showAI(me);
+  } catch (e) {
+    ME = null; showAI(null); $("adminLink").hidden = $("logoutBtn").hidden = true; $("loginLink").hidden = false; $("keyBox").hidden = false; $("who").textContent = "";
+    $("credits").textContent = e.status === 401 ? (KEY ? "คีย์ไม่ถูกต้อง" : "") : e.message;
+  }
+}
+$("logoutBtn").onclick = async () => { await fetch("/auth/logout", { method: "POST", headers: { "x-kang-client": "studio" } }); try { localStorage.removeItem("kang-studio-draft"); } catch {} location.href = "/"; };
+const needLogin = (el) => { say(el, "เข้าสู่ระบบก่อน (ปุ่มมุมขวาบน) หรือใส่คีย์ API", "err"); return true; };
+$("key").value = KEY;
+$("saveKey").onclick = () => { KEY = $("key").value.trim(); try { localStorage.setItem("kang-key", KEY); } catch {} refreshMe(); };
+
+/* ---------- local timeline (before voice) ---------- */
+const plain = (s) => String(s || "").replace(/[\[\]]/g, "");
+function estimate() {
+  if (!script || !script.shots.length) { data = null; return; }
+  let t = 0.3; const timeline = [];
+  const shots = script.shots.map((sh, si) => { const start = t; sh.lines.forEach((ln, li) => { const d = Math.max(1.6, plain(ln).length / 12.5 + 0.35); timeline.push({ si, li, text: ln, start: t, end: t + d }); t += d; }); return { ...sh, start, end: t }; });
+  data = { script: { title: script.title, shots }, timeline, total: t + 0.6 };
+  loadPreview();
+}
+function fromVoice(v) {
+  const shots = script.shots.map((sh, si) => { const ls = v.timeline.filter((x) => x.si === si); return { ...sh, start: ls[0].start, end: ls[ls.length - 1].end }; });
+  data = { script: { title: script.title, shots }, timeline: v.timeline, total: v.duration };
+  loadPreview();
+}
+// Pictures, colours, poses and labels do not change timing: update the preview but keep the voice.
+function visualsChanged() {
+  if (!voiced || !data || data.script.shots.length !== script.shots.length) return dirty();
+  data = { ...data, script: { title: script.title, shots: script.shots.map((sh, i) => ({ ...sh, start: data.script.shots[i].start, end: data.script.shots[i].end })) } };
+  loadPreview(); $("planBox").innerHTML = ""; saveDraft();
+}
+function dirty() { voiced = false; $("planBtn").disabled = true; $("planBox").innerHTML = ""; stop(); estimate(); saveDraft(); }
+function saveDraft() { try { localStorage.setItem("kang-studio-draft", JSON.stringify({ script, project, visual_style:$("studioVisual").value, channel: $("targetChannel").value })); } catch {} }
+
+/* ---------- editor ---------- */
+const TH = {
+  bg: { lemon:"เหลือง", mint:"มิ้นต์", peach:"พีช", lilac:"ม่วงอ่อน", sky:"ฟ้า", rose:"ชมพู", sand:"ทราย", night:"กลางคืน", teal:"เขียวหัวเป็ด", ink:"เทาเข้ม" },
+  layout: { solo:"คนเดียว+ของ", duo:"สองคน", "big-prop":"ของชิ้นใหญ่", crowd:"กลุ่มคน" },
+  prop: { none:"ไม่มี", coin:"เหรียญ", moneybag:"ถุงเงิน", heart:"หัวใจ", bulb:"หลอดไฟ", phone:"มือถือ", question:"คำถาม", star:"ดาว", check:"ถูก", clock:"นาฬิกา", bolt:"สายฟ้า", book:"หนังสือ", trophy:"ถ้วย", brain:"สมอง", chart:"กราฟ", warning:"ป้ายเตือน" },
+  face: { happy:"ยิ้ม", neutral:"เฉย", sad:"เศร้า", worried:"กังวล", angry:"โกรธ", surprised:"ตกใจ", think:"ครุ่นคิด" },
+  pose: { stand:"ยืน", wave:"โบกมือ", point:"ชี้", think:"จับคาง", cheer:"ชูมือ", shrug:"ยักไหล่", walk:"เดิน", run:"วิ่ง", jump:"กระโดด", thumbs:"ยกนิ้ว", facepalm:"เอามือกุมหน้า", present:"ผายมือนำเสนอ", dance:"เต้น" },
+  cam: { auto:"อัตโนมัติ", wide:"มุมกว้าง", push:"ซูมเข้าช้า ๆ", pull:"ถอยออกเผยภาพ", "pan-left":"แพนซ้าย", "pan-right":"แพนขวา", dutch:"เอียงกล้อง (ตึงเครียด)", low:"มุมต่ำ (ดูยิ่งใหญ่)", close:"โคลสอัพหน้า" },
+};
+const LISTS = { bg: Object.keys(KangKit.BGS), layout: KangKit.LAYOUTS, prop: KangKit.PROPS, face: KangKit.FACES, pose: KangKit.POSES, cam: KangKit.CAMS };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const sel = (k, i, cur) => `<div><label for="${k}${i}">${{ bg:"พื้นหลัง", layout:"จัดวาง", prop:"ของประกอบ", face:"สีหน้า", pose:"ท่าทาง", cam:"มุมกล้อง" }[k]}</label><select id="${k}${i}" data-k="${k}">${LISTS[k].map((v) => `<option value="${v}"${v === cur ? " selected" : ""}>${TH[k][v] || v}</option>`).join("")}</select></div>`;
+function renderEditor() {
+  if (!script || !script.shots.length) { $("shots").innerHTML = '<div class="empty">ยังไม่มีบท เขียนบทจากหัวข้อหรือใช้บทตัวอย่าง</div>'; return; }
+  $("titleIn").value = script.title;
+  $("shots").innerHTML = script.shots.map((sh, i) => `<div class="shot" data-i="${i}">
+    <div class="shot-head"><strong>ฉาก ${i + 1}</strong><span><button type="button" data-act="jump">ดูฉากนี้</button> · <button type="button" data-act="del">ลบ</button></span></div>
+    <div class="three">${sel("bg", i, sh.bg)}${sel("layout", i, sh.layout)}${sel("prop", i, sh.prop)}${sel("face", i, sh.face)}${sel("pose", i, sh.pose)}${sel("cam", i, sh.cam || "auto")}
+      <div><label for="chip${i}">ป้ายด้านบน</label><input type="text" id="chip${i}" data-k="chip" value="${esc(sh.chip || "")}"></div></div>
+    ${sh.art ? `<div class="art"><img alt="ภาพประกอบฉาก ${i + 1}" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(sh.art)}"><span>ภาพประกอบแทนของประกอบ${SERVER_AI ? ' · <button type="button" data-act="redraw">วาดใหม่</button>' : ""} · <button type="button" data-act="unart">ลบภาพ</button></span></div>` : SERVER_AI ? `<div class="art"><button type="button" data-act="redraw">วาดภาพประกอบฉากนี้</button></div>` : ""}
+    <label for="ln${i}" class="lbl">ประโยคพากย์</label><textarea id="ln${i}" data-k="lines" rows="${Math.max(2, sh.lines.length)}">${esc(sh.lines.join("\n"))}</textarea>${$("studioVisual").value==="chat"?`<label>ชื่อผู้พูด (หนึ่งชื่อต่อบรรทัด ให้ตรงกับประโยค)</label><textarea data-k="speakers">${esc((sh.speakers||[]).join("\n"))}</textarea>`:""}</div>`).join("");
+}
+$("shots").addEventListener("input", (e) => {
+  const card = e.target.closest(".shot"); const k = e.target.dataset.k; if (!card || !k) return;
+  const sh = script.shots[+card.dataset.i];
+  if (k === "lines") { sh.lines = e.target.value.split("\n").map((s) => s.trim()).filter(Boolean); if (!sh.lines.length) sh.lines = ["…"]; dirty(); }
+  else if(k==="speakers"){sh.speakers=e.target.value.split("\n").map(s=>s.trim().slice(0,30));visualsChanged();}
+  else { sh[k] = e.target.value; visualsChanged(); }
+});
+$("shots").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-act]"); if (!b) return; const i = +b.closest(".shot").dataset.i;
+  if (b.dataset.act === "del") { script.shots.splice(i, 1); renderEditor(); dirty(); }
+  else if (b.dataset.act === "unart") { delete script.shots[i].art; renderEditor(); visualsChanged(); }
+  else if (b.dataset.act === "redraw") { ensureIds(); drawArt([script.shots[i].id], !!script.shots[i].art); }
+  else if (data) { stop(); T = data.script.shots[i].start + 0.6; }
+});
+$("titleIn").oninput = (e) => { if (script) { script.title = e.target.value; saveDraft(); } };
+$("addShot").onclick = () => { script = script || { title: "คลิปของฉัน", shots: [] }; const n = script.shots.length;
+  script.shots.push({ bg: LISTS.bg[n % 7], layout: LISTS.layout[n % 4], prop: "star", face: "happy", pose: "wave", chip: "", lines: ["ประโยคใหม่"] }); renderEditor(); dirty(); };
+
+/* ---------- illustrations ---------- */
+function ensureIds() {
+  const used = new Set();
+  script.shots.forEach((sh) => { if (!/^[a-z0-9_]{1,30}$/.test(sh.id || "") || used.has(sh.id)) { let n = 1; while (used.has(`s${n}`) || script.shots.some((x) => x !== sh && x.id === `s${n}`)) n++; sh.id = `s${n}`; } used.add(sh.id); });
+}
+const pushScript = () => api("PUT", `/api/projects/${project}/script`, { title: script.title, shots: script.shots.map((s) => ({ ...s, lines: s.lines.map((t,i) => ({ t, speaker:s.speakers?.[i]||undefined })) })) });
+async function drawArt(ids, fresh) {
+  if (!ME) return needLogin("artStatus");
+  if (!script || !script.shots.length) return say("artStatus", "ยังไม่มีบท", "err");
+  $("artBtn").disabled = true;
+  say("artStatus", ids ? "กำลังวาดภาพฉากนี้…" : `กำลังวาดภาพประกอบ ${script.shots.length} ฉาก ใช้เวลาประมาณ 1–2 นาที…`);
+  try {
+    ensureIds();
+    if (!project) await newProject(script.title || "คลิปของฉัน");
+    await pushScript();
+    const r = await api("POST", `/api/projects/${project}/art`, { ids, fresh: fresh || undefined, topic: $("topic").value.trim() || undefined });
+    script.shots.forEach((sh) => { if (r.art[sh.id]) sh.art = r.art[sh.id]; });
+    renderEditor(); visualsChanged();
+    const parts = [r.reused_from_library && `ใช้ภาพจากคลัง ${r.reused_from_library} ฉาก`, r.newly_drawn && `วาดใหม่ ${r.newly_drawn} ฉาก`].filter(Boolean).join(" · ");
+    say("artStatus", `ได้ภาพประกอบ ${r.drawn} ฉาก${parts ? ` (${parts})` : ""}${r.missing.length ? ` · ไม่สำเร็จ ${r.missing.length} ฉาก ใช้ของประกอบเดิม กด "วาดภาพประกอบฉากนี้" ได้` : ""}`, "good");
+  } catch (e) { say("artStatus", e.status === 501 ? "ระบบนี้ให้ Claude ของคุณเป็นคนวาดภาพประกอบ (เชื่อมได้ที่หน้าประวัติการสร้าง)" : `วาดภาพไม่สำเร็จ: ${e.message}`, "err"); }
+  finally { $("artBtn").disabled = false; }
+}
+$("artBtn").onclick = () => drawArt();
+
+/* ---------- step 1 ---------- */
+document.querySelectorAll("#lenSeg button").forEach((b) => b.onclick = () => { len = +b.dataset.len; document.querySelectorAll("#lenSeg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); });
+document.querySelectorAll("#langSeg button").forEach((b) => b.onclick = () => { lang = b.dataset.lang; document.querySelectorAll("#langSeg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); });
+async function newProject(title) { const r = await api("POST", "/api/projects", { title, style: $("studioVisual").value, language: lang, channel: $("targetChannel").value || undefined }); project = r.project_id; }
+$("genBtn").onclick = async () => {
+  if (OWNER && !OWNER.ready) return openAI("เชื่อมต่อ Claude ของคุณก่อนเขียนบท");
+  if (!SERVER_AI) return writeWithClaude();
+  const topic = $("topic").value.trim();
+  if (!ME) return needLogin("s1Status");
+  if (!topic) { $("topic").focus(); return say("s1Status", "พิมพ์หัวข้อก่อน แล้วค่อยกดเขียนบท", "err"); }
+  $("genBtn").disabled = true; say("s1Status", "กำลังเขียนบท ใช้เวลาประมาณครึ่งนาที…");
+  try {
+    await newProject(topic.slice(0, 100));
+    const r = await api("POST", `/api/projects/${project}/write-script`, { topic, seconds: len });
+    script = { title: r.script.title, shots: r.script.shots.map((s) => ({ ...s, speakers:s.lines.map(l=>l.speaker||""), lines: s.lines.map((l) => l.t) })) };
+    renderEditor(); dirty(); say("s1Status", `ได้บท ${script.shots.length} ฉาก กำลังวาดภาพประกอบตามเรื่องต่อ…`, "good");
+    drawArt().then(() => say("s1Status", `ได้บท ${script.shots.length} ฉาก ตรวจและแก้ได้ในขั้นที่ 2 แล้วกดสร้างเสียงพากย์`, "good"));
+  } catch (e) { say("s1Status", e.status === 501 ? "ระบบนี้ให้ Claude ของคุณเป็นคนเขียนบท ดูวิธีในกรอบด้านบน หรือใช้บทตัวอย่าง / เพิ่มฉากเขียนเองได้" : `เขียนบทไม่สำเร็จ: ${e.message}`, "err"); }
+  finally { $("genBtn").disabled = false; }
+};
+$("demoBtn").onclick = () => { script = JSON.parse(JSON.stringify(DEMO)); project = null; renderEditor(); dirty(); say("s1Status", "โหลดบทตัวอย่างแล้ว", "good"); };
+
+/* ---------- voice ---------- */
+$("voiceBtn").onclick = async () => {
+  if (!ME) return needLogin("s3Status");
+  if (!script || !script.shots.length) return say("s3Status", "ยังไม่มีบท", "err");
+  $("voiceBtn").disabled = true; say("s3Status", "กำลังสร้างเสียงพากย์…");
+  try {
+    if (!project) await newProject(script.title || "คลิปของฉัน");
+    ensureIds(); await pushScript();
+    const voiceProject = project;
+    let task = await api("POST", `/api/projects/${voiceProject}/voice`, { target_seconds: len, background: true, voice: $("voicePick").value });
+    const started = Date.now();
+    while (task.state !== "done" && task.state !== "error") {
+      const seconds = Math.floor((Date.now() - started) / 1000);
+      say("s3Status", task.state === "queued" ? `รอคิวสร้างเสียง… ${seconds} วินาที` :
+        `กำลังสร้างเสียง ${Math.round(task.progress * 100)}% · ผ่านไป ${seconds} วินาที${task.progress === 0 ? " · กำลังโหลดเสียงไทย" : ""}`);
+      if (Date.now() - started > 20 * 60e3) throw new Error("รอสร้างเสียงเกิน 20 นาที กรุณาตรวจสถานะเซิร์ฟเวอร์");
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      task = await api("GET", `/api/projects/${voiceProject}/voice-status`);
+    }
+    if (task.state === "error") throw new Error(task.error);
+    if (project !== voiceProject) throw new Error("เปลี่ยนโปรเจกต์แล้ว กรุณาเปิดโปรเจกต์ที่สร้างเสียงอีกครั้ง");
+    const v = task.result;
+    const p = await api("GET", `/api/projects/${project}`);
+    fromVoice({ timeline: p.voice.timeline, duration: p.voice.duration });
+    const audio = await fetch(`/api/projects/${project}/audio`, { headers: KEY ? { "x-api-key": KEY } : {} });
+    $("narr").src = URL.createObjectURL(await audio.blob());
+    voiced = true; $("planBtn").disabled = false; T = 0;
+    say("s3Status", `เสียงพร้อมแล้ว ยาว ${v.duration.toFixed(1)} วินาที${v.note ? " · " + v.note : ""}`, "good"); saveDraft();
+  } catch (e) { say("s3Status", `สร้างเสียงไม่สำเร็จ: ${e.message}`, "err"); }
+  finally { $("voiceBtn").disabled = false; }
+};
+
+/* ---------- playback ---------- */
+const narr = $("narr");
+function play() { if (!data) return; if (!voiced) say("s3Status", "ยังไม่มีเสียงพากย์ กด \"สร้างเสียงพากย์\" ก่อน ตอนนี้เล่นแค่ภาพ", "err"); if (T >= data.total) T = 0; playing = true; last = performance.now(); if (voiced) { narr.currentTime = T; narr.play().catch(() => {}); } $("playBtn").textContent = "หยุดชั่วคราว"; }
+function stop() { playing = false; narr.pause(); $("playBtn").textContent = "เล่น"; }
+$("playBtn").onclick = () => (playing ? stop() : play());
+function tick(now) {
+  if (playing && data) {
+    if (voiced && !narr.paused) T = narr.currentTime; else T += Math.min(0.1, (now - last) / 1000);
+    last = now; if (T >= data.total) { T = data.total; stop(); }
+  }
+  if(customDraw)customDraw(T);else if($("studioVisual").value==='stickman')kit.draw(data,T,{emptyText:'พิมพ์หัวข้อแล้วกดเขียนบท'});else{const ctx=$("cv").getContext('2d');ctx.fillStyle='#17243a';ctx.fillRect(0,0,1080,1920);}
+  if (data) {
+    $("prog").style.width = (100 * T / data.total).toFixed(1) + "%"; $("timeLbl").textContent = `${T.toFixed(1)} / ${data.total.toFixed(1)} วิ`;
+    const L = data.timeline.find((l) => T >= l.start && T < l.end); document.querySelectorAll(".shot").forEach((el, i) => el.classList.toggle("on", !!L && L.si === i));
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---------- plan & render ---------- */
+$("planBtn").onclick = async () => {
+  try {
+    const sv = await pushScript();
+    if (!sv.voice_kept) { voiced = false; $("planBtn").disabled = true; return say("s3Status", "บทเปลี่ยนไป กดสร้างเสียงพากย์ใหม่ก่อน", "err"); }
+    const p = await api("POST", `/api/projects/${project}/plan`, {});
+    const c = p.credit;
+    $("planBox").innerHTML = `<div class="plan"><h3 style="font-size:1rem;margin-bottom:8px">สรุปก่อนเรนเดอร์</h3><dl>
+      <dt>ชื่อ</dt><dd>${esc(p.title)}</dd><dt>ความยาว</dt><dd>${p.length_s.toFixed(1)} วินาที · ${p.lines} ประโยค</dd>
+      <dt>ใช้เครดิต</dt><dd>${c.cost} (${c.mode === "daily" ? "ฟรีรายวัน" : "กระเป๋า"})</dd></dl>
+      ${c.fits ? `<button class="btn" id="goRender" type="button">ยืนยันเรนเดอร์</button>` : `<p class="err">${esc(c.why || "เครดิตไม่พอ")}</p>`}<div class="status small" id="rStatus" role="status"></div></div>`;
+    const go = $("goRender"); if (go) go.onclick = () => doRender(go);
+  } catch (e) { say("s3Status", e.message, "err"); }
+};
+async function doRender(btn) {
+  btn.disabled = true; say("rStatus", "ส่งเข้าคิวแล้ว…");
+  try {
+    const { job_id } = await api("POST", `/api/projects/${project}/render`, { confirmed: true, music: $("music").value || "none" });
+    let j; do { j = await api("GET", `/api/jobs/${job_id}?wait=1`); say("rStatus", j.state === "done" ? "" : j.state === "waiting_mac" ? "ส่งไปเรนเดอร์บนเครื่อง Mac แล้ว รอเครื่อง Mac รับงาน (ต้องเปิด worker บน Mac ไว้) ปิดหน้านี้ได้ วิดีโอจะขึ้นในประวัติการสร้างและหน้าช่อง" : `กำลังเรนเดอร์ ${Math.round(j.progress * 100)}%${j.step && j.step.startsWith("Mac") ? " (บนเครื่อง Mac)" : ""}`); } while (j.state !== "done" && j.state !== "error");
+    if (j.state === "error") throw new Error(`${j.error} (คืนเครดิตแล้ว)`);
+    const exp = new Date(j.expires_at).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" });
+    $("rStatus").innerHTML = `<span class="good">เสร็จแล้ว</span> <a class="btn" href="${j.page_url}" target="_blank" rel="noopener">ดูและดาวน์โหลดวิดีโอ</a><br>ลิงก์ใช้ได้ถึง ${esc(exp)}`;
+    refreshMe();
+  } catch (e) { say("rStatus", `เรนเดอร์ไม่สำเร็จ: ${e.message}`, "err"); btn.disabled = false; }
+}
+async function loadVideos() {
+  try { const { videos } = await api("GET", "/api/videos");
+    $("vids").innerHTML = videos.length ? videos.map((v) => `<div>${esc(v.title)}<p class="small">${esc(KangCostLabel(v.token_cost))}</p> · ${v.state === "done" ? `<a href="${v.page_url}" target="_blank" rel="noopener">เปิดดู</a> (ถึง ${new Date(v.expires_at).toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" })})` : v.state}</div>`).join("") : "ยังไม่มีวิดีโอ";
+  } catch {}
+}
+
+/* ---------- Claude account (each member's own Claude via the MCP connector; no API keys, no tokens kept here) ---------- */
+const WARN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>`;
+let AI = null, dlgPoll = null, waitPoll = null, OWNER = null; // OWNER: { ready, message } when this member uses the server's own Claude Code
+// s = /api/me: { claude: { connected, apps }, server_ai }
+function showAI(me) {
+  AI = me; const b = $("aiBtn");
+  if (!me) { b.hidden = true; return; }
+  applyCaps({ ai: !!me.server_ai });
+  if ((me.server_ai || me.chatgpt_owner) && !me.mock_login && me.via !== "key") return ownerStatus(me);
+  OWNER = null; b.hidden = false;
+  const on = isOn(me);
+  const who = appLabel(aiApp(me));
+  if (on) { b.className = "aiBtn ok"; b.innerHTML = `<span aria-hidden="true">🤖</span><span style="font-size:.8rem">${who} เชื่อมแล้ว</span>`; b.title = `จัดการการเชื่อมต่อ ${who}`; }
+  else { b.className = "aiBtn warn"; b.innerHTML = `${WARN_ICON}<span>ยังไม่ได้เชื่อม AI - กดเพื่อเชื่อม</span>`; b.title = "เชื่อม Claude หรือ ChatGPT ของคุณก่อนเขียนบท"; }
+  if ($("aiDlg").open) fillDlg();
+}
+// member whose AI is the server's Claude Code (signed in by them in Terminal): show whether that login works
+async function ownerStatus(me, force) {
+  const b = $("aiBtn"); b.hidden = false;
+  if (me?.claude_owner) {
+    try { const st = await api("GET", "/api/claude/owner"); OWNER = { ready: st.logged_in, message: st.logged_in ? `Claude ของคุณ${st.account ? ` (${st.account})` : ""}` : "ยังไม่ได้เชื่อมต่อ", owner: true, flow: OWNER?.flow || null }; }
+    catch (e) { OWNER = { ready: false, message: e.message, owner: true }; }
+  } else {
+    try { const st = await api("GET", `/api/claude/status?validate=1${force ? "&force=1" : ""}`); OWNER = { ready: !!st.ready, message: st.message }; }
+    catch (e) { OWNER = { ready: false, message: e.message }; }
+  }
+  if (me?.chatgpt_owner) {
+    try { GPT = await api("GET", "/api/chatgpt/owner"); } catch (e) { GPT = { error: e.message }; }
+    OWNER = { ...(OWNER || {}), owner: OWNER?.owner || false, claudeOwner: !!me.claude_owner, gptOwner: true };
+    if (GPT.logged_in && GPT.provider === "chatgpt") Object.assign(OWNER, { ready: true, message: "ChatGPT ของคุณ (Codex)", via: "chatgpt" });
+  } else if (OWNER) OWNER.claudeOwner = !!me?.claude_owner;
+  const who = OWNER.via === "chatgpt" ? "ChatGPT" : "Claude";
+  if (OWNER.ready) { b.className = "aiBtn ok"; b.innerHTML = `<span aria-hidden="true">🤖</span><span style="font-size:.8rem">${who} พร้อม</span>`; b.title = OWNER.message; }
+  else { b.className = "aiBtn warn"; b.innerHTML = `${WARN_ICON}<span>AI ไม่พร้อม - กดเพื่อ Login</span>`; b.title = OWNER.message; }
+  if ($("aiDlg").open) fillDlg();
+}
+async function checkAI() {
+  if (!ME) return showAI(null);
+  try { const me = await api("GET", "/api/me"); ME = me; showAI(me); } catch {}
+}
+const isOn = (me) => me?.mock_login ? !!me.mock_login.connected : !!me?.claude?.connected;
+// which AI app the member connected (the most recently used connector; the server tells it from the connector's redirect host)
+const aiApp = (me) => !me?.mock_login && me?.claude?.app === "chatgpt" ? "chatgpt" : "claude";
+const appLabel = (a) => a === "chatgpt" ? "ChatGPT" : "Claude";
+const myAI = () => OWNER ? "Claude" : isOn(AI) ? appLabel(aiApp(AI)) : "AI";
+const chatUrl = (a, q) => a === "chatgpt" ? `https://chatgpt.com/?q=${encodeURIComponent(q)}` : `https://claude.ai/new?q=${encodeURIComponent(q)}`;
+let aiProv = "claude";
+function setProv(p) {
+  aiProv = p === "chatgpt" ? "chatgpt" : "claude";
+  document.querySelectorAll("#aiProvSeg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.prov === aiProv)));
+  document.querySelectorAll("#aiConnect [data-for]").forEach((el) => { el.hidden = el.dataset.for !== aiProv; });
+}
+document.querySelectorAll("#aiProvSeg button").forEach((b) => { b.onclick = () => setProv(b.dataset.prov); });
+let mockFlow = null;
+async function fillDlg() {
+  if (OWNER) {
+    $("aiBadge").className = "badge " + (OWNER.ready ? "ok" : "warn"); $("aiBadge").textContent = OWNER.ready ? "เชื่อมต่อแล้ว" : OWNER.flow ? "รอกรอก Code" : "ยังไม่ได้เชื่อมต่อ";
+    $("aiOwner").hidden = OWNER.ready || !OWNER.owner || !OWNER.claudeOwner; $("aiOwner0").hidden = !!OWNER.flow; $("aiOwner1").hidden = !OWNER.flow;
+    fillGpt();
+    $("aiMock").hidden = $("aiConnect").hidden = true; $("aiDone").hidden = !OWNER.ready;
+    $("aiDisconnect").hidden = !OWNER.owner;
+    if (OWNER.ready) $("aiApps").textContent = `เชื่อมกับ ${OWNER.message} แล้ว กดปุ่มด้านล่างเพื่อเขียนบทจากหัวข้อ`;
+    $("aiWriteNow").textContent = `เขียนบทด้วย ${OWNER.via === "chatgpt" ? "ChatGPT" : "Claude"} ของฉัน`;
+    return;
+  }
+  $("aiOwner").hidden = true; $("aiGpt").hidden = true;
+  const on = isOn(AI), mock = !!AI?.mock_login;
+  $("aiBadge").className = "badge " + (on ? "ok" : "warn");
+  $("aiBadge").textContent = on ? "เชื่อมต่อแล้ว" : mock && mockFlow ? "รอกรอก Code" : "ยังไม่ได้เชื่อมต่อ";
+  $("aiMock").hidden = !mock || on; $("aiMock0").hidden = !!mockFlow; $("aiMock1").hidden = !mockFlow;
+  $("aiConnect").hidden = on || mock; $("aiDone").hidden = !on;
+  if (on && mock) { $("aiApps").textContent = "เชื่อมกับ Claude แล้ว (MOCKUP: ใช้ Claude บนเครื่องนี้) กดปุ่มด้านล่างเพื่อเขียนบทจากหัวข้อ"; return; }
+  $("aiWriteNow").textContent = `เขียนบทด้วย ${myAI()} ของฉัน`;
+  if (on) $("aiApps").textContent = `เชื่อมกับ ${AI.claude.apps.join(", ")} แล้ว กดปุ่มด้านล่างเพื่อให้ ${myAI()} ของคุณเขียนบทจากหัวข้อ`;
+  if (!$("aiUrl").value) { try { $("aiUrl").value = (await api("GET", "/api/connections")).connector_url; } catch {} }
+}
+function openAI(msg) {
+  say("aiStatus", msg || ""); fillDlg(); if (!$("aiDlg").open) $("aiDlg").showModal();
+  clearInterval(dlgPoll); dlgPoll = setInterval(async () => { if (!$("aiDlg").open) return clearInterval(dlgPoll); const was = isOn(AI); if (OWNER) return; await checkAI(); if (!was && isOn(AI)) say("aiStatus", "เชื่อมต่อสำเร็จ", "good"); }, 3000);
+}
+$("aiBtn").onclick = () => openAI();
+$("studioGptLogin").onclick = async () => {
+ const button=$("studioGptLogin"),status=$("studioGptStatus");button.disabled=true;status.textContent="กำลังตรวจการเชื่อมต่อ ChatGPT…";
+ try {
+  const me=await api("GET","/api/me");ME=AI=me;
+  if(!me.chatgpt_owner){status.textContent="การเชื่อม ChatGPT บนเซิร์ฟเวอร์ใช้ได้เฉพาะบัญชีเจ้าของ กรุณาเข้าสู่ระบบ "+(window.businessName||"ก้างวิดีโอ")+" ด้วยบัญชีเจ้าของ";return;}
+  await ownerStatus(me);
+  if(GPT?.available===false){status.textContent="บัญชีของคุณมีสิทธิ์เจ้าของ แต่เซิร์ฟเวอร์ยังไม่พร้อมเชื่อม ChatGPT กรุณาแจ้งผู้ดูแลติดตั้ง Codex";return;}
+  openAI();
+  $("aiDlgTitle").textContent="Login ChatGPT";
+  $("aiOwner").hidden=true;
+  $("aiGpt").scrollIntoView({block:"start"});
+  status.textContent=GPT?.logged_in?"เชื่อม ChatGPT แล้ว จัดการผู้ให้บริการได้ในหน้าต่างนี้":"เลือกเชื่อมด้วยรหัสอุปกรณ์ หรือผ่านหน้า Login ปกติ";
+ } catch(e){status.textContent=e.status===401?"กรุณาเข้าสู่ระบบ "+(window.businessName||"ก้างวิดีโอ")+" ก่อนเชื่อม ChatGPT":e.message;if(e.status===401)$("loginLink").hidden=false;}
+ finally{button.disabled=false;}
+};
+$("aiOwnerStart").onclick = async () => {
+  $("aiOwnerStart").disabled = true; say("aiStatus", "กำลังเปิดหน้าล็อกอินของ Claude…");
+  try { const r = await api("POST", "/api/claude/owner/start"); OWNER.flow = r.login_url; $("aiOwnerUrl").value = r.login_url; $("aiOwnerOpen").href = r.login_url; $("aiOwnerCode").value = ""; $("aiOwnerSubmit").disabled = true; say("aiStatus", ""); fillDlg(); }
+  catch (e) { say("aiStatus", e.message, "err"); }
+  finally { $("aiOwnerStart").disabled = false; }
+};
+$("aiOwnerCopy").onclick = async () => { try { await navigator.clipboard.writeText($("aiOwnerUrl").value); say("aiStatus", "คัดลอก URL แล้ว", "good"); } catch { $("aiOwnerUrl").select(); } };
+$("aiOwnerCode").oninput = () => { $("aiOwnerSubmit").disabled = !$("aiOwnerCode").value.trim(); };
+const ownerSubmit = async () => {
+  if (!$("aiOwnerCode").value.trim()) return;
+  $("aiOwnerSubmit").disabled = true; say("aiStatus", "กำลังยืนยัน code กับ Claude…");
+  try { await api("POST", "/api/claude/owner/code", { code: $("aiOwnerCode").value.trim() }); OWNER.flow = null; $("aiOwnerCode").value = ""; await ownerStatus(AI); say("aiStatus", "เชื่อมต่อ Claude แล้ว", "good"); }
+  catch (e) { say("aiStatus", e.message, "err"); OWNER.flow = null; await ownerStatus(AI); }
+};
+$("aiOwnerSubmit").onclick = ownerSubmit;
+$("aiOwnerCode").onkeydown = (e) => { if (e.key === "Enter") ownerSubmit(); };
+$("aiClose").onclick = () => $("aiDlg").close();
+/* ---------- owner's ChatGPT (Codex CLI on the server) ---------- */
+let GPT = null, gptPoll = null;
+function fillGpt() {
+  const show = !!OWNER?.gptOwner; $("aiGpt").hidden = !show; if (!show) return;
+  const g = GPT || {}, p = g.pending, on = !!g.logged_in;
+  $("aiGpt0").hidden = on || !!p; $("aiGptDev").hidden = !(p?.mode === "device"); $("aiGptCb").hidden = !(p?.mode === "callback"); $("aiGptOn").hidden = !on; $("aiGptCancel").hidden = !p;
+  if (p?.mode === "device") { $("aiGptDevOpen").href = p.url; $("aiGptCode").textContent = p.code || ""; }
+  if (p?.mode === "callback") $("aiGptCbOpen").href = p.url;
+  $("aiGptState").textContent = !g.available ? "ไม่พบ Codex CLI บนเซิร์ฟเวอร์" : g.error ? g.error : on ? `เชื่อม ChatGPT แล้ว · ตอนนี้เขียนบทด้วย ${g.provider === "chatgpt" ? "ChatGPT" : "Claude"}` : p ? "รอการล็อกอิน…" : "ยังไม่ได้เชื่อม ChatGPT";
+  $("aiGptUse").disabled = g.provider === "chatgpt"; $("aiGptUseClaude").disabled = g.provider !== "chatgpt";
+  clearInterval(gptPoll);
+  if (p?.mode === "device") gptPoll = setInterval(async () => { if (!$("aiDlg").open) return clearInterval(gptPoll); try { GPT = await api("GET", "/api/chatgpt/owner"); if (GPT.logged_in) { clearInterval(gptPoll); await api("PUT", "/api/ai/provider", { provider: "chatgpt" }); await ownerStatus(AI); say("aiStatus", "เชื่อม ChatGPT แล้ว", "good"); } else fillGpt(); } catch {} }, 3000);
+}
+const gptAct = (fn) => async () => { try { await fn(); } catch (e) { say("aiStatus", e.message, "err"); } await ownerStatus(AI); };
+$("aiGptDevice").onclick = gptAct(async () => { say("aiStatus", "กำลังขอรหัสจาก OpenAI…"); const r = await api("POST", "/api/chatgpt/owner/device"); window.open(r.verification_url, "_blank", "noopener"); say("aiStatus", ""); });
+$("aiGptBrowser").onclick = gptAct(async () => { const r = await api("POST", "/api/chatgpt/owner/start"); window.open(r.login_url, "_blank", "noopener"); });
+$("aiGptCbSubmit").onclick = gptAct(async () => { say("aiStatus", "กำลังส่งต่อให้ Codex…"); await api("POST", "/api/chatgpt/owner/callback", { url: $("aiGptCbUrl").value.trim() }); $("aiGptCbUrl").value = ""; await api("PUT", "/api/ai/provider", { provider: "chatgpt" }); say("aiStatus", "เชื่อม ChatGPT แล้ว", "good"); });
+$("aiGptCancel").onclick = gptAct(() => api("POST", "/api/chatgpt/owner/cancel"));
+$("aiGptUse").onclick = gptAct(async () => { await api("PUT", "/api/ai/provider", { provider: "chatgpt" }); say("aiStatus", "เขียนบทด้วย ChatGPT", "good"); });
+$("aiGptUseClaude").onclick = gptAct(async () => { await api("PUT", "/api/ai/provider", { provider: "claude" }); say("aiStatus", "เขียนบทด้วย Claude", "good"); });
+$("aiGptLogout").onclick = gptAct(async () => { if (!confirm("ออกจากบัญชี ChatGPT บนเซิร์ฟเวอร์?")) return; await api("POST", "/api/chatgpt/owner/logout"); say("aiStatus", "ออกจากบัญชี ChatGPT แล้ว", "good"); });
+$("aiCopyUrl").onclick = async () => { try { await navigator.clipboard.writeText($("aiUrl").value); say("aiStatus", "คัดลอกลิงก์แล้ว", "good"); } catch { $("aiUrl").select(); say("aiStatus", "กด Cmd+C เพื่อคัดลอก"); } };
+$("aiDisconnect").onclick = async () => {
+  if (!confirm(`ยกเลิกการเชื่อมต่อ ${myAI()}? ต้องเชื่อมใหม่ก่อนเขียนบทครั้งต่อไป`)) return;
+  if (OWNER?.owner) { try { await api("POST", "/api/claude/owner/logout"); await ownerStatus(AI); say("aiStatus", "ออกจากบัญชี Claude แล้ว", "good"); } catch (e) { say("aiStatus", e.message, "err"); } return; }
+  if (AI?.mock_login) { try { await api("DELETE", "/api/mock-claude"); await checkAI(); say("aiStatus", "ยกเลิกการเชื่อมต่อแล้ว", "good"); } catch (e) { say("aiStatus", e.message, "err"); } return; }
+  try { const r = await api("GET", "/api/connections"); for (const c of r.connections) await api("DELETE", `/api/connections/${encodeURIComponent(c.client_id)}`); await checkAI(); say("aiStatus", "ยกเลิกการเชื่อมต่อแล้ว (ลบ connector ได้ใน Settings ของ Claude หรือ ChatGPT)", "good"); }
+  catch (e) { say("aiStatus", e.message, "err"); }
+};
+$("aiWriteNow").onclick = () => { $("aiDlg").close(); if (SERVER_AI) $("genBtn").click(); else writeWithClaude(); };
+// --- MOCKUP sign-in (localhost only) ---
+$("aiMockStart").onclick = async () => {
+  try { const r = await api("POST", "/api/mock-claude/start"); mockFlow = r.flow_id; $("aiMockUrl").value = r.login_url; $("aiMockOpen").href = r.login_url; $("aiMockCode").value = ""; say("aiStatus", ""); fillDlg(); }
+  catch (e) { say("aiStatus", e.message, "err"); }
+};
+$("aiMockCopy").onclick = async () => { try { await navigator.clipboard.writeText($("aiMockUrl").value); say("aiStatus", "คัดลอก URL แล้ว", "good"); } catch { $("aiMockUrl").select(); } };
+$("aiMockCode").oninput = () => { $("aiMockSubmit").disabled = !$("aiMockCode").value.trim(); };
+const mockSubmit = async () => {
+  if (!$("aiMockCode").value.trim()) return;
+  $("aiMockSubmit").disabled = true; say("aiStatus", "กำลังตรวจสอบ code…");
+  try { await api("POST", "/api/mock-claude/exchange", { flow_id: mockFlow, code: $("aiMockCode").value }); mockFlow = null; await checkAI(); say("aiStatus", "เชื่อมต่อ Claude แล้ว", "good"); }
+  catch (e) { say("aiStatus", e.message, "err"); $("aiMockSubmit").disabled = false; }
+};
+$("aiMockSubmit").onclick = mockSubmit;
+$("aiMockCode").onkeydown = (e) => { if (e.key === "Enter") mockSubmit(); };
+
+// "เขียนบท": must be signed in to your own Claude first; then Claude writes, and the script lands back here.
+async function writeWithClaude() {
+  if (!ME) return needLogin("s1Status");
+  await checkAI();
+  if (!isOn(AI)) return openAI("เชื่อม Claude หรือ ChatGPT ของคุณก่อนเขียนบท");
+  const app = aiApp(AI), who = appLabel(app);
+  const topic = $("topic").value.trim();
+  if (!topic) { $("topic").focus(); return say("s1Status", "พิมพ์หัวข้อก่อน แล้วค่อยกดเขียนบท", "err"); }
+  const prompt = `แนวช่อง: ${$("channelBrief").textContent || "ไม่ระบุ"}\nใช้ก้างวิดีโอเขียนบทคลิปอธิบายเรื่อง "${topic}" ยาวประมาณ ${len} วินาที ภาษา${lang === "en" ? "อังกฤษ" : "ไทย"} วาดภาพประกอบทุกฉาก แล้วสร้างเสียงพากย์ (ยังไม่ต้องเรนเดอร์)`;
+  try { await navigator.clipboard.writeText(prompt); } catch {}
+  window.open(chatUrl(app, prompt), "_blank", "noopener");
+  const t0 = Date.now() - 5000;
+  say("s1Status", `เปิด ${who} แล้ว (คำสั่งอยู่ในคลิปบอร์ดด้วย)${app === "chatgpt" ? " ในแชทกด + → Developer mode → เลือก \"ก้างวิดีโอ\" แล้วส่ง" : ""} รอ ${who} เขียนบท… บทจะเด้งเข้ามาที่นี่เอง`);
+  clearInterval(waitPoll);
+  waitPoll = setInterval(async () => {
+    if (Date.now() - t0 > 15 * 60e3) { clearInterval(waitPoll); return say("s1Status", `ยังไม่เห็นบทจาก ${who} ถ้าเขียนเสร็จแล้ว ดูได้ที่หน้าประวัติการสร้าง`, "err"); }
+    try {
+      const { projects } = await api("GET", "/api/projects");
+      const got = projects.find((p) => p.created >= t0 && p.shots > 0);
+      if (got) { clearInterval(waitPoll); await openProject(got.project_id); say("s1Status", `${who} เขียนบท "${got.title}" เสร็จแล้ว ตรวจและแก้ได้ในขั้นที่ 2`, "good"); }
+    } catch {}
+  }, 5000);
+}
+async function openProject(id) {
+  const p = await api("GET", `/api/projects/${encodeURIComponent(id)}`);
+  if (!p.script) return;
+  script = { title: p.script.title, shots: p.script.shots.map((s) => ({ ...s, speakers:s.lines.map(l=>l.speaker||""), lines: s.lines.map((l) => l.t) })) };
+  $("studioVisual").value=p.style||"stickman"; project = p.project_id; renderEditor(); estimate(); saveDraft(); await restoreVoice();
+}
+clearInterval(window.__aiTimer); window.__aiTimer = setInterval(checkAI, 60000);
+
+/* ---------- version ---------- */
+let pageBuild = null, SERVER_AI = true;
+// Without an AI key on the server, script writing and drawing happen in the member's own Claude (MCP connector).
+function applyCaps(v) {
+  SERVER_AI = !!v.ai;
+  $("genBtn").textContent = SERVER_AI ? "เขียนบทให้" : `เขียนบทด้วย ${myAI()} ของฉัน`;
+  $("artBtn").hidden = !SERVER_AI; // with your own Claude, it draws the pictures while writing
+  $("viaClaude").hidden = true;
+  if (script) renderEditor();
+}
+$("copyPrompt").onclick = async () => {
+  const topic = $("topic").value.trim();
+  const text = `ใช้ก้างวิดีโอทำคลิปอธิบาย${topic ? `เรื่อง "${topic}"` : "เรื่อง [พิมพ์หัวข้อ]"} ยาวประมาณ ${len} วินาที ภาษา${lang === "en" ? "อังกฤษ" : "ไทย"} วาดภาพประกอบทุกฉาก`;
+  try { await navigator.clipboard.writeText(text); say("s1Status", "คัดลอกคำสั่งแล้ว ไปวางในแชทของ Claude ที่เชื่อมก้างวิดีโอไว้", "good"); }
+  catch { say("s1Status", text, "good"); }
+};
+async function checkVersion() {
+  try {
+    const v = await (await fetch("/api/version", { cache: "no-store" })).json();
+    if (!AI) applyCaps(v);
+    pageBuild = pageBuild || v.build;
+    let msg = `เวอร์ชัน ${v.version} · build ${v.build}`, old = false;
+    if (v.build !== pageBuild) { msg += ` · เซิร์ฟเวอร์อัปเดตแล้ว รีเฟรชหน้านี้เพื่อใช้เวอร์ชันล่าสุด`; old = true; }
+    else if (v.outdated) { msg += ` · มีโค้ดใหม่กว่า (build ${v.latest}) ยังไม่ได้อัปเดต รัน npm run up`; old = true; }
+    else if (v.helper === false) { msg += ` · ตัวช่วยบน Mac ไม่ทำงาน (เสียง Kanya และ AI ใช้ไม่ได้) รัน npm run up`; old = true; }
+    else if (v.latest) msg += " · ล่าสุดแล้ว";
+    $("ver").textContent = msg; $("ver").classList.toggle("old", old);
+    $("ver").title = `เริ่มทำงาน ${new Date(v.started).toLocaleString("th-TH")}${v.container ? " · รันใน container" : ""}`;
+  } catch { $("ver").textContent = "ติดต่อเซิร์ฟเวอร์ไม่ได้"; $("ver").classList.add("old"); }
+}
+checkVersion(); setInterval(checkVersion, 30000);
+
+/* ---------- boot ---------- */
+async function boot() {
+  const requestedVisual=new URLSearchParams(location.search).get('visual');
+  if(['stickman','illustration','chat','kids'].includes(requestedVisual))$('studioVisual').value=requestedVisual;
+  await refreshMe();
+  let channelProfiles = [];
+  if (ME) try { const result = await api("GET", "/api/social"); channelProfiles = result.channels; for (const c of channelProfiles) $("targetChannel").add(new Option(`${c.name} · ${c.niche || c.platform}`, c.id)); } catch (e) { $("channelBrief").textContent = e.message; }
+  $("targetChannel").onchange = () => { const c = channelProfiles.find(c => c.id === $("targetChannel").value); if(!project&&c?.visual_style&&!requestedVisual)$("studioVisual").value=c.visual_style; $("channelBrief").textContent = c ? `${c.niche || ""} · กลุ่มผู้ชม ${c.audience || "ทั่วไป"} · รูปแบบ ${c.editorial_style || "อธิบาย"} · ${c.tone || ""} · คำสำคัญ ${(c.keywords || []).join(", ")}` : ""; saveDraft(); };
+  const channelParam = new URLSearchParams(location.search).get("channel");
+  if (channelParam) { $("targetChannel").value = channelParam; $("targetChannel").dispatchEvent(new Event("change")); }
+  const want = new URLSearchParams(location.search).get("project");
+  if (want && ME) {
+    try {
+      const p = await api("GET", `/api/projects/${encodeURIComponent(want)}`);
+      $("targetChannel").value = p.channel || ""; $("targetChannel").dispatchEvent(new Event("change"));
+      if (p.script) {
+        script = { title: p.script.title, shots: p.script.shots.map((s) => ({ ...s, speakers:s.lines.map(l=>l.speaker||""), lines: s.lines.map((l) => l.t) })) };
+        $("studioVisual").value=p.style||"stickman"; project = p.project_id; renderEditor(); estimate(); saveDraft(); await restoreVoice();
+        say("s1Status", `เปิดงาน "${p.script.title}" จากประวัติแล้ว`, "good"); return;
+      }
+      project = p.project_id; say("s1Status", "งานนี้ยังไม่มีบท เขียนบทใหม่ได้เลย", "good"); return;
+    } catch (e) { say("s1Status", `เปิดงานไม่ได้: ${e.message}`, "err"); }
+  }
+  if (channelParam || requestedVisual) return;
+  try { const d = JSON.parse(localStorage.getItem("kang-studio-draft") || "null"); if (d && d.script) { $("targetChannel").value = d.channel || ""; $("targetChannel").dispatchEvent(new Event("change")); script = d.script; project = d.project; $("studioVisual").value=d.visual_style||"stickman"; renderEditor(); estimate(); restoreVoice(); } } catch {}
+}
+// After a page reload, reattach narration the server already made for this project (only if the script is unchanged).
+async function restoreVoice() {
+  if (!ME || !project) return;
+  try {
+    const p = await api("GET", `/api/projects/${project}`);
+    const lines = (sc) => JSON.stringify((sc?.shots || []).map((s) => s.lines.map((l) => (typeof l === "string" ? l : l.t))));
+    if (!p.voice || lines(p.script) !== lines(script)) return;
+    fromVoice({ timeline: p.voice.timeline, duration: p.voice.duration });
+    const audio = await fetch(`/api/projects/${project}/audio`, { headers: KEY ? { "x-api-key": KEY } : {} });
+    if (!audio.ok) return;
+    $("narr").src = URL.createObjectURL(await audio.blob());
+    voiced = true; $("planBtn").disabled = false; T = 0;
+    say("s3Status", "โหลดเสียงพากย์เดิมแล้ว", "good");
+  } catch {}
+}
+// remember the chosen narration voice (Niwat / Premwadee)
+try { const v = localStorage.getItem("kang-voice"); if (v) $("voicePick").value = v; } catch {}
+$("voicePick").addEventListener("change", (e) => { try { localStorage.setItem("kang-voice", e.target.value); } catch {} });
+boot();
+document.fonts.load("600 60px Mitr", "ก").finally(() => requestAnimationFrame(tick));
+})();
+
+</script>
+</body>
+</html>

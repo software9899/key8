@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-diorama-3d",
+  "var": "DI",
+  "driver": "diorama-3d",
+  "prefix": "DI",
+  "images": false,
+  "imageWhy": "the picture is real 3D drawn from code (a three.js toy-scale diorama, no image provider)"
+}

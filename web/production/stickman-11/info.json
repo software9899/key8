@@ -1,0 +1,22 @@
+{
+  "id": "stickman-11",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "รองเท้าคนละคู่",
+  "duration_s": 12.512902,
+  "video": "/production/stickman-11/video.mp4",
+  "poster": "/production/stickman-11/poster.jpg",
+  "captions": "/production/stickman-11/captions.srt",
+  "script": "/production/stickman-11/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "37339f5af2912556e90c73dbb5673476617aab540dcae650e3cc105be04b20be",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

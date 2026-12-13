@@ -1,0 +1,22 @@
+{
+  "id": "chat-24",
+  "type": "chat",
+  "group_index": 0,
+  "title": "คำถามที่ลืมถาม · คุยกับเพื่อน",
+  "duration_s": 12.93986,
+  "video": "/production/chat-24/video.mp4",
+  "poster": "/production/chat-24/poster.jpg",
+  "captions": "/production/chat-24/captions.srt",
+  "script": "/production/chat-24/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "2f15c3d475cbe30ec64cdd597b867ee225afc0f33ece354b6b3346e4c6443aa6",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

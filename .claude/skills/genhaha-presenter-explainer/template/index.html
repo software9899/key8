@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="presenter-manifest.js"></script>
+    <script src="captions.js"></script>
+    <script src="motion.js"></script>
+    <script src="kit.js"></script>
+    <script src="presenter.js"></script>
+    <link rel="stylesheet" href="look.css" />
+  </head>
+  <body>
+    <!-- data-start / data-duration are rewritten by `explainer.mjs voice` from the real voice. One <section> per shot in captions.js.
+         No hook title card: the first picture is the subject itself. Presenter bottom, subtitles in the middle, stage on top. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="4" data-track-index="1"><div class="scene-inner"><div class="stage" id="st-hook"></div></div></section>
+      <section id="sc-map" class="clip" data-shot="map" data-start="3.4" data-duration="4" data-track-index="2"><div class="scene-inner"><div class="stage" id="st-map"></div></div></section>
+      <section id="sc-app" class="clip" data-shot="app" data-start="6.8" data-duration="4" data-track-index="1"><div class="scene-inner"><div class="stage" id="st-app"></div></div></section>
+      <section id="sc-stat" class="clip" data-shot="stat" data-start="9" data-duration="4" data-track-index="2"><div class="scene-inner"><div class="stage" id="st-stat"></div></div></section>
+      <section id="sc-end" class="clip" data-shot="end" data-start="11" data-duration="3" data-track-index="1"><div class="scene-inner"><div class="stage" id="st-end"></div></div></section>
+
+      <div id="presenter" class="clip" data-start="0" data-duration="10" data-track-index="4">
+        <div id="p-wrap"><div id="p-bob"><div id="p-act"><div id="p-pop"></div><div id="p-sprites"><!--sprites:begin--><!--sprites:end--></div></div></div></div>
+      </div>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="10" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="10" data-track-index="5"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.SUB_GLUE = ["ไรเดอร์", "ร้านอาหาร", "อัปเดต"];            // words the karaoke subtitles must never split (Thai segmenter fallbacks)
+      const M = Motion(tl), K = Kit(tl);
+      const { CAP, TOTAL, at, end, atW, S, D, ends } = M;
+      const B = (k, w) => (w ? atW(k, w) : at(k));                  // B("a1") line start · B("a1", "word") the moment a word is spoken
+      M.scenes({ crossfade: 0.25 });
+
+      // ---------- stage: one scene per shot, built from kit parts (see references/kit-api.md) ----------
+      K.flow("#st-hook", { items: [
+        { label: "ลูกค้า", sub: "กดสั่งในแอป", at: B("a1", "ครั้งเดียว") },
+        { label: "ร้านอาหาร", sub: "รับออเดอร์ ทำอาหาร", at: B("a2", "ร้านอาหาร") },
+        { label: "ไรเดอร์", sub: "รับของ ขี่ไปส่ง", at: B("a2", "ไรเดอร์") },
+      ], hot: 2, y: 20, h: 680 });
+
+      K.map("#st-map", { at: S("map") + 0.1, pins: [
+        { x: 190, y: 560, kind: "bike", label: "ไรเดอร์", at: S("map") + 0.3 },
+        { x: 520, y: 200, kind: "shop", label: "ร้าน", at: B("b1", "ใกล้ร้าน") },
+        { x: 830, y: 520, kind: "person", label: "คุณ", at: B("b2", "คุณ") },
+      ], routes: [
+        { from: 0, to: 1, via: [[190, 200]], at: B("b2", "ขี่ไป"), dur: 1.4, mover: "bike" },
+        { from: 1, to: 2, via: [[830, 200]], at: B("b2", "วิ่งมา"), dur: 1.4, mover: "bike", color: "#5ee7d0" },
+      ] });
+
+      K.phone("#st-app", { title: "ติดตามออเดอร์", at: S("app") + 0.1, rows: [
+        { t: "รับออเดอร์แล้ว", sub: "ร้านกำลังทำอาหาร", r: "✓", at: B("c1", "อัปเดต") },
+        { t: "ไรเดอร์รับของแล้ว", sub: "กำลังเดินทาง", r: "✓", at: B("c1", "ทุกขั้น") },
+        { t: "ถึงหน้าบ้าน", sub: "อีก 1 นาที", r: "•", at: B("c2", "ไรเดอร์") },
+      ], cta: { label: "รับของแล้ว", at: B("c2", "กดรับ"), pressAt: B("c2", "หน้าบ้าน") },
+         toast: { label: "ขอบคุณที่ใช้บริการ", at: B("c2", "หน้าบ้าน") + 0.5 } });
+
+      K.stats("#st-stat", [{ n: 30, suffix: " นาที", label: "ตัวอย่างเวลา เมื่อร้านอยู่ใกล้", at: B("d1", "ครึ่งชั่วโมง") - 0.2 }], { top: 40 });
+      K.bars("#st-stat", [{ label: "ใกล้ร้าน", v: 40, text: "เร็ว", at: B("d1") + 0.3 }, { label: "ไกลร้าน", v: 85, text: "นานกว่า", at: B("d1") + 0.6 }]);
+      document.querySelector("#st-stat .bars").style.top = "330px";
+
+      tl.fromTo("#st-end", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, S("end") + 0.1);
+      document.querySelector("#st-end").innerHTML = `<div class="lbl" style="opacity:1;top:240px;font-size:150px">?<span class="l2 acc">กี่นาที</span></div>`;
+
+      // ---------- presenter + karaoke subtitles ----------
+      Presenter(tl, { enter: 0.3 });
+      M.subtitles();
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:40b37daf5e7d -->

@@ -1,0 +1,22 @@
+{
+  "id": "illustration-25",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "กล่องของบริจาค · มุมเล็กของวัน",
+  "duration_s": 12.407877,
+  "video": "/production/illustration-25/video.mp4",
+  "poster": "/production/illustration-25/poster.jpg",
+  "captions": "/production/illustration-25/captions.srt",
+  "script": "/production/illustration-25/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "bc0a4b72409ad90c01d6e9b1228ff59059447ab48d614036e479e24545d12d50",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

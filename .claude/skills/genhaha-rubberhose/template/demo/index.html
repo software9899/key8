@@ -1,0 +1,236 @@
+<!doctype html>
+<!-- Demo "ยุงตัวเดียว" — rubber-hose (1930s cartoon): a man in a nightcap vs ONE mosquito. One narrator; the man lip-syncs the last line (man.say("p2")).
+     data-start / data-duration are rewritten by `voice` (one <section data-shot="id"> per shot in captions.js).
+     Every limb / the camera / the mosquito keeps its own build-time state: write each one's tweens in TIME ORDER (the kit warns in `check`). -->
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="motion.js"></script>
+    <script src="hose-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <link rel="stylesheet" href="hose.css" />
+  </head>
+  <body class="theme-hose">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33.87" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="33.87" data-track-index="0"></div>
+      <section id="sc-night" class="clip" data-shot="night" data-start="0" data-duration="5.86" data-track-index="1"></section>
+      <section id="sc-whine" class="clip" data-shot="whine" data-start="5.26" data-duration="3.99" data-track-index="2"></section>
+      <section id="sc-slipper" class="clip" data-shot="slipper" data-start="8.65" data-duration="4.75" data-track-index="3"></section>
+      <section id="sc-racket" class="clip" data-shot="racket" data-start="12.8" data-duration="5.39" data-track-index="4"></section>
+      <section id="sc-mallet" class="clip" data-shot="mallet" data-start="17.59" data-duration="5.71" data-track-index="5"></section>
+      <section id="sc-land" class="clip" data-shot="land" data-start="22.7" data-duration="5.2" data-track-index="6"></section>
+      <section id="sc-pillow" class="clip" data-shot="pillow" data-start="27.3" data-duration="6.57" data-track-index="7"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="33.87" data-track-index="9" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="33.87" data-track-index="8"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const S = Hose(tl, M, { seed: 7 });
+      const { at, end, atW } = M, W = S.world, P = S.P, st = S.stroke, O = S.O, INK = S.T.ink, TINT = S.T.tint;
+      const TOT = parseFloat(document.querySelector("#root").dataset.duration);
+      const FLOOR = 1250;
+
+      // ---------- key times (from the voice) ----------
+      const [tN1, tW1, tW2, tS1, tS2, tR1, tR2, tM1, tM2, tL1, tL2, tP1, tP2] = ["n1", "w1", "w2", "s1", "s2", "r1", "r2", "m1", "m2", "l1", "l2", "p1", "p2"].map(at);
+      const tEar = atW("w1", "ข้างหู"), tHit = atW("s1", "ฟาด"), tSm = atW("m2", "โครม"), tLand = atW("l1", "จมูก"), tSigh = atW("l2", "ถอนหายใจ"), tEnd = end("p2");
+
+      // ---------- the room ----------
+      S.add(W, `<defs><pattern id="wp" width="130" height="130" patternUnits="userSpaceOnUse"><path d="M65 20 l12 18 -12 18 -12 -18z" fill="#e4d8b4"/><circle cx="0" cy="0" r="6" fill="#e4d8b4"/><circle cx="130" cy="130" r="6" fill="#e4d8b4"/><circle cx="0" cy="130" r="6" fill="#e4d8b4"/><circle cx="130" cy="0" r="6" fill="#e4d8b4"/></pattern></defs>
+        <rect x="-900" y="-900" width="2880" height="2150" fill="#f2ebd8"/><rect x="-900" y="-900" width="2880" height="2150" fill="url(#wp)"/>
+        <rect x="-900" y="${FLOOR}" width="2880" height="1500" fill="#ddd0ac"/><path d="M-900 ${FLOOR} H1980" fill="none" ${st(10)}/>
+        <path d="M-900 1330 H1980 M-900 1430 H1980 M-900 1560 H1980 M-900 1720 H1980 M-900 1900 H1980" fill="none" stroke="#c9ba90" stroke-width="5"/>
+        <path d="M-900 1000 H1980" fill="none" stroke="#d6c9a2" stroke-width="22" opacity="0.8"/>`);
+      // window with moon + curtains
+      S.add(W, `<rect x="90" y="330" width="240" height="390" rx="10" fill="#2b2722" ${st(13)}/>`);
+      const moon = S.add(W, `<path d="M236 408 a62 62 0 1 0 0 124 a50 50 0 1 1 0 -124z" fill="#fff"/><path d="M130 380 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z M290 600 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z M270 380 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#fff"/>`);
+      S.beat(moon, 0, TOT, 210, 520, { amt: 0.02, rot: 2.5, period: 1.0 });
+      S.add(W, `<path d="M210 330 V720 M90 525 H330" fill="none" ${st(13)}/><path d="M72 322 H348" fill="none" ${st(16)}/><path d="M80 336 Q40 470 70 640 Q92 700 130 722 Q150 560 140 336Z M340 336 Q380 470 350 640 Q328 700 290 722 Q270 560 280 336Z" fill="${TINT}" ${st(9)}/>`);
+      // headboard + big pillow
+      S.add(W, `<path d="M196 1262 V706 Q196 640 270 640 H810 Q884 640 884 706 V1262Z" fill="#fff" ${st(13)}/><path d="M248 1210 V728 Q248 694 292 694 H788 Q832 694 832 728 V1210" fill="${TINT}" ${st(8)}/><circle cx="196" cy="640" r="20" fill="${INK}"/><circle cx="884" cy="640" r="20" fill="${INK}"/>`);
+      S.add(W, `<path d="M300 882 Q540 826 780 882 Q806 944 780 1008 Q540 1048 300 1008 Q272 944 300 882Z" fill="#fff" ${st(10)}/><path d="M330 930 Q540 900 750 930 M340 968 Q540 996 740 968" fill="none" stroke="${TINT}" stroke-width="9" stroke-linecap="round"/>`);
+      // nightstand + alarm clock (rings on the beat)
+      S.add(W, `<rect x="790" y="1116" width="210" height="150" rx="10" fill="#fff" ${st(12)}/><path d="M790 1176 H1000" fill="none" ${st(8)}/><circle cx="895" cy="1146" r="9" fill="${INK}"/><circle cx="895" cy="1220" r="9" fill="${INK}"/>`);
+      const clock = S.add(W, `<path d="M-34 -52 q-22 -20 -2 -34 q26 -4 36 22z M34 -52 q22 -20 2 -34 q-26 -4 -36 22z" fill="${INK}"/><path d="M0 -92 v-12" ${st(7)}/><circle cx="0" cy="0" r="56" fill="#fff" ${st(10)}/><path d="M0 -42 v10 M0 42 v-10 M-42 0 h10 M42 0 h-10" ${st(5)}/><path d="M0 0 V-34 M0 0 H24" fill="none" ${st(7)}/><circle r="6" fill="${INK}"/><path d="M-34 52 l-14 22 M34 52 l14 22" ${st(9)}/>`);
+      gsap.set(clock, { x: 895, y: 1068 });
+      S.beat(clock, 0, TOT, 895, 1142, { amt: 0.045, rot: 3 });
+
+      // ---------- props ----------
+      const slipperSVG = `<g transform="rotate(-90)"><path d="M-6 22 Q-22 -4 6 -22 H98 Q152 -20 154 12 Q122 32 40 32 Q6 32 -6 22Z" fill="#fff" ${st(8)}/><path d="M30 -22 Q70 -64 108 -20" fill="none" ${st(9)}/><path d="M22 24 H122" fill="none" stroke="${TINT}" stroke-width="6" stroke-linecap="round"/></g>`;
+      const racketSVG = (() => { let g = ""; const cy = -228, rx = 64, ry = 88;
+        for (let x = -48; x <= 48; x += 16) { const h = ry * Math.sqrt(1 - (x / rx) ** 2); g += `M${x} ${(cy - h).toFixed(1)} V${(cy + h).toFixed(1)} `; }
+        for (let y = -72; y <= 72; y += 18) { const w = rx * Math.sqrt(1 - (y / ry) ** 2); g += `M${(-w).toFixed(1)} ${cy + y} H${w.toFixed(1)} `; }
+        return `<path d="M0 8 V-136" fill="none" ${st(20)}/><path d="M0 -10 V-122" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="14 12"/><path d="${g}" fill="none" ${st(2.6)}/><ellipse cx="0" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fff" fill-opacity="0.25" ${st(12)}/><path d="M-18 -138 L-52 -170 M18 -138 L52 -170" fill="none" ${st(9)}/>`; })();
+      const malletSVG = `<path d="M0 14 V-350" fill="none" ${st(26)}/><path d="M-6 -30 V-320" fill="none" stroke="#fff" stroke-width="5" opacity="0.55"/><rect x="-116" y="-492" width="232" height="146" rx="24" fill="${INK}"/><rect x="-92" y="-492" width="16" height="146" fill="#fff" opacity="0.9"/><rect x="76" y="-492" width="16" height="146" fill="#fff" opacity="0.9"/><path d="M-100 -470 H100" fill="none" stroke="#fff" stroke-width="5" opacity="0.5"/>`;
+      const tinySVG = `<path d="M-54 -6 Q0 -38 54 -6 Q66 14 54 30 Q0 50 -54 30 Q-66 14 -54 -6Z" fill="#fff" ${st(8)}/><path d="M-62 -8 l-12 -8 M-62 32 l-12 8 M62 -8 l12 -8 M62 32 l12 8" fill="none" ${st(7)}/><path d="M-30 12 Q0 22 30 12" fill="none" stroke="${TINT}" stroke-width="7" stroke-linecap="round"/>`;
+
+      // ---------- characters ----------
+      const man = S.char({ x: 540, y: FLOOR, s: 1.15, noLegs: true, noShadow: true });
+      const bug = S.bug({ x: 1400, y: 300, s: 1.0 });
+      // bed in FRONT of the man (blanket hides the lower body), made of parts so the mallet can break it
+      const blanket = S.add(W, `<path d="M160 1092 Q190 1012 300 1040 Q420 1006 540 1038 Q660 1006 780 1040 Q890 1012 920 1092 L938 1238 H142Z" fill="#fff" ${st(13)}/><path d="M176 1150 Q540 1190 904 1150 M170 1196 Q540 1232 912 1196" fill="none" stroke="${TINT}" stroke-width="26" stroke-linecap="round"/><path d="M148 1230 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0 q22 20 44 0" fill="none" ${st(9)}/>`);
+      const rail = S.add(W, `<rect x="126" y="1246" width="830" height="40" rx="16" fill="${INK}"/>`);
+      const legL = S.add(W, `<rect x="146" y="1280" width="42" height="48" rx="10" fill="${INK}"/>`);
+      const legR = S.add(W, `<rect x="896" y="1280" width="42" height="48" rx="10" fill="${INK}"/>`);
+      [[blanket, 540, 1238], [rail, 540, 1286], [legL, 167, 1280], [legR, 917, 1280]].forEach(([g, x, y]) => gsap.set(g, O(x, y)));
+      S.beat(blanket, 0, tSm - 0.4, 540, 1238, { amt: 0.012 });
+      const slip = man.hold("R", slipperSVG), racket = man.hold("R", racketSVG), mallet = man.hold("R", malletSVG);
+      gsap.set([slip, racket, mallet], { opacity: 0 });
+      const tinyPos = S.add(W, ""), tiny = S.add(tinyPos, tinySVG); gsap.set(tinyPos, { x: 760, y: 1012 }); gsap.set(tiny, { opacity: 0 });
+      // planks + feathers for the bed break
+      const bits = [[860, 1060, 160, -330, 220, 0.8], [800, 1080, -90, -380, -260, 0.9], [900, 1090, 260, -250, 140, 0.8], [760, 1070, -240, -300, -180, 0.85], [840, 1100, 60, -460, 300, 1.0], [700, 1090, -330, -200, 120, 0.75]].map(([x, y, dx, dy, rot, d], i) => {
+        const pos = S.add(W, ""), el = S.add(pos, i % 2 ? `<rect x="-8" y="-38" width="16" height="76" rx="5" fill="#fff" ${st(7)}/>` : `<ellipse rx="22" ry="11" fill="#fff" ${st(6)}/>`); gsap.set(pos, { x, y }); gsap.set(el, { opacity: 0, rotation: 0, ...O(0, 0) }); return { pos, el, x, y, dx, dy, rot, d }; });
+
+      // ---------- camera (in time order) ----------
+      // wide(): the bed's bottom (world y 1330) lands on screen y 1310 at any zoom, so the subtitle (from y 1320) sits UNDER the scene; close-ups use S.cam directly
+      const wide = (t, fx, z, d, ease) => S.cam(t, fx, 1330 - 350 / z, z, d, ease);
+      wide(0, 540, 1.0, 0);
+      wide(0.05, 540, 1.1, tW1 - 0.35, "sine.inOut");
+      S.cam(tW1 - 0.3, 560, 790, 1.55, 0.7);
+      wide(tS1 - 0.5, 560, 1.15, 0.6);
+      wide(tR1 - 0.1, 560, 1.08, 0.5);
+      wide(tM1 + 0.55, 540, 0.82, 0.7);
+      wide(tSm - 0.45, 600, 0.95, 0.35, "power2.in");
+      wide(tSm + 0.1, 600, 0.9, 0.5, "power2.out");
+      S.cut(tL1, { type: "iris", cx: 540, cy: 780 }); S.cam(tL1, 540, 742, 2.25, 0); S.cam(tL1 + 0.05, 540, 738, 2.45, tP1 - tL1 - 0.4, "sine.inOut");
+      S.cut(tP1, { type: "iris", cx: 540, cy: 900 }); wide(tP1, 540, 1.2, 0); wide(tP1 + 0.05, 560, 1.3, tP2 - tP1 - 0.2, "sine.inOut");
+      S.cam(tEnd + 0.15, 540, 790, 1.75, 0.45);
+
+      // ---------- shot 1 · night ----------
+      man.faceTo(0, "sleep"); man.bounceBeat(0, tEar - 0.4); // sleeping on the beat
+      for (let t = 0.5; t < tW1 - 0.2; t += 1.1) { const p = man.pt(150, -580); S.icon("zzz", p.x, p.y, t, 1.1, 1.1); }
+
+      // ---------- shot 2 · the whine ----------
+      man.tilt(tW1 + 0.6, -5, 0.3); man.tilt(tW1 + 1.0, 4, 0.3);
+      man.faceTo(tEar - 0.25, "worry"); man.tilt(tEar - 0.25, -7, 0.15);
+      { const ear = man.pt(128, -468);                                                                  // he slaps his own ear — the mosquito is long gone
+        man.arms[1].to(tEar - 0.1, 0.13, P(52, -146, 18, -14), "power3.in");
+        S.icon("star", ear.x + 18, ear.y - 30, tEar + 0.05, 0.7, 0.9); S.shake(tEar + 0.04, 9, 5); man.faceTo(tEar + 0.05, "sigh");
+        man.arms[1].to(tEar + 0.4, 0.3, S.POSES.rest); man.tilt(tEar + 0.3, 0, 0.3); }
+      man.take(tW2 + 0.04, "shock"); man.faceTo(tW2 + 0.75, "angry"); man.bounceBeat(tW2 + 0.3, tHit - 0.9);
+      man.pose("fist", tW2 + 0.6, 0.2);
+
+      // ---------- shot 3 · slipper ----------
+      const SB = { rel: [116, -240], b1: 32, b2: -20, rot: 38 }, SF = { rel: [188, 70], b1: 36, b2: -12, rot: 140 };
+      man.arms[1].to(tS1 + 0.02, 0.18, P(120, 176, 20, -10));                   // grab under the bed
+      tl.set(slip, { opacity: 1 }, tS1 + 0.22);
+      man.arms[1].to(tS1 + 0.22, 0.34, SB);
+      man.lean(tS1 + 0.3, -7, 0.3);
+      man.arms[1].to(tHit - 0.14, 0.14, SF, "power3.in"); man.lean(tHit - 0.14, 10, 0.14);
+      S.smear(tHit - 0.12, "M700 560 Q980 700 930 1040", { w: 12, dur: 0.12 });
+      S.shake(tHit, 16, 7); S.icon("star", 960, 1070, tHit, 0.8, 1.2); S.flash(tHit, 0.35);
+      man.faceTo(tHit + 0.1, "worry");
+      man.arms[1].to(tHit + 0.6, 0.35, P(100, 44, 20, -14, 60)); man.lean(tHit + 0.5, 0, 0.3);
+      man.faceTo(tS2, "angry"); S.icon("star", man.pt(-150, -560).x, man.pt(-150, -560).y, tS2 + 0.3, 0.8, 0.8);
+      man.bounceBeat(tHit + 0.7, tR1 - 0.4);
+
+      // ---------- shot 4 · tennis racket ×10 ----------
+      tl.set(slip, { opacity: 0 }, tR1 - 0.08); tl.set(racket, { opacity: 1 }, tR1 - 0.08);
+      const RB = { rel: [112, -226], b1: 30, b2: -22, rot: 52 }, RF = { rel: [196, 40], b1: 36, b2: -12, rot: 146 };
+      man.arms[1].to(tR1 - 0.08, 0.3, RB); man.faceTo(tR1 + 0.1, "grin");
+      const SW = 10, t0sw = tR1 + 0.5, gapSw = 0.26;
+      for (let i = 0; i < SW; i++) {
+        const t = t0sw + i * gapSw;
+        man.arms[1].to(t, 0.1, RF, "power3.in"); man.lean(t, 9, 0.1);
+        S.smear(t + 0.01, i % 2 ? "M690 520 Q990 640 930 980" : "M700 600 Q1000 760 900 1020", { w: 9, dur: 0.1 });
+        man.arms[1].to(t + 0.11, 0.13, RB); man.lean(t + 0.11, -6, 0.13);
+      }
+      const tSwEnd = t0sw + SW * gapSw;
+      man.faceTo(tSwEnd - 0.5, "dizzy");
+      for (let k = 0; k < 3; k++) { const a = [[-120, -600], [110, -620], [0, -650]][k], p = man.pt(a[0], a[1]); S.icon("star", p.x, p.y, tSwEnd - 0.4 + k * 0.18, 0.8, 0.75); }
+      man.arms[1].to(tSwEnd + 0.05, 0.4, P(98, 70, 20, -14, 20)); man.lean(tSwEnd + 0.05, 0, 0.3); man.tilt(tSwEnd, 5, 0.3); man.tilt(tSwEnd + 0.5, -5, 0.5);
+      tl.set(racket, { opacity: 0 }, tM1 + 0.55);
+
+      // ---------- shot 5 · giant mallet ----------
+      man.faceTo(tM1 + 0.1, "angry"); man.tilt(tM1 + 0.1, 0, 0.1);
+      { const lines = (cx, cy, t) => S.icon("sting", cx, cy, t, 0.5, 1.0); const h = man.pt(0, -470); lines(h.x - 150, h.y - 60, tM1 + 0.3); lines(h.x + 150, h.y - 70, tM1 + 0.45); }
+      tl.set(mallet, { opacity: 1 }, tM1 + 0.58); S.pop(mallet, tM1 + 0.58, 0, 0, 0.3);
+      man.arms[1].to(tM1 + 0.58, 0.32, { abs: [78, -632], b1: 18, b2: -18, rot: 0 }); man.arms[0].to(tM1 + 0.58, 0.32, { abs: [68, -550], b1: -10, b2: 14, rot: 0 });
+      man.lean(tM1 + 0.9, -6, 0.3);
+      man.arms[1].to(tSm - 0.42, 0.24, { abs: [52, -662], b1: 18, b2: -18, rot: -14 }, "power2.inOut"); man.arms[0].to(tSm - 0.42, 0.24, { abs: [44, -580], rot: -14 }, "power2.inOut");
+      man.arms[1].to(tSm - 0.12, 0.12, { abs: [190, -592], b1: 26, b2: -14, rot: 170 }, "power3.in"); man.arms[0].to(tSm - 0.12, 0.12, { abs: [204, -514], b1: -8, b2: 10, rot: 170 }, "power3.in");
+      man.lean(tSm - 0.12, 12, 0.12);
+      S.smear(tSm - 0.1, "M610 130 Q1000 380 850 1010", { w: 22, dur: 0.1 });
+      // the bed breaks
+      S.shake(tSm, 26, 10); S.flash(tSm, 0.7); man.squash(tSm + 0.02, 0.2, 0.1);
+      tl.to(blanket, { scaleY: 0.64, scaleX: 1.07, rotation: -2, duration: 0.12, ease: "power3.out", ...O(540, 1238) }, tSm);
+      tl.to(rail, { rotation: 7, y: 18, duration: 0.15, ease: "power3.out", ...O(540, 1286) }, tSm);
+      tl.to(legL, { rotation: -26, y: 8, duration: 0.15, ease: "power3.out", ...O(167, 1280) }, tSm); tl.to(legR, { rotation: 32, y: 8, duration: 0.15, ease: "power3.out", ...O(917, 1280) }, tSm);
+      tl.to(man.root, { y: `+=${34}`, duration: 0.3, ease: "elastic.out(1,0.35)" }, tSm);
+      bits.forEach((b) => { const d1 = 0.42 * b.d + 0.1; tl.set(b.el, { opacity: 1 }, tSm); tl.set(b.pos, { x: b.x, y: b.y }, tSm);
+        tl.to(b.pos, { x: b.x + b.dx, y: b.y + b.dy, duration: d1, ease: "power2.out" }, tSm); tl.to(b.el, { rotation: b.rot, duration: d1, ease: "power2.out", ...O(0, 0) }, tSm);
+        tl.to(b.pos, { x: b.x + b.dx * 1.2, y: b.y + b.dy + 620, duration: 0.7, ease: "power2.in" }, tSm + d1); tl.to(b.el, { rotation: b.rot * 1.6, duration: 0.7, ease: "power2.in", ...O(0, 0) }, tSm + d1); tl.set(b.el, { opacity: 0 }, tSm + 1.35); });
+      man.faceTo(tSm + 0.02, "shock"); man.faceTo(tSm + 0.5, "dizzy"); man.tilt(tSm + 0.5, -6, 0.3); man.tilt(tSm + 1.1, 6, 0.4);
+      { const p = man.pt(0, -640); S.icon("star", p.x - 130, p.y + 20, tSm + 0.55, 0.9, 0.8); S.icon("star", p.x + 130, p.y + 10, tSm + 0.7, 0.9, 0.7); }
+
+      // ---------- shot 6 · it lands on his nose ----------
+      tl.set(mallet, { opacity: 0 }, tL1); tl.set(bits.map((b) => b.el), { opacity: 0 }, tL1);
+      man.arms[1].to(tL1, 0.01, S.POSES.hold); man.arms[0].to(tL1, 0.01, S.mirror(S.POSES.hold)); man.lean(tL1, 0, 0.01); man.tilt(tL1, 0, 0.01);
+      man.faceTo(tL1, "sigh"); man.faceTo(tLand + 0.0, "cross"); man.faceTo(tSigh - 0.15, "sigh");
+      man.tilt(tSigh, 5, 0.6);
+      { const p = man.pt(0, -470); S.icon("sweat", p.x + 128, p.y + 40 + 34, tLand + 0.5, 1.0, 0.8); }
+      man.bounceBeat(tL1 + 0.1, tP1 - 0.2, 0.5, 0.02);
+
+      // ---------- shot 7 · a pillow for the mosquito ----------
+      man.faceTo(tP1 + 0.2, "tender"); man.tilt(tP1, 0, 0.1);
+      man.arms[1].to(tP1 + 0.12, 0.3, P(50, -150, 18, -14, 0));                       // pulls it out of the cap
+      man.arms[1].to(tP1 + 0.55, 0.4, P(204, 40, 20, -10, 20), "power2.inOut");
+      tl.set(tiny, { opacity: 1 }, tP1 + 0.95); S.pop(tiny, tP1 + 0.95, 0, 0, 0.3);
+      man.arms[1].to(tP1 + 1.0, 0.4, P(90, 80, 20, -14));
+      man.faceTo(tP2 - 0.05, "tender"); man.say("p2", { rest: "smile" });
+      man.faceTo(tEnd - 0.05, "sleep"); man.arms[1].to(tEnd + 0.1, 0.3, S.POSES.rest);
+      man.bounceBeat(tP1 + 1.5, tEnd + 0.3, 0.5, 0.02);
+      man.take(tEnd + 0.75, "shock");                                                // the mosquito says thanks
+      S.icon("bang", 540, 520, tEnd + 0.85, 0.8, 1.3);
+
+      // ---------- the mosquito ----------
+      // waypoints must be in time order; a voice change moves every key time, so spread busy moves BETWEEN two key times (mix) instead of fixed offsets
+      const F = [[0, 1400, 300, 0]], go = (t, x, y, r = 0) => F.push([t, x, y, r]), hold = (t, r = 0) => { const L = F[F.length - 1]; F.push([t, L[1], L[2], r]); };
+      const mix = (a, b, k) => a + (b - a) * k;
+      // enter from the right, buzz round the head, whine at the ear
+      { const a = tW1 + 0.35, b = tEar - 0.2;
+        go(tW1 - 0.55, 1380, 540); go(a, 930, 650, -8); go(mix(a, b, 0.25), 690, 560, 10); go(mix(a, b, 0.5), 790, 700, -8); go(mix(a, b, 0.75), 640, 650, 8); go(b, 770, 705, -4); hold(tEar + 0.08); }
+      go(tEar + 0.5, 930, 410, 14); go(tW2 - 0.1, 930, 470, 8); go(tW2 + 0.25, 800, 690, 0); hold(tS1 + 0.3);
+      // the slipper misses
+      { const a = tS1 + 0.3, b = tHit - 0.16; go(mix(a, b, 0.4), 780, 660, -5); go(mix(a, b, 0.8), 800, 730, 6); hold(b, 4); } go(tHit + 0.04, 890, 500, 14); go(tHit + 0.5, 740, 560, -8); go(tS2 + 0.4, 650, 520, -10); go(tS2 + 1.0, 820, 600, 8); hold(tR1 - 0.1);
+      // racket ×10: it moves a little after every swing
+      const C = [[860, 720], [640, 520], [900, 830], [470, 600], [830, 500], [600, 780], [880, 640], [450, 520], [760, 840], [620, 600]];
+      go(tR1 + 0.3, 800, 660, 0);
+      for (let i = 0; i < SW; i++) { const t = t0sw + i * gapSw; go(t + 0.04, C[i][0], C[i][1], (i % 2 ? -1 : 1) * 12); }
+      go(tSwEnd + 0.4, 840, 640, 0); go(tR2 + 1.6, 860, 560, 6); go(tM1 + 0.2, 800, 880, 0); hold(tSm - 0.2);
+      go(tSm + 0.02, 570, 500, -10); go(tSm + 0.7, 700, 520, 6); go(tL1 - 0.05, 700, 520); go(tL1 - 0.04, 790, 300, 0);              // (teleport under the iris)
+      // lands on the nose
+      go(tL1 + 0.5, 820, 560, 8); go(tL1 + 0.95, 650, 640, -10); go(tLand - 0.02, 560, 752, -4); go(tLand + 0.14, 540, 790, 0); hold(tP1 - 0.05);
+      go(tP1 - 0.04, 900, 480, 0);                                                                                                   // (teleport under the iris)
+      go(tP1 + 0.9, 880, 520, 6); go(tP1 + 1.45, 770, 880, -6); go(tP1 + 1.6, 764, 912, 0); hold(tEnd + 0.18);
+      go(tEnd + 0.42, 780, 630, 12); go(tEnd + 0.62, 668, 676, 0); hold(TOT);
+      bug.fly(F, "sine.inOut");
+      bug.flip(0, -1); bug.buzz(tW1 - 0.6, tL1 - 0.2); bug.buzz(tL1 + 0.0, tLand - 0.0); bug.buzz(tP1 - 0.1, tP1 + 1.55); bug.buzz(tEnd + 0.15, tEnd + 0.7);
+      bug.scale(tL1, 0.5); bug.scale(tP1, 1);
+      bug.faceTo(0, "pleased"); bug.faceTo(tW2 + 0.1, "smug"); bug.proboscis(tW2 + 0.1, 0.2, "out"); bug.faceTo(tHit - 0.1, "worry"); bug.faceTo(tS2, "smug");
+      bug.faceTo(tR1 + 0.3, "grin"); bug.faceTo(tR2, "smug"); bug.faceTo(tM1, "smug"); bug.faceTo(tSm, "worry"); bug.faceTo(tSm + 0.7, "smug");
+      bug.faceTo(tLand, "pleased");
+      bug.flip(tL1 + 0.5, 1); bug.flip(tP1 + 1.45, 1); bug.flip(tP1 + 0.1, -1);
+      // flips follow the side of the man it is on during the racket fight
+      for (let i = 0; i < SW; i++) bug.flip(t0sw + i * gapSw + 0.05, C[i][0] > 540 ? -1 : 1);
+      bug.flip(tSwEnd + 0.4, -1); bug.flip(tL1 + 0.02, -1);
+      bug.faceTo(tP1 + 1.6, "happy"); S.icon("zzz", 830, 800, tP1 + 2.0, 1.2, 0.7); S.icon("zzz", 830, 800, tP1 + 3.3, 1.2, 0.7);
+      bug.flip(tEnd + 0.3, -1); bug.faceTo(tEnd + 0.15, "smug"); bug.proboscis(tEnd + 0.1, 0.1, "out"); bug.proboscis(tEnd + 0.5, 0.15, "down");
+
+      // ---------- iris out on the nose ----------
+      S.iris(TOT - 0.9, 548, 780, 0.8, "close");
+
+      window.SUB_GLUE = ["ตัวเดียว", "รองเท้าแตะ", "ไม้เทนนิส", "ค้อนยักษ์", "ใบจิ๋ว"];   // words the subtitle must never break across rows
+      M.subtitles();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:71f0edee535c -->

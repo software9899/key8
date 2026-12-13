@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-pixelworld",
+  "var": "PW",
+  "driver": "pw",
+  "prefix": "PW",
+  "images": false,
+  "imageWhy": "the pixel look is drawn from code"
+}

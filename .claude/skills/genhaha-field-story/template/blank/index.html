@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- Field-story blank skeleton (2 shots) - write your own clip. The picture is DATA: scene.js (window.FS_SCENE) + captions.js (the script). One <section data-shot> per shot id (`field-story voice` retimes them to the voice).
+     Never edit engine/*. Vertical 9:16 only (references/field-story-craft.md). -->
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="engine/motion.js"></script>
+    <script src="engine/fs-lib.js"></script>
+    <script src="engine/fs-world.js"></script>
+    <script src="engine/fs-chars.js"></script>
+    <script src="engine/fs-props.js"></script>
+    <script src="engine/fs-ui.js"></script>
+    <script src="scene.js"></script>
+    <script src="engine/fs-kit.js"></script>
+    <script src="engine/fs-validate.js"></script>
+    <link rel="stylesheet" href="look.css" />
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="8" data-track-index="0"></div>
+      <section id="sc-a1" class="clip" data-shot="a1" data-start="0" data-duration="4" data-track-index="1"></section>
+      <section id="sc-a2" class="clip" data-shot="a2" data-start="3.7" data-duration="4" data-track-index="2"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="8" data-track-index="20" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="8" data-track-index="21"></div>
+      <div id="chrome" class="clip" data-start="0" data-duration="8" data-track-index="22"></div>
+    </div>
+    <script>
+      // ---- engine (do not edit): validate the data, build the canvas film, or show a red error card ----
+      (function () {
+        const tl = gsap.timeline({ paused: true }), M = Motion(tl);
+        const V = (window.__FST_VALIDATION = { errors: [], warnings: [] });
+        const total = +document.querySelector("#root").dataset.duration;
+        const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const line = (p) => (typeof p === "string" ? p : p.path + ": " + p.msg + (p.fix ? " (fix: " + p.fix + ")" : ""));
+        const showProblems = (list) => {
+          V.errors.push(...list.map(line));
+          const d = document.createElement("div"); d.id = "fserr";
+          d.innerHTML = "<b>SCENE data error (" + list.length + ")</b>" + list.slice(0, 4).map((p) => "<p>" + esc(line(p).slice(0, 520)) + "</p>").join("");
+          document.querySelector("#chrome").appendChild(d);
+          tl.to({}, { duration: total }, 0);
+          console.error("field-story: " + V.errors.join("\n"));
+        };
+        try {
+          if (!window.FS_SCENE) throw Object.assign(new Error("no scene"), { problems: ["scene.js must be ONE statement: window.FS_SCENE = { light, env, hud, shots: [...] };"] });
+          const caps = window.CAPTIONS || [], shotIds = [...document.querySelectorAll("section[data-shot]")].map((s) => s.dataset.shot);
+          const all = window.FSV.validate(window.FS_SCENE, caps, shotIds);
+          V.warnings.push(...all.filter((p) => p.level === "warn").map(line));
+          const errs = all.filter((p) => p.level === "error");
+          if (errs.length) throw Object.assign(new Error("invalid scene"), { problems: errs });
+          FS.build(tl, window.FS_SCENE, M);
+        } catch (e) { showProblems(e.problems || ["engine error: " + (e && e.message ? e.message : e)]); }
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+        window.__FST_READY = true;
+      })();
+    </script>
+  </body>
+</html>
+<!-- genhaha:35fbd1a5dda6 -->

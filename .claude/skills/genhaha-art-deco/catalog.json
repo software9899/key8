@@ -1,0 +1,11 @@
+{
+  "name": "อาร์ตเดโค โปสเตอร์ปี 1930 ที่ขยับได้ (Art deco)",
+  "name_en": "Art deco — a 1930s poster that moves (free)",
+  "summary": "ทำคลิปแนวตั้ง 9:16 สไตล์อาร์ตเดโค เส้นทองบนพื้นดำ ป้ายไฟหลอด นาฬิกา ตึกที่โผล่ขึ้นทีละหลัง เลือกสีได้ 4 ชุด ฉาก 8 แบบ ชิ้นส่วน 30 แบบ กล้อง 6 แบบ ซับคาราโอเกะ เสียงพากย์ไทยฟรี (edge-tts) ฟรีสำหรับทุกคนบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make vertical 9:16 art deco clips: gold keylines on black, tube-light signs, a ticking clock, towers that build themselves. 4 palettes, 8 scene layouts, 30 props, 6 camera moves, karaoke subtitles and a free edge-tts voice. Free for everyone on your computer, no API key",
+  "kind": "skill",
+  "style": "art-deco",
+  "access": "free",
+  "mode": "local",
+  "sort": 88
+}

@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-cinematic-wall",
+  "var": "CI",
+  "driver": "cinematic-wall",
+  "prefix": "CI",
+  "images": false,
+  "imageWhy": "the picture is drawn from code on a 2D canvas over real archive or user photos (no image provider)"
+}

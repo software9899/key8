@@ -1,0 +1,29 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>หมวดช่อง · ก้างวิดีโอ</title><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/channels.css"><link rel="stylesheet" href="/workspace-ui.css"><link rel="stylesheet" href="/skills.css"><link rel="stylesheet" href="/category.css?v=social-report-1"></head><body class="workspace-ui"><main class="channel-page channel-workspace category-page">
+<header class="cat-bar">
+ <div class="cat-bar-title"><span class="cat-bar-logo" aria-hidden="true">▦</span><span id="barTitle">หมวด</span></div>
+ <nav class="cat-bar-tabs" role="tablist" aria-label="แสดงช่อง">
+  <button type="button" role="tab" data-tab="all" aria-selected="true">ทั้งหมด</button>
+  <button type="button" role="tab" data-tab="mine" aria-selected="false">ช่องของฉัน <span class="cnt" id="cntMine"></span></button>
+  <button type="button" role="tab" data-tab="connected" aria-selected="false">เชื่อมแล้ว <span class="cnt" id="cntConn"></span></button>
+ </nav>
+ <div class="cat-bar-actions">
+  <label class="cat-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="chSearch" placeholder="ค้นหาช่อง" aria-label="ค้นหาช่อง" autocomplete="off"></label>
+  <button type="button" class="btn small cat-bar-add" data-make="">+ ช่องใหม่</button>
+ </div>
+</header>
+
+<aside class="channel-selector channel-sidebar cat-side" aria-label="ช่องในหมวดนี้">
+ <div class="channel-selector-heading"><h2 id="sideTitle">ช่องในหมวด</h2></div>
+ <p class="cat-side-label" id="mineLabel" hidden>ช่องของฉัน</p>
+ <ul class="cat-list" id="mineList"></ul>
+ <p class="small" id="sideEmpty" hidden>ไม่พบช่องที่ตรงกับตัวกรอง</p>
+</aside>
+
+<section class="channel-detail" aria-label="รายละเอียด">
+ <div id="detail"><p>กำลังโหลด…</p></div>
+
+</section>
+
+<dialog id="clipDialog" class="channel-dialog"><button type="button" id="closeClip">ปิด</button><h2 id="clipTitle"></h2><video id="clipPlayer" controls playsinline preload="metadata"></video><p><a id="clipPage" target="_blank" rel="noopener">หน้าดู / ดาวน์โหลด</a></p></dialog>
+
+<script type="module" src="/category.js?v=social-report-1"></script></main></body></html>

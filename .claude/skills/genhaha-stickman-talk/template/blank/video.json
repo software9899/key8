@@ -1,0 +1,28 @@
+{
+  "name": "{{SLUG}}",
+  "title": "{{TITLE}}",
+  "series": { "name": "สติ๊กแมนคุยกัน" },
+  "created": "{{DATE}}",
+  "voice": {
+    "provider": "edge",
+    "language": "{{LANG}}",
+    "voice": "{{VOICE}}",
+    "english": "en-US-AriaNeural",
+    "rate": {{RATE}},
+    "edge_rate": "+0%",
+    "edge_pitch": "+0Hz"
+  },
+  "speakers": {
+    "kid": { "name": "เด็ก", "voice": "{{VOICE2}}" },
+    "prof": { "name": "ลุง", "voice": "{{VOICE}}" }
+  },
+  "gap_phrase": 0.2,
+  "gap_shot": 0.35,
+  "gap_turn": 0.3,
+  "tail": 1.8,
+  "sfx": { "scene_cut": null },
+  "music": { "mood": "playful", "level": 0.08 },
+  "cover": { "at": 1.0, "top": 1236, "size": "78,78", "title": "{{TITLE_COVER}}", "seconds": 0.1 },
+  "sources": [],
+  "ai_disclosure": "เสียงพากย์สร้างด้วย AI"
+}

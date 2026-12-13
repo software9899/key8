@@ -1,0 +1,10 @@
+/* Illustrated scenes, independent of the stickman renderer. Captions are plain, not karaoke. */
+window.IllustrationKit={async make(canvas,data){
+ const ctx=canvas.getContext('2d'),images=await Promise.all(data.script.shots.map(s=>new Promise(resolve=>{if(!s.art)return resolve(null);const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.art);}))); 
+ function wrap(text,width){const lines=[];let line='';for(const {segment:char} of new Intl.Segmenter('th',{granularity:'grapheme'}).segment(String(text||''))){if(char==='\n'||ctx.measureText(line+char).width>width){lines.push(line);line=char==='\n'?'':char;}else line+=char;}if(line)lines.push(line);return lines;}
+ return function draw(t){const W=1080,H=1920,shots=data.script.shots;let i=shots.findIndex(s=>t>=s.start&&t<s.end);if(i<0)i=t<shots[0].start?0:shots.length-1;const s=shots[i],progress=Math.max(0,Math.min(1,(t-s.start)/Math.max(.1,s.end-s.start))),img=images[i];ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#17243a';ctx.fillRect(0,0,W,H);
+ if(img){const scale=Math.max(W/img.width,H/img.height)*(1+.05*progress),w=img.width*scale,h=img.height*scale;ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);}else{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,['#24395c','#36564b','#4e385a'][i%3]);g.addColorStop(1,'#101827');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+ const shade=ctx.createLinearGradient(0,1100,0,H);shade.addColorStop(0,'transparent');shade.addColorStop(1,'rgba(0,0,0,.85)');ctx.fillStyle=shade;ctx.fillRect(0,1100,W,820);
+ if(data.captions!==false){const line=(data.timeline||[]).find(l=>t>=l.start&&t<l.end);const text=line?.text||(data.scene_timing?s.lines[0]:'');ctx.font='500 56px Mitr';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';const lines=wrap(text,900).slice(0,4);lines.forEach((l,n)=>ctx.fillText(l,W/2,1530+n*80));}
+ ctx.fillStyle='rgba(255,255,255,.45)';ctx.fillRect(70,1840,940,4);ctx.fillStyle='#fff';ctx.fillRect(70,1840,940*Math.min(1,t/data.total),4);
+ };}};

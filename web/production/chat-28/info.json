@@ -1,0 +1,22 @@
+{
+  "id": "chat-28",
+  "type": "chat",
+  "group_index": 0,
+  "title": "แผนที่กลับหัว · คุยกับเพื่อน",
+  "duration_s": 12.095442,
+  "video": "/production/chat-28/video.mp4",
+  "poster": "/production/chat-28/poster.jpg",
+  "captions": "/production/chat-28/captions.srt",
+  "script": "/production/chat-28/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "4668fbf6ffb278ed43f0c29b140fe3a1c492bc33c1e5349b0ab3b65fd8de03fd",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

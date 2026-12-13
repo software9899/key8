@@ -1,0 +1,22 @@
+{
+  "id": "illustration-23",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "รูปที่ถ่ายไม่ทัน · มุมเล็กของวัน",
+  "duration_s": 11.102041,
+  "video": "/production/illustration-23/video.mp4",
+  "poster": "/production/illustration-23/poster.jpg",
+  "captions": "/production/illustration-23/captions.srt",
+  "script": "/production/illustration-23/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "baef244dee9649fa58c93d361cfed8420526a0325a93e3be7f0ad5b519e2f65d",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "kids-28",
+  "type": "kids",
+  "group_index": 0,
+  "title": "นกเจอของหล่น",
+  "duration_s": 10.305989,
+  "video": "/production/kids-28/video.mp4",
+  "poster": "/production/kids-28/poster.jpg",
+  "captions": "/production/kids-28/captions.srt",
+  "script": "/production/kids-28/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "3839b46e5e54b790bdadbac0209baba9b41de1a0d83ea5b3c4a734a2ce9312cd",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

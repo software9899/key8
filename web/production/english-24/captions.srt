@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,188
+Would you like to join us?
+
+2
+00:00:04,188 --> 00:00:08,827
+We're going to the park.
+
+3
+00:00:08,827 --> 00:00:11,847
+That sounds great.

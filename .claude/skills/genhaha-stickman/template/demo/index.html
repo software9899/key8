@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="motion.js"></script>
+    <script src="stickman-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <link rel="stylesheet" href="stickman.css" />
+  </head>
+  <body class="theme-stick">
+    <!-- data-start / data-duration are rewritten by `stickman voice` (one <section data-shot="id"> per shot in captions.js) -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="40" data-track-index="0"></div>
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg" font-family="Kanit, sans-serif"></svg>
+      <div id="chips"></div>
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="5" data-track-index="1"></section>
+      <section id="sc-why" class="clip" data-shot="why" data-start="4.7" data-duration="3" data-track-index="2"></section>
+      <section id="sc-bored" class="clip" data-shot="bored" data-start="8.4" data-duration="6" data-track-index="1"></section>
+      <section id="sc-fresh" class="clip" data-shot="fresh" data-start="14.5" data-duration="4" data-track-index="2"></section>
+      <section id="sc-sweet" class="clip" data-shot="sweet" data-start="18.5" data-duration="4.5" data-track-index="1"></section>
+      <section id="sc-buffet" class="clip" data-shot="buffet" data-start="23" data-duration="5" data-track-index="2"></section>
+      <section id="sc-tip" class="clip" data-shot="tip" data-start="28" data-duration="5" data-track-index="1"></section>
+      <section id="sc-end" class="clip" data-shot="end" data-start="33" data-duration="5" data-track-index="2"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="40" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="40" data-track-index="5"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const { $, TOTAL, at, atW } = M;
+      const K = StickKit("#svg");
+      const FL = 1410;                       // the floor line of every character (the subtitle lane starts at y 1488)
+      const CH = $("#chips");
+      // cut times = line starts (a picture may lead its first word by at most 0.12 s)
+      const cutAt = (key) => at(key) - 0.12;
+      const LIST = [[0, "hook"], [cutAt("b1"), "why"], [cutAt("c1"), "bored"], [cutAt("d1"), "fresh"], [cutAt("e1"), "sweet"], [cutAt("f1"), "buffet"], [cutAt("g1"), "tip"], [cutAt("h1"), "end"]];
+      const cut = K.cuts(LIST, TOTAL), upd = {};
+      const hideOf = (id) => { const i = LIST.findIndex((l) => l[1] === id); return (LIST[i + 1] ? LIST[i + 1][0] : TOTAL) - 0.2; };
+      // define a character ONCE and reuse the same spec in every scene (see references/cast.md)
+      const HERO = { base: "hero" };
+      const chips = (o, ats, hide) => K.chip(CH, o).show(tl, ats, hide);
+
+      // 1 · hook (cream): full and happy, then the dessert shows up
+      { const S = K.scene("hook", { bg: "cream" }), m = K.man(S.pop, HERO), rice = K.prop(S.pop, "pan", { x: 740, y: 940, s: 1.3 }), sweet = K.prop(S.pop, "gift", { x: 880, y: 800, s: 1.0 });
+        const t1 = atW("a1", "อิ่ม"), t2 = atW("a2", "กินได้อีก");
+        chips({ lines: ["กินจน [อิ่มแน่น]", "ขนม → [กินได้อีก]"] }, [t1 - 0.2, at("a2") + 0.05], hideOf("hook"));
+        upd.hook = (t) => { m.at(330, FL, 1.05).face(t < t2 - 0.3 ? "happy" : "surprised").pose(t < t2 - 0.3 ? "cheeks" : "point", t); rice.pop(t, t1 - 0.1); sweet.pop(t, t2 - 0.5); }; }
+
+      // 2 · why (sky): "not because you are greedy"
+      { const S = K.scene("why", { bg: "sky" }), m = K.man(S.pop, HERO), q = K.prop(S.pop, "question", { x: 700, y: 800, s: 1.1 });
+        const t1 = atW("b1", "ตะกละ");
+        chips({ lines: ["ไม่ใช่ [ตะกละ]"] }, [at("b1") + 0.1], hideOf("why"));
+        upd.why = (t) => { m.at(540, FL, 1.05).face(t < t1 ? "worried" : "happy").pose(t < t1 ? "shrug" : "wave", t); q.pop(t, at("b1") + 0.1, { out: t1 }); }; }
+
+      // 3 · bored (split): craving for the same taste goes down (illustrative bars, no numbers)
+      { const S = K.scene("bored", { bg: "split" }), m = K.man(S.pop, HERO), bars = K.bars(S.pop, { x: 640, y: 1190, w: 110, h: 440, values: [1, 0.74, 0.5, 0.26], colors: ["#e4a72b", "#e4a72b", "#e4a72b", "#e4a72b"], gap: 30 });
+        const tRep = atW("c1", "ซ้ำๆ"), tDown = atW("c1", "ลดลง");
+        chips({ lines: ["เบื่อ [รสเดิม]", "อยาก [ลดลง]"] }, [atW("c1", "เบื่อ") - 0.1, tRep - 0.3], hideOf("bored"));
+        upd.bored = (t) => { m.at(250, FL, 1.05).face(t < tRep ? "neutral" : "tired").pose(t < tRep ? "stand" : "shrug", t); bars.grow(t, at("c1") + 0.6, 0.6, (tDown - tRep) / 3); }; }
+
+      // 4 · fresh (cream): a new taste brings the craving back
+      { const S = K.scene("fresh", { bg: "cream" }), m = K.man(S.pop, HERO), bars = K.bars(S.pop, { x: 640, y: 1190, w: 110, h: 440, values: [0.26, 0.26, 1], colors: ["#e4a72b", "#e4a72b", "#d9202b"], gap: 40 }), h = K.prop(S.pop, "heart", { x: 640, y: 700, s: 0.9 });
+        const tNew = atW("d1", "รสใหม่");
+        chips({ lines: ["[รสใหม่] → อยากอีก"] }, [tNew - 0.1], hideOf("fresh"));
+        upd.fresh = (t) => { m.at(250, FL, 1.05).face(t < tNew ? "neutral" : "surprised").pose(t < tNew ? "stand" : "point", t); bars.grow(t, at("d1") - 0.12, 0.35, Math.max(0.2, (tNew - at("d1")) / 2)); h.pop(t, atW("d1", "กลับมา") - 0.1); }; }
+
+      // 5 · sweet (sky): dessert = a new taste at the right moment
+      { const S = K.scene("sweet", { bg: "sky" }), m = K.man(S.pop, HERO), g = K.prop(S.pop, "gift", { x: 760, y: 880, s: 1.5 }), b = K.prop(S.pop, "bulb", { x: 420, y: 740, s: 0.9 });
+        const t1 = atW("e1", "รสใหม่"), t2 = atW("e1", "น่ากิน");
+        chips({ lines: ["ขนม = [รสใหม่]"] }, [t1 - 0.3], hideOf("sweet"));
+        upd.sweet = (t) => { m.at(330, FL, 1.05).face(t < t2 ? "neutral" : "happy").pose(t < t2 ? "point" : "cheeks", t); g.pop(t, at("e1") + 0.2); b.pop(t, t1); }; }
+
+      // 6 · buffet (split): walking to a new zone
+      { const S = K.scene("buffet", { bg: "split" }), m = K.man(S.pop, HERO), sg = K.prop(S.pop, "signboard", { x: 800, y: 900, s: 0.9, label: "โซนใหม่" });
+        const tWalk = at("f1") + 0.4, tNew = atW("f1", "โซนใหม่"), x = (t) => K.lerp(220, 560, K.ease((t - tWalk) / Math.max(1, tNew - tWalk + 0.3)));
+        chips({ lines: ["[โซนใหม่] → กินต่อ"] }, [atW("f1", "เดินไป") - 0.1], hideOf("buffet"));
+        upd.buffet = (t) => { const w = t >= tWalk && t < tNew + 0.3;
+          m.at(t < tWalk ? 220 : t < tNew + 0.3 ? x(t) : 560, FL, 1.05).face(w ? "neutral" : t > tNew ? "happy" : "neutral").pose(w ? "walk" : "stand", t, w ? { R: [88, -214], Rd: -1, heldAt: [88, -214] } : {}); sg.pop(t, at("f1") + 0.1); }; }
+
+      // 7 · tip (cream): pause a minute, ask "am I really hungry?"
+      { const S = K.scene("tip", { bg: "cream" }), m = K.man(S.pop, HERO), tm = K.prop(S.pop, "timer", { x: 780, y: 880, s: 1.4 }), q = K.prop(S.pop, "question", { x: 380, y: 760, s: 0.9 });
+        const t1 = atW("g1", "หยุด"), t2 = atW("g1", "หิวจริง");
+        chips({ lines: ["[หยุด] สักนาที", "หิว [จริง] ไหม?"] }, [t1 - 0.3, atW("g1", "ถามตัวเอง") - 0.1], hideOf("tip"));
+        upd.tip = (t) => { m.at(300, FL, 1.05).face("think").pose("think", t); tm.pop(t, t1 - 0.1, { bob: 5 }); q.pop(t, t2 - 0.2); }; }
+
+      // 8 · end (night): the question to the viewer
+      { const S = K.scene("end", { bg: "night" }), m = K.man(S.pop, HERO), g = K.prop(S.pop, "gift", { x: 780, y: 900, s: 1.2 }), h = K.prop(S.pop, "heart", { x: 540, y: 760, s: 0.8 });
+        chips({ lines: ["ขนมที่ [ห้ามใจ] ไม่ไหว?"] }, [at("h1") + 0.9], hideOf("end"));
+        upd.end = (t) => { m.at(330, FL, 1.05).face("happy").pose("wave", t); g.pop(t, at("h1") + 1.6); h.pop(t, at("h1") + 2.4); }; }
+
+      StickKit.clock(tl, TOTAL, (t) => {
+        const b = cut(t), S = K.show(b.id, t);
+        K.enter(S, b.lt);
+        K.camera(S, { x: 540, y: 1050, z: 1 + 0.05 * K.ease(b.lt / Math.max(1, b.t1 - b.t0)) });
+        upd[b.id](t, b);
+      });
+      M.subtitles();
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:918e567437d5 -->

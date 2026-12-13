@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local (runs on the user's computer) | connector. access: free | paid | sub. style: the MCP style it drives, or the skill's own style name. sort: list order (podcast is 55).",
+  "name": "สติ๊กแมนสเก็ตช์ (Stick Man 2)",
+  "name_en": "Stick Man 2 — pen-doodle explainer",
+  "summary": "ทำคลิปสติ๊กแมนวาดมือบนกระดาษขาว ตัวละครหนุ่มฮู้ดแดงกับนักธุรกิจเนกไทดำ ของประกอบเรื่องเงินและนิสัย ฟรีบนเครื่องคุณ มีโหมดโปรภาพ AI ไม่บังคับ",
+  "summary_en": "Make hand-sketched whiteboard stickman explainers (red-hoodie everyman + black-tie businessman, money-habit props) free on your computer; optional Pro AI sketch pictures",
+  "kind": "skill",
+  "style": "stickman2",
+  "access": "free",
+  "mode": "local",
+  "sort": 57
+}

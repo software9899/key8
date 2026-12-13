@@ -1,0 +1,13 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db -> skills). All text Thai + English. mode: local (runs on the user's computer). access: free (the skill download is free; using the MCP style costs credits: premium style, 2 credits per clip). style: diorama-3d. sort: list order. active: 0 = the skills row is created INACTIVE (shown only after the owner activates it in the admin).",
+  "name": "ฉากจำลอง 3 มิติตัวจิ๋ว คนมีข้อต่อ เดิน วิ่ง กระโดดลงสระ พิมพ์เป็นพิกเซล (Diorama 3D)",
+  "name_en": "Toy-scale 3D diorama: jointed toy people on a slab, printed as pixels with ink lines (free)",
+  "summary": "ทำคลิปแนวตั้ง 9:16 เล่าเรื่องสั้นสนุกในฉากจำลอง 3 มิติตัวจิ๋วบนแผ่นพื้น มุมสามส่วนสี่ คนตัวจิ๋วมีข้อต่อจริง เดิน วิ่ง กระโดดลงสระแล้วน้ำกระเด็น ฉาก 3 แบบ (สระหมู่บ้าน หัวมุมถนน ตลาดกลางคืน) พาเลตต์ 4 ชุด แสง 5 แบบ ท่า 28 ท่า พร็อพ 38 ชิ้น กล้อง 8 แบบ ภาพถูกพิมพ์เป็นพิกเซล 64 สีพร้อมเส้นหมึก หรือเป็นการ์ตูนเส้นเนียน ซับไทยคมชัด เสียงตูมกับเสียงประกอบและเพลงสังเคราะห์เอง เสียงพากย์ไทยฟรี (edge-tts) ฟรีสำหรับทุกคนบนเครื่องคุณ ไม่ต้องมี API key เร็วที่สุดบนเครื่องที่มี GPU",
+  "summary_en": "Make vertical 9:16 clips that tell a short funny story inside a toy-scale 3D diorama: a small slab seen from a three-quarter angle, toy people with real joints that walk, run and jump into the pool with a splash. 3 sets (village pool, street corner, night market), 4 palettes, 5 light moods, 28 poses, 38 props, 8 camera presets. The picture is printed as 64-colour pixels with ink lines, or kept as smooth toon. Crisp Thai subtitles, synthesized splash sounds and music, a free edge-tts voice. The skill is free for everyone on your computer, no API key; fastest on a machine with a GPU",
+  "kind": "skill",
+  "style": "diorama-3d",
+  "access": "free",
+  "mode": "local",
+  "active": 0,
+  "sort": 95
+}

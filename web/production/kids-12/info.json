@@ -1,0 +1,22 @@
+{
+  "id": "kids-12",
+  "type": "kids",
+  "group_index": 0,
+  "title": "ใบไม้สามสี",
+  "duration_s": 11.281837,
+  "video": "/production/kids-12/video.mp4",
+  "poster": "/production/kids-12/poster.jpg",
+  "captions": "/production/kids-12/captions.srt",
+  "script": "/production/kids-12/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "6f196fff9f8ce35fa746dfea6cf7c30da92e7834ab7fece6375062a45580e898",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

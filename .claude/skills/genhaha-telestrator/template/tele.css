@@ -1,0 +1,17 @@
+/* tele.css — Telestrator look (load AFTER look.css). Dark top-down floor, neon marks (drawn by tele-kit.js in svg), broadcast chrome.
+   The subtitle sits between the scene and the scrubber: from y 1228 (--sub-top) to at most y 1460 (2 rows); the scrubber is at y 1470. */
+body.theme-tele { --accent: #ffe600; --sub-top: 1228px; --ink: #0b0f14; background: #1d3a42; }
+body.theme-tele #root { background: #1d3a42; }
+#stage svg { position: absolute; left: 0; top: 0; }
+
+/* subtitle: white Kanit 800 with a thick dark stroke, no plate; [accent] words yellow; kept left of x 960 (phone buttons) */
+#captions { z-index: 90; }
+.cap { left: 60px; right: 120px; }
+.cap .line { max-width: 900px; font-size: 68px; font-weight: 800; line-height: 1.2; color: #fff; -webkit-text-stroke: 14px #0b0f14; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.4); }
+.cap .hl { color: #ffe600; }
+
+/* ---------- 16:9 (1920x1080): body.wide (set by new --wide and by the kit); subtitles near the bottom, above the scrubber (y 1036) ---------- */
+body.theme-tele.wide { --sub-top: 852px; }
+.wide .cap { left: 200px; right: 200px; }
+.wide .cap .line { font-size: 60px; line-height: 1.2; max-width: 1500px; -webkit-text-stroke: 12px #0b0f14; }
+/* genhaha:825b7c875374 */

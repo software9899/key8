@@ -1,0 +1,22 @@
+{
+  "id": "english-13",
+  "type": "english",
+  "group_index": 0,
+  "title": "งานอดิเรก",
+  "duration_s": 10.168375,
+  "video": "/production/english-13/video.mp4",
+  "poster": "/production/english-13/poster.jpg",
+  "captions": "/production/english-13/captions.srt",
+  "script": "/production/english-13/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "1800dbe4f9ed0ebfcd2e56d348465d6c56ad8258da882606d2714ef4d41b877f",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

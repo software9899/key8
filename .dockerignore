@@ -1,0 +1,12 @@
+node_modules
+data
+.env
+music/*.m4a
+mac
+mms
+.claude
+
+# Local private runtime data must never enter a Docker image.
+data-local
+.env.local
+.git

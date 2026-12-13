@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local (runs on the user's computer) | connector. access: free | paid | sub. style: the MCP style it drives, or the skill's own style name. sort: list order. access \"free\" here is only the value publish-skill.mjs writes into D1 skills.access on the FIRST publish; changing it later = update that column.",
+  "name": "ภาพพิมพ์แกะไม้ ukiyo-e เดินทางข้ามทะเลและภูเขา (Ukiyo-e)",
+  "name_en": "Ukiyo-e — woodblock-print journeys over sea and mountains",
+  "summary": "ทำคลิปสั้นสไตล์ภาพพิมพ์แกะไม้ เล่าเรื่องเดินทาง ตำนาน นิทาน ฟ้าไล่สี คลื่นใหญ่ ภูเขา วัดและเจดีย์ไทย เรือหางยาว กระทง โคมลอย นักเดินทางกับพระสงฆ์ เปลี่ยนฉากด้วยบานประตูคราม ซับไม่ทับตัวละคร เสียงพากย์ไทยฟรี เพลงและเสียงประกอบสร้างจากโค้ด ฟรีบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make calm woodblock-print (ukiyo-e) journey and legend shorts: bokashi skies, great waves, mountains, Thai temples and chedi, long-tail boats, krathong, sky lanterns, a pilgrim and a monk, indigo doors between shots, subtitles kept clear of the characters, free edge-tts voice and synthesized SFX and music. Free on your computer, no API key",
+  "kind": "skill",
+  "style": "ukiyoe",
+  "access": "free",
+  "mode": "local",
+  "sort": 61
+}

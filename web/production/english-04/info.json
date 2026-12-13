@@ -1,0 +1,22 @@
+{
+  "id": "english-04",
+  "type": "english",
+  "group_index": 0,
+  "title": "ซื้อของ",
+  "duration_s": 11.499887,
+  "video": "/production/english-04/video.mp4",
+  "poster": "/production/english-04/poster.jpg",
+  "captions": "/production/english-04/captions.srt",
+  "script": "/production/english-04/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "9fbe717fda6d048b63e9b25b36cbbe5cd04706760ee43b844d7d1b0e320cc9f1",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

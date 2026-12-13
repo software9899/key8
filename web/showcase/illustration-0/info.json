@@ -1,0 +1,16 @@
+{
+  "id": "illustration-0",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "เช้าที่ค่อยเป็นค่อยไป",
+  "duration_s": 14.868164,
+  "video": "/showcase/illustration-0/video.mp4",
+  "poster": "/showcase/illustration-0/poster.jpg",
+  "captions": "/showcase/illustration-0/captions.srt",
+  "script": "/showcase/illustration-0/script.txt",
+  "playable": true,
+  "published": false,
+  "example": true,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null
+}

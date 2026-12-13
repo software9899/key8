@@ -1,0 +1,22 @@
+{
+  "id": "stickman-27",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "ประตูที่ต้องผลัก",
+  "duration_s": 11.151156,
+  "video": "/production/stickman-27/video.mp4",
+  "poster": "/production/stickman-27/poster.jpg",
+  "captions": "/production/stickman-27/captions.srt",
+  "script": "/production/stickman-27/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "dc88ebe6b00b51a37175695e6b45f3812316c63e489f681452e57995564e473f",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

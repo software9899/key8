@@ -1,0 +1,22 @@
+{
+  "id": "stickman-05",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "สายชาร์จพันกัน",
+  "duration_s": 11.697835,
+  "video": "/production/stickman-05/video.mp4",
+  "poster": "/production/stickman-05/poster.jpg",
+  "captions": "/production/stickman-05/captions.srt",
+  "script": "/production/stickman-05/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "4c9e64e6835c6c34d95714bd68bd416122ed29147ba32e826ccd3d533e3618fd",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

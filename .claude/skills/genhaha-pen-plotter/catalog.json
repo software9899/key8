@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db -> skills). All text Thai + English. mode: local (runs on the user's computer). access: free. style: pen-plotter. sort: list order.",
+  "name": "ปากกาพล็อตเตอร์ วาดภาพอธิบายทีละเส้น (Pen plotter)",
+  "name_en": "Pen plotter — a plotter draws your explainer line by line (free)",
+  "summary": "ทำคลิปอธิบายแนวตั้ง 9:16 ที่เครื่องพล็อตเตอร์วาดทุกภาพสด ๆ ทีละเส้น ลายแรเงา ตัวหนังสือไทยที่ปากกาเขียน กราฟ ไอคอน 70 แบบ เลือกได้ว่าจะให้เห็นเครื่องทั้งตัว เห็นแค่ปากกา หรือไม่เห็นเครื่อง ซับคาราโอเกะ เสียงพากย์ไทยฟรี (edge-tts) เพลงและเสียงประกอบสร้างจากโค้ด ฟรีสำหรับทุกคนบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make vertical 9:16 explainers where a pen plotter draws every picture live, line by line: hatch fills, plotted Thai text, charts, 70 icons. Show the whole machine, only the pen, or no machine. Karaoke subtitles, a free edge-tts voice, synthesized music and SFX. Free for everyone on your computer, no API key",
+  "kind": "skill",
+  "style": "pen-plotter",
+  "access": "free",
+  "mode": "local",
+  "sort": 84
+}

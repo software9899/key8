@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- {{TITLE}} — shadow-puppet (หนังตะลุง). Edit captions.js (the script) and the SCENE below; never engine/*. One <section data-shot> per shot (`voice` retimes them to the voice). -->
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="engine/motion.js"></script>
+    <script src="engine/sp-art.js"></script>
+    <script src="engine/sp-kit.js"></script>
+    <script src="engine/validate.js"></script>
+    <link rel="stylesheet" href="look.css" />
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.73" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="21.73" data-track-index="0"></div>
+      <section id="sc-intro" class="clip" data-shot="intro" data-start="0" data-duration="3.8" data-track-index="1"></section>
+      <section id="sc-giant" class="clip" data-shot="giant" data-start="3.8" data-duration="3.4" data-track-index="2"></section>
+      <section id="sc-chase" class="clip" data-shot="chase" data-start="7.2" data-duration="3.0" data-track-index="3"></section>
+      <section id="sc-trip" class="clip" data-shot="trip" data-start="10.2" data-duration="3.87" data-track-index="4"></section>
+      <section id="sc-win" class="clip" data-shot="win" data-start="14.07" data-duration="3.8" data-track-index="5"></section>
+      <section id="sc-outro" class="clip" data-shot="outro" data-start="17.87" data-duration="3.86" data-track-index="6"></section>
+      <div id="chrome" class="clip" data-start="0" data-duration="21.73" data-track-index="4"></div>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="21.73" data-track-index="20" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="21.73" data-track-index="21"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script>
+const SCENE = { end: "จบ", shots: {
+  intro: {"layers":"village","cast":[{"id":"hermit","who":"hermit","scale":1.5,"face":-1,"x":800,"anim":[[0,"hold"],["@a2:ฤๅษี","wave"]]},{"id":"clown","who":"clown","scale":1.8,"face":1,"x":[[0,-200],["@a2:ฤๅษี",420,"io"]],"anim":[[0,"walk",1.6],["@a2:ฤๅษี","scratch"]]}]},
+  giant: {"layers":"village","zoom":[1,1.12],"shake":[["@g1:โผล่","@g2.end",7]],"cast":[{"id":"clown","who":"clown","scale":1.8,"face":1,"x":270,"anim":[[0,"idle"],["@g1:ยักษ์","shiver"]]},{"id":"giant","who":"giant","scale":1.25,"face":-1,"x":[[0,1500],["@g1:ยักษ์",1150],["@g2",880,"out"],["@g2.end",840,"io"]],"anim":[[0,"walk",1.4],["@g2","roar"]]}],"fx":[{"k":"bang","at":"clown","dx":20,"dy":-330,"t0":"@g1:ยักษ์","t1":"end"}]},
+  chase: {"layers":"road","cam":{"follow":"clown","off":-380},"shake":[[0,"end",4]],"cast":[{"id":"giant","who":"giant","scale":1.25,"face":1,"x":{"from":150,"vel":505},"anim":[[0,"walk",2.4]]},{"id":"clown","who":"clown","scale":1.8,"face":1,"x":{"from":380,"vel":520},"anim":[[0,"run",3.2]]}]},
+  trip: {"layers":"yard","shake":[["@t2:สะดุด+0.55","@t2:สะดุด+1.15",10]],"cast":[{"id":"giant","who":"giant","scale":1.1,"face":1,"x":[[0,-1000],["@t2:สะดุด",130],["@t2:สะดุด+0.6",150,"out"]],"y":[["@t2:สะดุด",0],["@t2:สะดุด+0.55",-140,"in"]],"rot":[["@t2:สะดุด",0],["@t2:สะดุด+0.55",92,"in"]],"anim":[[0,"walk",2.4],["@t2:สะดุด","fall"],["@t2:สะดุด+0.6","lie"]]},{"id":"clown","who":"clown","scale":1.8,"face":1,"x":[[0,-700],["@t2:สะดุด-0.55",200],["@t2:สะดุด+0.6",800],["@t2:สะดุด+1.4",1160]],"y":[["@t2:สะดุด-0.85",0],["@t2:สะดุด-0.55",-250,"out"],["@t2:สะดุด-0.2",0,"in"]],"anim":[[0,"run",3.2]]}],"fx":[{"k":"rope","x":60,"x2":330,"y":-34},{"k":"dust","x":190,"t0":"@t2:สะดุด+0.5","dur":1},{"k":"dust","x":110,"t0":"@t2:สะดุด+0.65","dur":0.9}]},
+  win: {"layers":"yard","zoom":[1.06,1],"cast":[{"id":"giant","who":"giant","scale":1.1,"face":1,"x":100,"y":-140,"rot":90,"anim":"lie"},{"id":"monkey","who":"monkey","scale":1.9,"face":-1,"x":930,"anim":[[0,"idle"],["@w2:ลิง","clap"]]},{"id":"clown","who":"clown","scale":1.8,"face":1,"x":[[0,430],[2.4,580,"io"],[4.8,450,"io"]],"y":-245,"anim":[[0,"dance",2]]}],"fx":[{"k":"stars","at":"giant","dx":30,"dy":-600,"oy":-300}]},
+  outro: {"layers":"river","zoom":[1,1.08],"cast":[{"id":"hero","who":"hero","scale":1.5,"face":1,"x":250,"anim":[[0,"hold"],["@o2","slash"]]},{"id":"hermit","who":"hermit","scale":1.45,"face":-1,"x":830,"anim":[[0,"hold"],["@o1:หัวเราะ","wave"]]},{"id":"clown","who":"clown","scale":1.8,"face":1,"x":540,"anim":[[0,"idle"],["@o1:หัวเราะ","laugh"]]}]}
+} };
+    </script>
+    <script>
+      (function () {
+        const total = +document.querySelector("#root").dataset.duration, V = (window.__SP_VALIDATION = { errors: [], warnings: [] });
+        const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const showProblems = (list) => {
+          V.errors.push(...list);
+          const d = document.createElement("div"); d.id = "sperr";
+          d.innerHTML = `<b>SCENE data error (${list.length})</b>` + list.slice(0, 4).map((p) => `<p>${esc(p.length > 520 ? p.slice(0, 520) + " …" : p)}</p>`).join("");
+          document.querySelector("#chrome").appendChild(d); tl.to({}, { duration: total }, 0);
+        };
+        try {
+          if (typeof SCENE === "undefined") throw Object.assign(new Error("no SCENE"), { problems: ["index.html must define exactly one statement: const SCENE = { shots: { <shotId>: {…} } };"] });
+          const caps = window.CAPTIONS || [], shotIds = [...document.querySelectorAll("section[data-shot]")].map((s) => s.dataset.shot);
+          const problems = window.SPV.validate(SCENE, { keys: caps.map((c) => c.key), texts: Object.fromEntries(caps.map((c) => [c.key, c.text])), shotIds });
+          if (problems.length) throw Object.assign(new Error("invalid SCENE"), { problems });
+          window.SP.build(tl, SCENE, M);
+        } catch (e) { showProblems(e.problems || ["engine error: " + (e && e.message ? e.message : e)]); }
+        try { M.subtitles({ avTop: null }); } catch (e) { console.error(e); }
+        tl.seek(0);
+        window.__SP_READY = true;
+      })();
+    </script>
+  </body>
+</html>
+<!-- genhaha:e7c3f6f7c9d4 -->

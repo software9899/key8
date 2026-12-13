@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เข้าสู่ระบบ · ก้างวิดีโอ</title>
+<link rel="stylesheet" href="/site.css">
+<style>
+main{max-width:440px;margin:4vh auto 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.tabs button{font:500 1rem Mitr,sans-serif;border:0;background:var(--sheet);color:var(--ink);padding:10px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--sheet)}
+.google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:4px}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.9rem;margin:18px 0 4px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+form .btn{width:100%;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="brand" href="/">ก้างวิดีโอ</a></div>
+  <main class="card">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tLogin" aria-selected="true" aria-controls="form">เข้าสู่ระบบ</button>
+      <button type="button" role="tab" id="tSignup" aria-selected="false" aria-controls="form">สมัครสมาชิก</button>
+    </div>
+    <a class="btn ghost google" id="googleBtn" href="/auth/google" hidden>
+      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.8-6A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6C6.6 42.6 14.6 48 24 48z"/></svg>
+      เข้าสู่ระบบด้วย Google</a>
+    <div class="or" id="orLine" hidden>หรือใช้อีเมล</div>
+    <form id="form" novalidate>
+      <div id="nameRow" hidden><label for="name">ชื่อที่ใช้แสดง</label><input type="text" id="name" autocomplete="name" maxlength="80"></div>
+      <label for="email">อีเมล</label><input type="email" id="email" autocomplete="email" required>
+      <label for="pw">รหัสผ่าน</label><input type="password" id="pw" autocomplete="current-password" required minlength="8">
+      <p class="small" id="pwHint" hidden>อย่างน้อย 8 ตัวอักษร</p>
+      <button class="btn" type="submit" id="submitBtn">เข้าสู่ระบบ</button>
+      <p id="status" class="status" role="status"></p>
+    </form>
+    <p class="small">สมัครแล้วได้เครดิตฟรีทุกวัน งานและวิดีโอที่ทำจะเก็บไว้ในหน้า "ประวัติการสร้าง"</p>
+  </main>
+</div>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const next = /^\/[a-z]/i.test(qs.get("next") || "") ? qs.get("next") : "/my";
+let mode = qs.get("mode") === "signup" ? "signup" : "login";
+const say = (msg, cls) => { $("status").textContent = msg; $("status").className = "status" + (cls ? " " + cls : ""); };
+if (qs.get("error")) say(qs.get("error"), "err");
+
+function setMode(m) {
+  mode = m;
+  $("tLogin").setAttribute("aria-selected", m === "login"); $("tSignup").setAttribute("aria-selected", m === "signup");
+  $("nameRow").hidden = m === "login"; $("pwHint").hidden = m === "login";
+  $("pw").autocomplete = m === "login" ? "current-password" : "new-password";
+  $("submitBtn").textContent = m === "login" ? "เข้าสู่ระบบ" : "สมัครสมาชิก";
+  document.title = (m === "login" ? "เข้าสู่ระบบ" : "สมัครสมาชิก") + " · ก้างวิดีโอ";
+}
+$("tLogin").onclick = () => setMode("login"); $("tSignup").onclick = () => setMode("signup");
+setMode(mode);
+
+fetch("/auth/config").then((r) => r.json()).then((c) => { $("googleBtn").hidden = $("orLine").hidden = !c.google; }).catch(() => {});
+fetch("/api/me").then((r) => { if (r.ok) location.replace(next); });
+
+$("form").onsubmit = async (e) => {
+  e.preventDefault();
+  const email = $("email").value.trim(), password = $("pw").value;
+  if (!email) { $("email").focus(); return say("ใส่อีเมล", "err"); }
+  if (password.length < (mode === "signup" ? 8 : 1)) { $("pw").focus(); return say(mode === "signup" ? "รหัสผ่านต้องยาวอย่างน้อย 8 ตัว" : "ใส่รหัสผ่าน", "err"); }
+  $("submitBtn").disabled = true; say(mode === "login" ? "กำลังเข้าสู่ระบบ…" : "กำลังสมัคร…");
+  try {
+    const r = await fetch(`/auth/${mode}`, { method: "POST", headers: { "content-type": "application/json", "x-kang-client": "login" }, body: JSON.stringify({ email, password, name: $("name").value.trim() }) });
+    const out = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(out.error || `HTTP ${r.status}`);
+    try { localStorage.removeItem("kang-studio-draft"); localStorage.removeItem("kang-key"); } catch {}
+    location.replace(next);
+  } catch (err) { say(err.message, "err"); $("submitBtn").disabled = false; }
+};
+})();
+</script>
+</body>
+</html>

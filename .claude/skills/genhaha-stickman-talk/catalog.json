@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local | connector. access: free | paid | sub.",
+  "name": "สติ๊กแมนหัวกลมคุยกัน",
+  "name_en": "Stickman talk (two-person dialogue)",
+  "summary": "ทำคลิปแนวตั้งให้ตัวการ์ตูนหัวกลมสองตัวคุยกันถาม-ตอบเรื่องรอบตัว ปากขยับตามเสียงพูดจริง เสียงชายหญิงคนละเสียง ในเครื่องคุณ ฟรี",
+  "summary_en": "Make a vertical clip where two flat big-head stickmen talk a fun fact through, mouths synced to the real voices, a man and a woman voice, free, on your computer",
+  "kind": "skill",
+  "style": "stickman-talk",
+  "access": "free",
+  "mode": "local",
+  "sort": 60
+}

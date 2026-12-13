@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-kinetic-cards",
+  "var": "KC",
+  "driver": "kinetic",
+  "prefix": "KC",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (type, shapes and colour cards in HTML + CSS)"
+}

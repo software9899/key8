@@ -1,0 +1,12 @@
+/* look.css — fonts + page base for kinetic-cards (copied into each project). Kanit (SIL OFL) is loaded from assets/fonts.
+   Size comes from index.html (:root --w/--h = the aspect in video.json). Text on screen: Kanit only, inside the safe area
+   (9:16: y 250-1520, nothing right of x 960 below y 900 · 16:9: x 90-1830, y 60-1000). No emoji, no glass blur. */
+@font-face { font-family: "Kanit"; font-weight: 500; src: url("assets/fonts/Kanit-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 700; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 800; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: var(--w, 1080px); height: var(--h, 1920px); overflow: hidden; background: #0d0d0d; color: #f4ecd8; font-family: "Kanit", system-ui, sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0d0d0d; }
+.clip { position: absolute; inset: 0; }
+/* genhaha:59e457919da0 */

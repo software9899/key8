@@ -1,0 +1,22 @@
+{
+  "id": "kids-11",
+  "type": "kids",
+  "group_index": 0,
+  "title": "ขนมของแมว",
+  "duration_s": 9.880208,
+  "video": "/production/kids-11/video.mp4",
+  "poster": "/production/kids-11/poster.jpg",
+  "captions": "/production/kids-11/captions.srt",
+  "script": "/production/kids-11/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "e66bdd55bdbecf538dd6a04fdb289098697c696141e48badfb30699c7a5a4855",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

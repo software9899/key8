@@ -1,0 +1,87 @@
+/* look.css — "explainer with a presenter": dark editorial stage on top, karaoke subtitles in the middle, presenter at the bottom.
+   1080×1920. Phone safe area: text only between y 250 and y 1520, nothing right of x 960 below y 900.
+   Layout: stage y 230–950 · subtitles y 975–1190 · presenter y 1130–1920 (centred). */
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 700; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 800; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+
+:root {
+  --bg: #0b1020; --bg2: #141c38; --panel: #182246; --line: #2c3a6e;
+  --ink: #f4f1ea; --dim: #9aa6cc;
+  --accent: #f4b434;   /* keywords in [brackets], highlights */
+  --c1: #7aa2ff; --c2: #5ee7d0; --warn: #ff7a6b;
+  --skin: #e6b48c; --hair: #2b2433; --shirt: #2e9c8f;   /* built-in presenter colours (change freely) */
+  --sub-top: 975px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Kanit", system-ui, sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: radial-gradient(ellipse 90% 50% at 50% 22%, var(--bg2) 0%, var(--bg) 70%); }
+#root::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(122,162,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(122,162,255,.05) 1px, transparent 1px); background-size: 60px 60px; }
+.clip { position: absolute; inset: 0; }
+.scene-inner { position: absolute; inset: 0; }
+.stage { position: absolute; left: 0; top: 230px; width: 1080px; height: 720px; }
+
+/* ---------- labels / small text ---------- */
+.lbl { position: absolute; left: 60px; right: 60px; text-align: center; font-weight: 800; font-size: 64px; line-height: 1.25; opacity: 0; }
+.lbl .acc, .acc { color: var(--accent); }
+.lbl .l2 { display: block; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- flow diagram ---------- */
+.node { position: absolute; border-radius: 28px; background: var(--panel); border: 3px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+.node b { font-size: 46px; font-weight: 800; line-height: 1.2; }
+.node small { font-size: 30px; font-weight: 600; color: var(--dim); margin-top: 4px; line-height: 1.2; }
+.node.hot { border-color: var(--accent); box-shadow: 0 0 40px rgba(244,180,52,.25); }
+.node .ic { width: 64px; height: 64px; margin-bottom: 6px; }
+.arrow { position: absolute; width: 8px; border-radius: 4px; background: var(--c1); transform-origin: 50% 0; opacity: 0; }
+.arrow::after { content: ""; position: absolute; left: 50%; bottom: -14px; margin-left: -18px; border: 18px solid transparent; border-top: 22px solid var(--c1); border-bottom: 0; }
+.arrow.h { height: 8px; transform-origin: 0 50%; }
+.arrow.h::after { left: auto; right: -14px; bottom: 50%; margin: -18px 0 0; border: 18px solid transparent; border-left: 22px solid var(--c1); border-right: 0; }
+
+/* ---------- map (plain dark map, person / bike icons) ---------- */
+.map { position: absolute; left: 40px; top: 0; width: 1000px; height: 720px; border-radius: 32px; overflow: hidden; border: 3px solid var(--line); opacity: 0; }
+.map svg { width: 100%; height: 100%; display: block; }
+.map text { font-family: "Kanit", sans-serif; font-weight: 800; font-size: 34px; fill: var(--ink); paint-order: stroke; stroke: #0b1020; stroke-width: 8px; stroke-linejoin: round; }
+
+/* ---------- phone mock (app UI) ---------- */
+.phone { position: absolute; left: 330px; top: 0; width: 420px; height: 720px; border-radius: 56px; background: #05070f; border: 6px solid #2a3768; padding: 18px; opacity: 0; }
+.phone .scr { position: relative; width: 100%; height: 100%; border-radius: 40px; overflow: hidden; background: #f4f6fb; color: #151a33; }
+.phone .bar { height: 96px; padding: 38px 24px 0; font-size: 34px; font-weight: 800; background: var(--c1); color: #fff; }
+.phone .row { margin: 14px 18px 0; padding: 14px 18px; border-radius: 18px; background: #fff; box-shadow: 0 2px 10px rgba(20,30,70,.12); display: flex; justify-content: space-between; align-items: center; opacity: 0; }
+.phone .row b { font-size: 28px; font-weight: 700; display: block; line-height: 1.2; }
+.phone .row small { font-size: 22px; color: #6a7396; font-weight: 600; }
+.phone .row .r { font-size: 28px; font-weight: 800; color: #1c8f6e; }
+.phone .cta { position: absolute; left: 22px; right: 22px; bottom: 28px; height: 78px; border-radius: 39px; background: var(--c1); color: #fff; font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; opacity: 0; }
+.phone .toast { position: absolute; left: 30px; right: 30px; top: 120px; padding: 16px 20px; border-radius: 18px; background: #151a33; color: #fff; font-size: 26px; font-weight: 700; text-align: center; opacity: 0; }
+.phone .tap { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: rgba(244,180,52,.55); border: 4px solid var(--accent); opacity: 0; }
+
+/* ---------- stats / bars / insert ---------- */
+.stats { position: absolute; left: 80px; right: 80px; top: 40px; display: flex; flex-direction: column; gap: 26px; }
+.stat { border-radius: 28px; background: var(--panel); border: 3px solid var(--line); padding: 26px 36px; opacity: 0; }
+.stat .n { font-size: 120px; font-weight: 800; line-height: 1.05; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat .d { font-size: 40px; font-weight: 700; color: var(--ink); margin-top: 4px; }
+.bars { position: absolute; left: 80px; right: 80px; top: 40px; }
+.bar-row { margin-bottom: 40px; opacity: 0; }
+.bar-row .lab { display: flex; justify-content: space-between; font-size: 42px; font-weight: 800; margin-bottom: 12px; }
+.bar-row .lab .v { color: var(--accent); font-variant-numeric: tabular-nums; }
+.bar-row .track { height: 46px; border-radius: 23px; background: rgba(255,255,255,.09); overflow: hidden; }
+.bar-row .fill { height: 100%; border-radius: 23px; transform-origin: 0 50%; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+.insert { position: absolute; left: 90px; top: 10px; width: 900px; height: 700px; border-radius: 32px; overflow: hidden; border: 3px solid var(--line); opacity: 0; }
+.insert img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.insert .cap2 { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 26px; background: linear-gradient(transparent, rgba(5,8,18,.85)); font-size: 34px; font-weight: 700; }
+
+/* ---------- presenter ---------- */
+#presenter { z-index: 40; pointer-events: none; }
+#p-wrap { position: absolute; left: 260px; top: 1130px; width: 560px; height: 790px; opacity: 0; filter: drop-shadow(0 -8px 30px rgba(0,0,0,.45)); }
+#p-bob, #p-act, #p-pop { position: absolute; inset: 0; }
+#p-act svg, #p-act img.spr { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+#p-act img.spr { object-fit: contain; object-position: 50% 100%; opacity: 0; }
+
+/* ---------- karaoke subtitles ---------- */
+#captions { z-index: 50; pointer-events: none; }
+.cap { position: absolute; left: 100px; right: 100px; top: var(--sub-top); text-align: center; opacity: 0; }
+.cap .line { display: inline-block; max-width: 880px; text-wrap: balance; font-size: 54px; font-weight: 700; line-height: 1.32; color: var(--ink);
+  -webkit-text-stroke: 10px #070b18; paint-order: stroke fill; text-shadow: 0 4px 14px rgba(0,0,0,.55); }
+.cap .hl { color: var(--accent); }
+.cap .w { display: inline-block; white-space: pre; }
+/* genhaha:40b37daf5e7d */

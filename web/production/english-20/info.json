@@ -1,0 +1,22 @@
+{
+  "id": "english-20",
+  "type": "english",
+  "group_index": 0,
+  "title": "ให้กำลังใจ",
+  "duration_s": 9.499186,
+  "video": "/production/english-20/video.mp4",
+  "poster": "/production/english-20/poster.jpg",
+  "captions": "/production/english-20/captions.srt",
+  "script": "/production/english-20/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "cdc3ae985e7b2ae0a6756e9d01e757e39a446561c7532f57c96655bb9a5c8efc",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

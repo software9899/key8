@@ -1,0 +1,22 @@
+{
+  "id": "illustration-26",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "ซักผ้าวันหยุด · มุมเล็กของวัน",
+  "duration_s": 11.999186,
+  "video": "/production/illustration-26/video.mp4",
+  "poster": "/production/illustration-26/poster.jpg",
+  "captions": "/production/illustration-26/captions.srt",
+  "script": "/production/illustration-26/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "9fd4530b3ce2f6e42a772ebc2bb3d74716fda46564ed079c3e85261dfd97c0d4",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

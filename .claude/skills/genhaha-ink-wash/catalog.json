@@ -1,0 +1,13 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db -> skills). All text Thai + English. mode: local (runs on the user's computer). access: free (the skill download is free; using the cloud MCP style costs credits). style: ink-wash. sort: list order. active 0 = the row is created INACTIVE on the first publish (the owner activates it in the admin).",
+  "name": "ภาพวาดหมึกบนกระดาษสา สงบ ช้า พื้นที่ว่างเยอะ (Ink wash)",
+  "name_en": "Ink wash: calm ink-painting explainers (free)",
+  "summary": "ทำคลิปอธิบายแนวตั้ง 9:16 แบบภาพวาดหมึกเอเชียตะวันออกบนกระดาษสา หมึกห้าโทน ขอบซึม พู่กันแห้ง หมอก พื้นที่ว่างเยอะ และแดงชาดหนึ่งเดียว (ตราประทับ) วาดสดจากโค้ด 40 ชิ้น (ภูเขา ไผ่ สน บ๊วย นกกระเรียน ฝูงห่าน เรือ ศาลา เจดีย์ ฯลฯ) ภูมิทัศน์สำเร็จรูป 7 แบบ พาเลต 4 ชุด ฉาก 8 ชนิด กล้อง 6 แบบ เหมาะกับธรรมชาติ ภูมิทัศน์ ท่องเที่ยว วัฒนธรรมเอเชีย ข้อคิด เล่าช้าๆ เสียงสงบ ตัวเลขทุกตัวต้องมีที่มา ซับคาราโอเกะ เสียงพากย์ไทยฟรี (edge-tts) ฟรีสำหรับทุกคนบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make vertical 9:16 ink-painting explainers: five ink tones on paper, wet edges, dry-brush strokes, mist, lots of empty space and one vermilion seal, all painted live in code (40 pieces: mountains, bamboo, pine, plum, crane, geese, boat, pavilion, pagoda and more), 7 ready landscapes, 4 palettes, 8 shot types, 6 camera moves. For nature, landscapes, travel, Asian culture and reflective ideas, told slowly with a calm voice. Every number carries a source. Karaoke subtitles, a free edge-tts voice. Free for everyone on your computer, no API key",
+  "kind": "skill",
+  "style": "ink-wash",
+  "access": "free",
+  "mode": "local",
+  "sort": 96,
+  "active": 0
+}

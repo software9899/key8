@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- silkscreen-poster skeleton ("templates/silkscreen-poster", docs/75). Data lives in captions.js (spoken lines + keys) + scene.js (SP_SCENE: inks, lines, shots).
+     One <section data-shot> per shot (`silkscreen-poster sync` writes them from captions.js; `silkscreen-poster voice` retimes them to the voice).
+     Everything is painted on ONE canvas by sp-kit.js as a pure function of time (clock tween). Nothing else to edit here. -->
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="sp-lib.js"></script>
+    <script src="sp-art.js"></script>
+    <script src="sp-validate.js"></script>
+    <script src="scene.js"></script>
+    <script src="sp-kit.js"></script>
+    <link rel="stylesheet" href="sp.css" />
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="8" data-track-index="0"></div>
+      <!-- sp:sections -->
+      <section id="sc-a1" class="clip" data-shot="a1" data-start="0" data-duration="4" data-track-index="1"></section>
+      <section id="sc-a2" class="clip" data-shot="a2" data-start="4" data-duration="4" data-track-index="2"></section>
+      <!-- /sp:sections -->
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="8" data-track-index="30" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="8" data-track-index="31"></div>
+      <div id="chrome" class="clip" data-start="0" data-duration="8" data-track-index="32"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      SP.boot(tl, window.SP_SCENE);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:5a664efb1cf8 -->

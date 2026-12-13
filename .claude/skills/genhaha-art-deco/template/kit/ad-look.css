@@ -1,0 +1,24 @@
+/* ad-look.css — base look of art-deco: display fonts (OFL), reset, stage, subtitle bar, data-error card. Flat only: no filter / blend / mask / css animation.
+   Thai text uses Kanit (loaded by the page: the platform on MCP, ad-kanit.css in the local skill). Palette colours arrive as CSS variables from ad-kit.js. */
+@font-face { font-family: "Limelight"; font-weight: 400; src: url("fonts/Limelight-Regular.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "Poiret One"; font-weight: 400; src: url("fonts/PoiretOne-Regular.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "Italiana"; font-weight: 400; src: url("fonts/Italiana-Regular.ttf") format("truetype"); font-display: block; }
+:root { --bg: #1d130f; --metal: #d4a537; --hi: #fff1b5; --ivory: #f5ebd0; --sub-bg: rgba(29, 19, 15, 0.9); --sub-top: 1300px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ivory); font-family: "Kanit", system-ui, sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.clip { position: absolute; inset: 0; }
+#stage svg { position: absolute; left: 0; top: 0; }
+#captions { z-index: 50; pointer-events: none; }
+.cap { position: absolute; left: 120px; right: 120px; top: var(--sub-top); text-align: center; }
+.cap .line { position: relative; display: inline-block; max-width: 840px; text-wrap: balance; padding: 12px 40px 14px; font-size: 50px; font-weight: 700; line-height: 1.2; color: var(--ivory); background: var(--sub-bg); border: 7px double var(--metal); }
+.cap .line::before, .cap .line::after { content: ""; position: absolute; top: 24%; bottom: 24%; width: 14px; background: var(--sub-bg); border: 4px solid var(--metal); }
+.cap .line::before { left: -26px; border-right: none; }
+.cap .line::after { right: -26px; border-left: none; }
+.cap .hl { color: var(--hi); }
+.cap .ph { white-space: normal !important; }   /* the platform groups subtitle words into nowrap phrases; this bar wraps by itself */
+#aderr { position: absolute; left: 60px; right: 60px; top: 300px; z-index: 99; background: #b3121a; color: #fff; border: 6px solid #fff; padding: 28px 32px; font: 600 30px/1.35 "Kanit", sans-serif; }
+#aderr b { display: block; font-size: 38px; margin-bottom: 14px; }
+#aderr p { margin: 0 0 12px; word-break: break-word; }
+#aderr i { display: block; font-style: normal; opacity: 0.85; font-size: 26px; }
+/* genhaha:a56843e0cdf2 */

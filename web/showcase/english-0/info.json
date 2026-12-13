@@ -1,0 +1,16 @@
+{
+  "id": "english-0",
+  "type": "english",
+  "group_index": 0,
+  "title": "แนะนำตัวอย่างมั่นใจ",
+  "duration_s": 11.06486,
+  "video": "/showcase/english-0/video.mp4",
+  "poster": "/showcase/english-0/poster.jpg",
+  "captions": "/showcase/english-0/captions.srt",
+  "script": "/showcase/english-0/script.txt",
+  "playable": true,
+  "published": false,
+  "example": true,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null
+}

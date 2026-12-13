@@ -1,0 +1,16 @@
+/* hose.css — Rubber-hose (1930s cartoon) look. Load AFTER look.css (fonts + subtitle skeleton).
+   Cream paper, black ink, white gloves; the old-film layer (grain #hgrain, line boil, scratches, vignette) is built by hose-kit.js inside the svg.
+   Subtitle: white Kanit 800, thick black stroke, from y 1320 (2 rows end ≈ y 1490 < 1520), kept left of x 960 (phone buttons). */
+body.theme-hose { --accent: #ffe08a; --sub-top: 1320px; --ink: #14110e; background: #f2ebd8; }
+body.theme-hose #root { background: #f2ebd8; }
+#stage svg { position: absolute; left: 0; top: 0; }
+
+#captions { z-index: 90; }
+.cap { left: 60px; right: 120px; }
+.cap .line { max-width: 900px; font-size: 66px; font-weight: 800; line-height: 1.22; color: #fff; -webkit-text-stroke: 15px #14110e; paint-order: stroke fill; text-shadow: 0 7px 0 rgba(20, 17, 14, 0.4); }
+.cap .hl { color: #ffe08a; }
+
+/* optional big title card (old cartoon title): <div class="hl">ยุง<em>ตัวเดียว</em></div> inside #stage, only in the first 3 s */
+#stage > .hl { position: absolute; left: 60px; right: 60px; top: 300px; text-align: center; font-size: 100px; font-weight: 800; line-height: 1.05; color: #fff; -webkit-text-stroke: 22px #14110e; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(20, 17, 14, 0.35); z-index: 40; }
+#stage > .hl em { font-style: normal; color: #ffe08a; -webkit-text-stroke: 22px #14110e; paint-order: stroke fill; }
+/* genhaha:71f0edee535c */

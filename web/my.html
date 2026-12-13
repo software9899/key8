@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="th">
+<head><script src="/cost-label.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ประวัติการสร้าง · ก้างวิดีโอ</title>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/shell.css">
+<style>
+.wrap{max-width:1240px;padding:26px 24px 60px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head h1{font-size:1.8rem}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.sum div{background:var(--sheet);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.sum b{display:block;font:600 1.5rem Mitr,sans-serif}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:500 1rem Mitr,sans-serif;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--sheet)}
+.search{width:min(320px,100%)}
+.search input{background:var(--sheet)}
+
+/* video cards with a cover */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+@media (max-width:560px){.vids{grid-template-columns:1fr 1fr;gap:12px}.vid .body{padding:8px 10px 10px}.vid h3{font-size:.95rem}.chip{font-size:.72rem;padding:1px 8px}.chip.state{top:8px;left:8px}}
+.vid{background:var(--sheet);border:2px solid var(--ink);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cover{position:relative;aspect-ratio:9/16;background:var(--soft);display:block;color:inherit;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block;color:transparent;font-size:0}
+.cover img.art{object-fit:contain;background:#fff;padding:10px}
+.cover .none{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+.cover .none svg{width:44px;height:44px;opacity:.6}
+.cover.dim img{filter:grayscale(.85);opacity:.55}
+a.cover:hover img{transform:scale(1.03)}
+.cover img{transition:transform .25s}
+@media (prefers-reduced-motion:reduce){.cover img{transition:none}a.cover:hover img{transform:none}}
+.chip{position:absolute;font-size:.78rem;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--sheet);color:var(--ink);border:1.5px solid var(--ink)}
+.chip.state{top:10px;left:10px}
+.chip.state.ok{color:var(--ok);border-color:var(--ok)}
+.chip.state.bad{color:var(--red);border-color:var(--red)}
+.chip.state.run{background:var(--hi);color:#1d2340}
+.chip.len{bottom:10px;right:10px;background:rgba(29,35,64,.82);color:#fff;border-color:transparent;font-variant-numeric:tabular-nums}
+.play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .2s;background:rgba(29,35,64,.25)}
+.play span{width:54px;height:54px;border-radius:50%;background:var(--hi);border:2px solid #1d2340;display:grid;place-items:center}
+.play svg{width:22px;height:22px;margin-left:3px}
+a.cover:hover .play,a.cover:focus-visible .play{opacity:1}
+.prog{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(29,35,64,.25)}.prog i{display:block;height:100%;background:var(--red)}
+.vid .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.vid h3{font-size:1rem;overflow-wrap:anywhere}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+
+/* scripts list with a small cover */
+.projs{display:grid;gap:10px}
+.proj{background:var(--sheet);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px 10px 10px;display:flex;gap:14px;align-items:center}
+.proj .thumb{width:54px;aspect-ratio:9/16;border-radius:8px;border:1.5px solid var(--line);overflow:hidden;flex:none;background:var(--soft);position:relative}
+.proj .thumb img{width:100%;height:100%;object-fit:cover;display:block}.proj .thumb img.art{object-fit:contain;background:#fff;padding:3px}
+.proj .info{flex:1;min-width:0}
+.proj h3{font-size:1.05rem;overflow-wrap:anywhere}
+@media (max-width:560px){.proj{flex-wrap:wrap}.proj .acts{width:100%}}
+.empty{color:var(--muted);padding:34px 20px;border:1.5px dashed var(--line);border-radius:14px;text-align:center;background:var(--sheet)}
+
+.conn{margin-top:32px}
+.conn h2{font-size:1.2rem;margin-bottom:6px}
+.url{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.url code{font-family:ui-monospace,Menlo,monospace;background:var(--soft);border:1.5px dashed var(--line);border-radius:10px;padding:8px 12px;word-break:break-all}
+.conn ol{margin:8px 0 0;padding-left:22px}.conn li{margin:4px 0}
+.apps{list-style:none;padding:0;margin:10px 0 0}.apps li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="sb-app">
+  <aside class="sb" aria-label="เมนูหลัก">
+<div class="sb-foot">
+      <a id="aiBadge" class="aib off" href="#connect" hidden>AI: ยังไม่ได้เชื่อม</a>
+      <span id="who" class="sb-who"></span>
+      <span id="credits" class="small"></span>
+      <button class="btn ghost small" id="logoutBtn" type="button">ออกจากระบบ</button>
+    </div>
+  </aside>
+
+<main class="sb-main">
+<div class="wrap">
+  <div class="head">
+    <div><h1>ประวัติการสร้าง</h1><p class="small" style="margin:2px 0 0">วิดีโอและบทที่คุณสร้างไว้ทั้งหมด</p></div>
+    <a class="btn" href="/studio">+ สร้างวิดีโอใหม่</a>
+  </div>
+  <div class="sum" id="sum" aria-live="polite"></div>
+  <p id="status" class="status" role="status"></p>
+
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="ประเภท">
+      <button type="button" role="tab" id="tabV" aria-selected="true" aria-controls="panel">วิดีโอ</button>
+      <button type="button" role="tab" id="tabP" aria-selected="false" aria-controls="panel">บททั้งหมด</button>
+    </div>
+    <div class="search"><input type="search" id="q" placeholder="ค้นหาจากชื่องาน" aria-label="ค้นหาจากชื่องาน"></div>
+  </div>
+  <p class="small">ช่องแนะนำจับคู่จากชื่อคลิป บท หมวด และคำสำคัญของช่อง เวลาแนะนำอิงตารางที่คุณตั้งไว้ ไม่ใช่การคาดการณ์ยอดวิว · <a href="/channels">จัดแนวช่องและสไตล์</a></p>
+  <section id="panel" role="tabpanel"></section>
+  <dialog id="matchDialog" style="max-width:680px;width:92%;border-radius:16px;padding:24px"><form id="matchForm"><h2>จับคู่ช่องและตั้งเวลา</h2><input type="hidden" name="job"><video id="matchPreview" controls preload="metadata" style="max-width:100%;max-height:300px"></video><label>หมวดคลิป<select id="matchCategory"></select></label><label>ช่องปลายทาง<select id="matchChannel" name="channel" required></select></label><p id="matchReason" class="small"></p><div id="matchFields"><label>ชื่อโพสต์<input name="title" maxlength="100" required></label><label>คำบรรยาย<textarea name="description" maxlength="5000"></textarea></label><label>ผู้ชม<select id="matchPrivacy" name="privacy" required></select></label><label>เวลาโพสต์ (เวลาเครื่องคุณ)<input type="datetime-local" name="scheduled_at" required></label><label><input type="checkbox" name="made_for_kids"> เนื้อหาสำหรับเด็ก (YouTube)</label><label><input type="checkbox" name="ai_generated" checked> เนื้อหาสร้างด้วย AI</label><label><input type="checkbox" name="consent" required> ตรวจคลิปแล้วและอนุญาตให้โพสต์ไปยังช่องที่เลือก</label></div><p id="matchTikTok" hidden></p><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="matchSchedule" type="submit" value="schedule">เพิ่มเข้าคิวตามเวลานี้</button><button class="btn ghost" id="matchNow" type="submit" value="now">ส่งตอนนี้</button><button type="button" id="closeMatch">ปิด</button></div><p id="matchStatus" role="status"></p></form></dialog>
+
+  <section class="card conn" id="connect" aria-labelledby="connH">
+    <h2 id="connH">ใช้ Claude หรือ ChatGPT ของคุณเขียนบทและวาดภาพ</h2>
+    <p class="small">เชื่อมบัญชีนี้กับ Claude หรือ ChatGPT แล้วพิมพ์ในแชทว่า "ทำคลิปเรื่อง…" AI จะเขียนบท วาดภาพ และส่งงานเข้ามาที่นี่ งานจะขึ้นในประวัติการสร้าง</p>
+    <div class="url"><code id="connUrl">…</code><button class="btn ghost small" type="button" id="copyUrl">คัดลอก</button><span id="copyMsg" class="small" role="status"></span></div>
+    <details><summary>วิธีเชื่อม Claude (ทำครั้งเดียว)</summary>
+      <ol class="small">
+        <li>เปิด claude.ai → Settings → Connectors → Add custom connector</li>
+        <li>ตั้งชื่อ "ก้างวิดีโอ" แล้ววางลิงก์ด้านบนในช่อง URL กด Add</li>
+        <li>กด Connect ระบบจะพามาที่หน้านี้ให้ล็อกอินและกด "อนุญาต"</li>
+        <li>กลับไปที่แชทของ Claude เปิดใช้ connector "ก้างวิดีโอ" แล้วพิมพ์ เช่น "ใช้ก้างวิดีโอทำคลิปเรื่องทำไมแมวชอบกล่อง"</li>
+      </ol></details>
+    <details><summary>วิธีเชื่อม ChatGPT (ทำครั้งเดียว · ChatGPT แบบเสียเงิน)</summary>
+      <ol class="small">
+        <li>เปิด chatgpt.com → Settings → Apps &amp; Connectors → Advanced settings แล้วเปิด Developer mode</li>
+        <li>กลับมาที่ Apps &amp; Connectors กด Create ตั้งชื่อ "ก้างวิดีโอ" วางลิงก์ด้านบนในช่อง MCP Server URL เลือก Authentication เป็น OAuth แล้วกด Create</li>
+        <li>ระบบจะพามาที่หน้านี้ให้ล็อกอินและกด "อนุญาต"</li>
+        <li>ในแชทใหม่กด + → Developer mode เลือก "ก้างวิดีโอ" แล้วพิมพ์ เช่น "ใช้ก้างวิดีโอทำคลิปเรื่องทำไมแมวชอบกล่อง"</li>
+      </ol></details>
+    <ul class="apps" id="apps"></ul>
+  </section>
+</div>
+</main>
+</div>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const dt = (t) => t ? new Date(t).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }) : "–";
+const len = (s) => { s = Math.round(s || 0); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const say = (msg, cls) => { $("status").textContent = msg; $("status").className = "status" + (cls ? " " + cls : ""); };
+const H = { "x-kang-client": "my", "content-type": "application/json" };
+async function api(method, path) {
+  const r = await fetch(path, { method, headers: H });
+  const out = await r.json().catch(() => ({}));
+  if (r.status === 401) { location.replace("/login?next=/my"); throw new Error("sign in"); }
+  if (!r.ok) throw new Error(out.error || `HTTP ${r.status}`);
+  return out;
+}
+let tab = "v", videos = [], projects = [];
+const NONE = '<span class="none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></span>';
+window.NONE_HTML = NONE;
+const PLAY = '<span class="play" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#1d2340"/></svg></span></span>';
+// Cover: the rendered poster while the file lives; otherwise the first scene picture (kept with the video, or from its project).
+const artSrc = (svg) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+// If the poster file cannot load (expired link, server hiccup), swap to the scene picture, or to the empty icon.
+const fallback = (art) => art ? `onerror="this.onerror=null;this.className='art';this.src='${esc(artSrc(art))}'"` : `onerror="this.outerHTML=NONE_HTML"`;
+function coverImg(v, alt) {
+  const art = v.cover_art || projects.find((p) => p.project_id === v.project_id)?.cover_art;
+  if (v.state === "done" && !v.purged && v.poster_url) return `<img src="${esc(v.poster_url)}" alt="${esc(alt)}" loading="lazy" ${fallback(art)}>`;
+  return art ? `<img class="art" src="${esc(artSrc(art))}" alt="${esc(alt)}" loading="lazy">` : NONE;
+}
+
+async function load() {
+  try {
+    const [me, v, p, cn] = await Promise.all([api("GET", "/api/me"), api("GET", "/api/videos"), api("GET", "/api/projects"), api("GET", "/api/connections")]);
+    $("connUrl").textContent = cn.connector_url;
+    const on = me.claude?.connected;
+    $("aiBadge").hidden = false; $("aiBadge").className = "aib " + (on ? "on" : "off");
+    const who = me.claude?.app === "chatgpt" ? "ChatGPT" : "Claude";
+    $("aiBadge").textContent = on ? `${who}: เชื่อมแล้ว` : "AI: ยังไม่ได้เชื่อม";
+    $("aiBadge").title = on ? `เชื่อมกับ ${me.claude.apps.join(", ")}` : "ยังไม่ได้เชื่อมบัญชีกับ Claude หรือ ChatGPT กดเพื่อดูวิธีเชื่อม";
+    if (!on) document.querySelectorAll("#connect details").forEach((d) => { d.open = true; });
+    $("apps").innerHTML = cn.connections.length ? cn.connections.map((c) => `<li><span><strong>${esc(c.name)}</strong> <span class="small">เชื่อมเมื่อ ${dt(c.since)} · ใช้ล่าสุด ${dt(c.last)}</span></span>
+      <button class="btn danger small" type="button" data-disconnect="${esc(c.client_id)}" data-title="${esc(c.name)}">ยกเลิกการเชื่อมต่อ</button></li>`).join("") : '<li class="small">ยังไม่ได้เชื่อมกับแอปไหน</li>';
+    videos = v.videos; projects = p.projects;
+    $("who").textContent = me.name + (me.email ? ` (${me.email})` : "");
+    $("adminLink").hidden = !me.admin;
+    const c = me.credits;
+    $("credits").textContent = (c.unlimited ? "แพ็กเกจไม่จำกัด (Unlimited)" : `เครดิตฟรีวันนี้ ${c.free_today.left}/${c.free_today.of} · กระเป๋า ${c.wallet}`);
+    const done = videos.filter((x) => x.state === "done");
+    const secs = done.reduce((a, x) => a + (x.duration_s || 0), 0);
+    $("sum").innerHTML = [["วิดีโอที่สร้างแล้ว", done.length], ["ความยาวรวม", len(secs)], ["บททั้งหมด", projects.length], ["เครดิตในกระเป๋า", c.wallet]]
+      .map(([k, n]) => `<div><span class="small">${k}</span><b>${esc(n)}</b></div>`).join("");
+    render();
+  } catch (e) { if (e.message !== "sign in") say(e.message, "err"); }
+}
+
+function videoCard(v) {
+  const live = v.state === "done" && !v.purged;
+  const running = v.state === "queued" || v.state === "running";
+  const pct = Math.round((v.progress || 0) * 100);
+  const [chip, cls] = v.demo ? ["ข้อมูลตัวอย่าง", ""] : v.state === "done" ? (v.purged ? ["ไฟล์หมดอายุ", ""] : ["พร้อมดู", "ok"]) : v.state === "error" ? ["ไม่สำเร็จ", "bad"] : [v.state === "queued" ? "รอคิว" : `กำลังเรนเดอร์ ${pct}%`, "run"];
+  const note = v.demo ? "ข้อมูลจำลอง · ไม่มีไฟล์วิดีโอจริง" : v.state === "done" ? (v.purged ? "ไฟล์วิดีโอถูกลบตามอายุแล้ว" : `ดูได้ถึง ${dt(v.expires_at)}`) : v.state === "error" ? "เรนเดอร์ไม่สำเร็จ (คืนเครดิตแล้ว)" : "จะขึ้นที่นี่เองเมื่อเสร็จ";
+  const inner = `${coverImg(v, `ปกคลิป ${v.title}`)}<span class="chip state ${cls}">${esc(chip)}</span>${v.duration_s ? `<span class="chip len">${len(v.duration_s)}</span>` : ""}${running ? `<span class="prog"><i style="width:${pct}%"></i></span>` : ""}`;
+  const cover = live ? `<a class="cover" href="${esc(v.page_url)}" target="_blank" rel="noopener" aria-label="ดูคลิป ${esc(v.title)}">${inner}${PLAY}</a>`
+    : `<div class="cover${v.state === "error" || v.purged ? " dim" : ""}">${inner}</div>`;
+  return `<article class="vid">${cover}
+    <div class="body"><h3>${esc(v.title)}</h3>
+      <span class="small">${dt(v.created)}</span><span class="small">${esc(KangCostLabel(v.token_cost))}</span>
+      <span class="small ${v.state === "error" ? "err" : ""}">${esc(note)}</span>
+      <div class="small" data-match-summary="${esc(v.job_id)}"></div><div class="acts">
+        ${live ? `<button class="btn small" type="button" data-match-video="${esc(v.job_id)}">แนะนำช่อง / ตั้งเวลา</button>` : ""}
+        ${live ? `<a class="btn small" href="${esc(v.page_url)}" target="_blank" rel="noopener">${v.demo ? "รายละเอียดตัวอย่าง" : "ดู / ดาวน์โหลด"}</a>` : ""}
+        ${v.audio_url?`<a class="btn ghost small" href="${esc(v.audio_url)}?dl=1">ดาวน์โหลดเพลง</a>`:""}
+        ${projects.some((p) => p.project_id === v.project_id) ? `<a class="btn ghost small" href="/studio?project=${encodeURIComponent(v.project_id)}">แก้แล้วทำใหม่</a>` : ""}
+        ${v.state === "done" || v.state === "error" ? `<button class="btn danger small" type="button" data-del-video="${esc(v.job_id)}" data-title="${esc(v.title)}">ลบ</button>` : ""}
+      </div></div></article>`;
+}
+
+function projectRow(p) {
+  const art = p.poster ? `<img src="${esc(p.poster)}" alt="" loading="lazy" ${fallback(p.cover_art)}>` : p.cover_art ? `<img class="art" src="${esc(artSrc(p.cover_art))}" alt="" loading="lazy">` : NONE;
+  return `<article class="proj"><div class="thumb">${art}</div>
+    <div class="info"><h3>${esc(p.title)}</h3>
+      <span class="small">แก้ล่าสุด ${dt(p.updated)} · ${p.shots} ฉาก${p.has_art ? " · มีภาพประกอบ" : ""}${p.voiced ? ` · มีเสียงพากย์ ${Math.round(p.duration)} วิ` : p.archived ? " · เก็บถาวร (เสียงหมดอายุ ต้องพากย์ใหม่)" : ""} · ${p.videos} วิดีโอ</span></div>
+    <div class="acts"><a class="btn small" href="/studio?project=${encodeURIComponent(p.project_id)}">เปิดในสตูดิโอ</a>
+      <button class="btn danger small" type="button" data-del-project="${esc(p.project_id)}" data-title="${esc(p.title)}">ลบ</button></div>
+  </article>`;
+}
+
+function render() {
+  const q = $("q").value.trim().toLowerCase();
+  const match = (t) => !q || String(t).toLowerCase().includes(q);
+  $("tabV").setAttribute("aria-selected", tab === "v"); $("tabP").setAttribute("aria-selected", tab === "p");
+  const empty = (what) => `<div class="empty">${q ? `ไม่พบ${what}ที่ตรงกับคำค้น` : `ยังไม่มี${what} <a href="/studio">เริ่มสร้างคลิปแรก</a>`}</div>`;
+  if (tab === "v") {
+    const list = videos.filter((v) => match(v.title));
+    $("panel").innerHTML = list.length ? `<div class="vids">${list.map(videoCard).join("")}</div>` : empty("วิดีโอ");
+  } else {
+    const list = projects.filter((p) => match(p.title));
+    $("panel").innerHTML = list.length ? `<div class="projs">${list.map(projectRow).join("")}</div>` : empty("บท");
+  }
+  document.dispatchEvent(new Event("history:render"));
+}
+
+$("copyUrl").onclick = async () => { try { await navigator.clipboard.writeText($("connUrl").textContent); $("copyMsg").textContent = "คัดลอกแล้ว"; } catch { $("copyMsg").textContent = "เลือกข้อความแล้วคัดลอกเอง"; } };
+$("apps").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-disconnect]"); if (!b) return;
+  if (!confirm(`ยกเลิกการเชื่อมต่อ "${b.dataset.title}"? แอปจะสั่งงานในบัญชีนี้ไม่ได้อีก จนกว่าจะเชื่อมใหม่`)) return;
+  b.disabled = true;
+  try { await api("DELETE", `/api/connections/${encodeURIComponent(b.dataset.disconnect)}`); say("ยกเลิกการเชื่อมต่อแล้ว", "good"); load(); } catch (err) { say(err.message, "err"); b.disabled = false; }
+});
+$("tabV").onclick = () => { tab = "v"; render(); };
+$("tabP").onclick = () => { tab = "p"; render(); };
+$("q").oninput = render;
+$("panel").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-del-video],button[data-del-project]"); if (!b) return;
+  const isVid = !!b.dataset.delVideo;
+  if (!confirm(isVid ? `ลบวิดีโอ "${b.dataset.title}"? ไฟล์และลิงก์ดูวิดีโอจะใช้ไม่ได้อีก` : `ลบงาน "${b.dataset.title}"? บท ภาพ และเสียงของงานนี้จะหายไป (วิดีโอที่ทำแล้วยังอยู่)`)) return;
+  b.disabled = true;
+  try { await api("DELETE", isVid ? `/api/videos/${encodeURIComponent(b.dataset.delVideo)}` : `/api/projects/${encodeURIComponent(b.dataset.delProject)}`); say("ลบแล้ว", "good"); load(); }
+  catch (err) { say(err.message, "err"); b.disabled = false; }
+});
+$("logoutBtn").onclick = async () => { await fetch("/auth/logout", { method: "POST", headers: H }); try { localStorage.removeItem("kang-studio-draft"); } catch {} location.href = "/"; };
+load();
+setInterval(() => { if (videos.some((v) => v.state === "queued" || v.state === "running")) load(); }, 5000);
+})();
+</script>
+<script src="/my-suggestions.js"></script>
+</body>
+</html>

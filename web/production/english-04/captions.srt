@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:03,599
+How much is this?
+
+2
+00:00:03,599 --> 00:00:08,010
+Do you have a smaller size?
+
+3
+00:00:08,010 --> 00:00:11,472
+I will take this one.

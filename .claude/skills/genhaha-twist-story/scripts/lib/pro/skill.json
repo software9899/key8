@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-twist-story",
+  "var": "TW",
+  "driver": "twist-story",
+  "prefix": "TW",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (self-drawing SVG ink strokes on paper)"
+}

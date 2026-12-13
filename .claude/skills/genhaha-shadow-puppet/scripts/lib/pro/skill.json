@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-shadow-puppet",
+  "var": "SP",
+  "driver": "shadow-puppet",
+  "prefix": "SP",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (SVG leather-puppet silhouettes)"
+}

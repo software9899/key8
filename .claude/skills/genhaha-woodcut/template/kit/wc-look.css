@@ -1,0 +1,23 @@
+/* wc-look.css — slim base look of woodcut (fonts, reset, stage, the carved-paper subtitle, the red data-error card). Flat only: no filter / blend / mask / css animation
+   (they switch HyperFrames' fast capture off). Everything in the picture is SVG painted by wc-kit.js. */
+@font-face { font-family: "Kanit"; font-weight: 400; src: url("fonts/Kanit-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 800; src: url("fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+:root { --wc-margin: #eee4cc; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--wc-margin); font-family: "Kanit", system-ui, sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.clip { position: absolute; inset: 0; }
+#stage svg { position: absolute; left: 0; top: 0; }
+#captions { z-index: 50; pointer-events: none; }
+/* subtitle: plain ink on the paper margin below the block (x 90-960, y 1330-1500); the key word is printed in the accent colour */
+.wcsub { position: absolute; left: 90px; width: 870px; text-align: center; opacity: 0; font-weight: 600; line-height: 1.22; }
+.wcsub .th { text-wrap: balance; color: var(--wc-sub, #15110e); }
+.wcsub .hi { color: var(--wc-hi, #b4481a); font-weight: 800; }
+.wcsub .en { margin-top: 6px; font-size: 32px; font-weight: 400; color: var(--wc-sub, #15110e); opacity: 0.8; }
+/* the red card the platform looks for (rgba(120,16,28,.97)): shown instead of a blank frame when SCENE has a data error */
+#wcerr { position: absolute; left: 60px; right: 60px; top: 300px; z-index: 90; padding: 28px 34px; border-radius: 22px; background: rgba(120, 16, 28, 0.97); color: #fff; font-size: 34px; line-height: 1.35; }
+#wcerr b { display: block; font-size: 40px; margin-bottom: 14px; }
+#wcerr p { margin-top: 12px; word-break: break-word; }
+#wcerr i { display: block; font-style: normal; opacity: 0.85; font-size: 28px; }
+/* genhaha:60dfda321e59 */

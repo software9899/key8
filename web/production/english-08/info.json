@@ -1,0 +1,22 @@
+{
+  "id": "english-08",
+  "type": "english",
+  "group_index": 0,
+  "title": "สนามบิน",
+  "duration_s": 12.509002,
+  "video": "/production/english-08/video.mp4",
+  "poster": "/production/english-08/poster.jpg",
+  "captions": "/production/english-08/captions.srt",
+  "script": "/production/english-08/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "d6a7322e63eab27d7a579711714257d3421bd18c8dfbc9457d631c274ce8cb4f",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

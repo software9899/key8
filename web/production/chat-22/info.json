@@ -1,0 +1,22 @@
+{
+  "id": "chat-22",
+  "type": "chat",
+  "group_index": 0,
+  "title": "ขนมชิ้นสุดท้าย · คุยกับเพื่อน",
+  "duration_s": 12.777279,
+  "video": "/production/chat-22/video.mp4",
+  "poster": "/production/chat-22/poster.jpg",
+  "captions": "/production/chat-22/captions.srt",
+  "script": "/production/chat-22/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "46867450a03b5a500f6e385f72b79fe97a18d070d7e05ffe93ad43437ebc4369",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

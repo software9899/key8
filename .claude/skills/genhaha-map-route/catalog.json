@@ -1,0 +1,11 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs. A local skill, not an MCP style (no style field).",
+  "name": "แผนที่เส้นทาง",
+  "name_en": "Route / journey map",
+  "summary": "ทำคลิปเล่าการเดินทางตามเส้นทางบนแผนที่ดาวเทียมจริง กล้องวิ่งตามเส้น หมุดสถานี ตัวนับระยะทางและเวลา ในเครื่องคุณ ฟรี",
+  "summary_en": "Make a narrated journey clip that follows a route over real satellite imagery: moving marker, stop pins, distance and time counter, on your computer, free",
+  "kind": "skill",
+  "access": "free",
+  "mode": "local",
+  "sort": 57
+}

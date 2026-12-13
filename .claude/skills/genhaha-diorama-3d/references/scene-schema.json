@@ -1,0 +1,1108 @@
+{
+ "$comment": "diorama-3d catalog: every valid scene key, set, prop, pose, gait, palette, mood, camera preset and move, with limits. Same data the checker uses (node \"$SK\" catalog prints the live version). Shots are an object keyed by shot id in scene.js.",
+ "version": 1,
+ "frame": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "safe": {
+   "top": 250,
+   "bottom": 1520,
+   "right": 960,
+   "rightFromY": 900,
+   "left": 40
+  }
+ },
+ "scene": {
+  "keys": [
+   "set",
+   "palette",
+   "mood",
+   "look",
+   "quality",
+   "seed",
+   "cast",
+   "poses",
+   "shots",
+   "stamp",
+   "glue",
+   "note"
+  ],
+  "required": [
+   "shots"
+  ],
+  "defaults": {
+   "set": "pool",
+   "look": "pixel",
+   "quality": "normal",
+   "seed": 1
+  }
+ },
+ "shot_keys": [
+  "id",
+  "set",
+  "palette",
+  "mood",
+  "cam",
+  "actors",
+  "props",
+  "hide",
+  "fx",
+  "sfx",
+  "stamp",
+  "dip",
+  "glow",
+  "note"
+ ],
+ "actor_keys": [
+  "who",
+  "at",
+  "yaw",
+  "face",
+  "pose",
+  "path",
+  "speed",
+  "gait",
+  "start",
+  "jump",
+  "tilt",
+  "hold",
+  "k",
+  "show"
+ ],
+ "cast_keys": [
+  "skin",
+  "shirt",
+  "pants",
+  "shoes",
+  "hair",
+  "hairStyle",
+  "hat",
+  "outfit",
+  "sleeves",
+  "vest",
+  "apron",
+  "helmet",
+  "goggles",
+  "belly",
+  "scale",
+  "torn"
+ ],
+ "prop_keys": [
+  "kind",
+  "at",
+  "yaw",
+  "scale",
+  "color",
+  "id",
+  "spin",
+  "lit"
+ ],
+ "jump_keys": [
+  "at",
+  "to",
+  "dur",
+  "height",
+  "pose",
+  "spin",
+  "splash"
+ ],
+ "cam_keys": [
+  "preset",
+  "move",
+  "tg",
+  "follow",
+  "az",
+  "el",
+  "dist",
+  "fov",
+  "oy",
+  "to",
+  "amount",
+  "shake",
+  "t0",
+  "t1",
+  "ease"
+ ],
+ "fx_keys": [
+  "kind",
+  "at",
+  "t",
+  "from",
+  "to",
+  "power",
+  "who",
+  "n",
+  "color"
+ ],
+ "looks": {
+  "pixel": "default: 64-colour snap + ordered dither + ink contour (the diorama look)",
+  "toon": "stroked toon: 4-band toon shading + ink, no palette snap, sharper (sloemo01 stroked-toon preset, adapted)",
+  "pixel-toon": "toon shading AND the palette snap (chunky but cleaner flats)"
+ },
+ "quality": {
+  "draft": [
+   360,
+   640
+  ],
+  "normal": [
+   540,
+   960
+  ],
+  "high": [
+   720,
+   1280
+  ]
+ },
+ "outfits": [
+  "casual",
+  "swim",
+  "swimsuit",
+  "zombie"
+ ],
+ "hair_styles": [
+  "short",
+  "cap",
+  "bun",
+  "messy",
+  "long",
+  "ponytail",
+  "none"
+ ],
+ "eases": [
+  "smooth",
+  "in",
+  "out",
+  "linear"
+ ],
+ "limits": {
+  "stampChars": 22,
+  "shotMin": 2.5,
+  "shotMax": 6.5,
+  "actors": 16
+ },
+ "palettes": {
+  "dusk": "warm dusk / tense / spooky street — the zombie POC palette (orange sky over violet night)",
+  "day": "bright midday — pools, parks, sport, kids, everyday fun (clear blue sky, saturated toys)",
+  "neon": "night party / night market / sci-fi — dark violet night, glowing magenta + cyan",
+  "pastel": "soft toy-box / bedtime / cute — low contrast candy colours, cream paper"
+ },
+ "moods": {
+  "day": "noon sun, short shadows",
+  "golden": "late afternoon, long warm shadows",
+  "dusk": "sunset sky, lamps coming on",
+  "night": "moonlight, lamps and windows carry the scene",
+  "party": "neon night: magenta key, cyan rim, all lamps on"
+ },
+ "poses": {
+  "stand": "idle, small breathing sway",
+  "wave": "both arms waving overhead",
+  "hi": "one-hand hello",
+  "cheer": "jumping for joy, fists up",
+  "clap": "clapping in front of the chest",
+  "point": "points ahead with the right arm",
+  "proud": "hands on hips, chin up",
+  "whistle": "lifeguard: whistle at the mouth, other hand on hip",
+  "shrug": "palms up, 'what?'",
+  "laugh": "holding the belly, shaking with laughter",
+  "sheepish": "small wave, head tilted (oops)",
+  "recoil": "leaning back, hands up (shock)",
+  "ready": "crouched, arms swinging back — about to jump",
+  "tuck": "cannonball: knees hugged to the chest (use in jump.pose)",
+  "dive": "arms straight over the head, body straight (use in jump.pose)",
+  "starfish": "spread-eagle in the air (belly-flop)",
+  "tread": "treading water (place the actor at water level)",
+  "float": "floating on the back, arms out (use with tilt: [-1.45, 0, -0.75])",
+  "lounge": "lying back on a deck chair, hands behind the head",
+  "sit": "sitting upright on a chair / bench, hands on knees",
+  "sitEat": "sitting, right hand to the mouth",
+  "sitGround": "cross-legged on the ground",
+  "crouch": "hiding low, looking around",
+  "holdUp": "trophy / prize held high with both hands",
+  "dance": "silly dance, arms pumping",
+  "hammer": "hammering at a wall (left hand holds the plank)",
+  "claw": "zombie at a barricade, arms high, clawing",
+  "flail": "thrown through the air, limbs flailing"
+ },
+ "gaits": {
+  "walk": "everyday walk",
+  "run": "sprint",
+  "shamble": "zombie drag-foot shamble",
+  "carry": "walking with both arms holding something in front",
+  "old": "slow stooped walk",
+  "waddle": "duck-like waddle, arms out",
+  "swim": "front crawl lying in the water (auto tilt)"
+ },
+ "cam_presets": {
+  "hero": {
+   "use": "the diorama look: three-quarter, whole slab fitted to the frame",
+   "az": 38,
+   "el": 30,
+   "dist": "fit",
+   "fov": 20
+  },
+  "wide": {
+   "use": "lower three-quarter, slab fitted wider (establishing)",
+   "az": 24,
+   "el": 20,
+   "dist": "fit",
+   "fov": 20
+  },
+  "top": {
+   "use": "high bird's-eye over the slab",
+   "az": 10,
+   "el": 62,
+   "dist": "fit",
+   "fov": 20
+  },
+  "mid": {
+   "use": "medium shot on the target / followed actor (people read well)",
+   "az": 30,
+   "el": 18,
+   "dist": 13,
+   "fov": 22
+  },
+  "close": {
+   "use": "close-up on an actor (chest up)",
+   "az": 20,
+   "el": 10,
+   "dist": 6,
+   "fov": 24
+  },
+  "low": {
+   "use": "low hero angle looking up",
+   "az": 28,
+   "el": 5,
+   "dist": 7,
+   "fov": 26
+  },
+  "side": {
+   "use": "flat side view (races, jumps across the frame)",
+   "az": 90,
+   "el": 8,
+   "dist": 12,
+   "fov": 22
+  },
+  "front": {
+   "use": "straight-on front view",
+   "az": 0,
+   "el": 14,
+   "dist": 12,
+   "fov": 20
+  }
+ },
+ "cam_moves": {
+  "still": "no move",
+  "push": "slow push in (dist × 1 → 1-amount)",
+  "pull": "pull back (dist × 1-amount → 1)",
+  "orbit": "orbit by amount degrees (default 18)",
+  "rise": "crane up by amount degrees of elevation (default 10)",
+  "drop": "crane down",
+  "pan": "slide the target along X by amount metres (default 1.5)",
+  "track": "follow the 'follow' actor every frame",
+  "to": "ease to the 'to' pose ({ az, el, dist, tg, fov }) between t0 and t1",
+  "shake": "handheld shake (amount metres)"
+ },
+ "sets": {
+  "pool": {
+   "use": "neighbourhood swimming pool: diving board, lifeguard chair, deck chairs, palms",
+   "mood": "day",
+   "palette": "day",
+   "slab": {
+    "w": 11,
+    "d": 11,
+    "depth": 0.8,
+    "top": "#f3eddf",
+    "tile": true,
+    "side": "#c9bda9",
+    "hole": {
+     "x": 0.3,
+     "z": 0.4,
+     "w": 6.4,
+     "d": 4,
+     "depth": 1.5,
+     "wall": "#67bfc4"
+    }
+   },
+   "props": [
+    {
+     "id": "water",
+     "kind": "pool-water",
+     "at": [
+      0.3,
+      0.4
+     ]
+    },
+    {
+     "id": "board",
+     "kind": "diving-board",
+     "at": [
+      -3.75,
+      0.4
+     ]
+    },
+    {
+     "id": "ladder",
+     "kind": "pool-ladder",
+     "at": [
+      3.2,
+      -1.45
+     ]
+    },
+    {
+     "id": "guardchair",
+     "kind": "lifeguard-chair",
+     "at": [
+      4.5,
+      -2.6
+     ]
+    },
+    {
+     "id": "chair1",
+     "kind": "deck-chair",
+     "at": [
+      -1.6,
+      -3.35
+     ]
+    },
+    {
+     "id": "chair2",
+     "kind": "deck-chair",
+     "at": [
+      -0.3,
+      -3.35
+     ]
+    },
+    {
+     "id": "umbrella",
+     "kind": "umbrella",
+     "at": [
+      -0.95,
+      -4.2
+     ]
+    },
+    {
+     "id": "palm1",
+     "kind": "palm",
+     "at": [
+      -4.4,
+      -4.3
+     ]
+    },
+    {
+     "id": "palm2",
+     "kind": "palm",
+     "at": [
+      4.4,
+      -4.6
+     ]
+    },
+    {
+     "id": "ring",
+     "kind": "float-ring",
+     "at": [
+      1.9,
+      1.6
+     ]
+    },
+    {
+     "id": "duck",
+     "kind": "duck",
+     "at": [
+      -0.6,
+      -0.5
+     ]
+    },
+    {
+     "id": "towel",
+     "kind": "towel",
+     "at": [
+      2,
+      -3.4
+     ]
+    },
+    {
+     "id": "cooler",
+     "kind": "cooler",
+     "at": [
+      1.1,
+      -3.6
+     ]
+    },
+    {
+     "id": "fence1",
+     "kind": "fence",
+     "at": [
+      -2.6,
+      -5.3
+     ]
+    },
+    {
+     "id": "fence2",
+     "kind": "fence",
+     "at": [
+      1.6,
+      -5.3
+     ]
+    },
+    {
+     "id": "plant1",
+     "kind": "plant",
+     "at": [
+      -4.8,
+      4.6
+     ]
+    },
+    {
+     "id": "plant2",
+     "kind": "plant",
+     "at": [
+      4.8,
+      4.6
+     ]
+    },
+    {
+     "id": "banner",
+     "kind": "banner",
+     "at": [
+      0.3,
+      -4.9
+     ]
+    }
+   ]
+  },
+  "street": {
+   "use": "street corner: two-storey shop, road with crossing, lamp, car, cones (the zombie POC set, tidied)",
+   "mood": "dusk",
+   "palette": "dusk",
+   "slab": {
+    "w": 12,
+    "d": 12,
+    "depth": 0.7,
+    "top": "#454a55",
+    "road": true,
+    "side": "#3c3936"
+   },
+   "props": [
+    {
+     "id": "shop",
+     "kind": "shop",
+     "at": [
+      -2,
+      -4.1
+     ]
+    },
+    {
+     "id": "lamp",
+     "kind": "lamp",
+     "at": [
+      2.6,
+      -1.6
+     ]
+    },
+    {
+     "id": "car",
+     "kind": "car",
+     "at": [
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "id": "barrel",
+     "kind": "barrel-fire",
+     "at": [
+      -5,
+      0.3
+     ]
+    },
+    {
+     "id": "cone1",
+     "kind": "cone",
+     "at": [
+      0.9,
+      1.1
+     ]
+    },
+    {
+     "id": "cone2",
+     "kind": "cone",
+     "at": [
+      -1.6,
+      3.4
+     ]
+    },
+    {
+     "id": "dumpster",
+     "kind": "dumpster",
+     "at": [
+      4.6,
+      -4.4
+     ]
+    },
+    {
+     "id": "bench",
+     "kind": "bench",
+     "at": [
+      -4.2,
+      -1.3
+     ]
+    },
+    {
+     "id": "tree",
+     "kind": "tree",
+     "at": [
+      4.7,
+      -1.4
+     ]
+    }
+   ]
+  },
+  "market": {
+   "use": "night market plaza: three stalls, lantern strings, tables, food cart",
+   "mood": "party",
+   "palette": "neon",
+   "slab": {
+    "w": 11,
+    "d": 11,
+    "depth": 0.7,
+    "top": "#8a7a6a",
+    "tile": true,
+    "side": "#3a2418"
+   },
+   "props": [
+    {
+     "id": "stall1",
+     "kind": "stall",
+     "at": [
+      -3.3,
+      -3.4
+     ]
+    },
+    {
+     "id": "stall2",
+     "kind": "stall",
+     "at": [
+      0,
+      -3.6
+     ]
+    },
+    {
+     "id": "stall3",
+     "kind": "stall",
+     "at": [
+      3.3,
+      -3.4
+     ]
+    },
+    {
+     "id": "lanterns1",
+     "kind": "lanterns",
+     "at": [
+      0,
+      -2
+     ]
+    },
+    {
+     "id": "lanterns2",
+     "kind": "lanterns",
+     "at": [
+      0,
+      1.4
+     ]
+    },
+    {
+     "id": "table1",
+     "kind": "table",
+     "at": [
+      -2.2,
+      1.2
+     ]
+    },
+    {
+     "id": "stool1",
+     "kind": "stool",
+     "at": [
+      -2.9,
+      1.2
+     ]
+    },
+    {
+     "id": "stool2",
+     "kind": "stool",
+     "at": [
+      -1.5,
+      1.2
+     ]
+    },
+    {
+     "id": "table2",
+     "kind": "table",
+     "at": [
+      1.8,
+      2.4
+     ]
+    },
+    {
+     "id": "stool3",
+     "kind": "stool",
+     "at": [
+      1.1,
+      2.4
+     ]
+    },
+    {
+     "id": "stool4",
+     "kind": "stool",
+     "at": [
+      2.5,
+      2.4
+     ]
+    },
+    {
+     "id": "cart",
+     "kind": "cart",
+     "at": [
+      4.3,
+      0.6
+     ]
+    },
+    {
+     "id": "crate1",
+     "kind": "crate",
+     "at": [
+      -4.6,
+      -0.6
+     ]
+    },
+    {
+     "id": "crate2",
+     "kind": "crate",
+     "at": [
+      -4.5,
+      0.1
+     ]
+    },
+    {
+     "id": "plant1",
+     "kind": "plant",
+     "at": [
+      -4.7,
+      4.5
+     ]
+    },
+    {
+     "id": "bush1",
+     "kind": "bush",
+     "at": [
+      4.5,
+      4.4
+     ]
+    }
+   ]
+  }
+ },
+ "props": {
+  "pool-water": {
+   "use": "pool water surface + tiled basin (sits in the slab hole of the pool set)",
+   "size": [
+    6.4,
+    0.3,
+    4
+   ],
+   "group": "pool"
+  },
+  "diving-board": {
+   "use": "diving board on a stand, sticks out +X",
+   "size": [
+    2.6,
+    0.7,
+    0.6
+   ],
+   "group": "pool"
+  },
+  "pool-ladder": {
+   "use": "chrome pool ladder",
+   "size": [
+    0.6,
+    1.1,
+    0.4
+   ],
+   "group": "pool"
+  },
+  "lifeguard-chair": {
+   "use": "tall white lifeguard chair",
+   "size": [
+    1,
+    2.4,
+    1
+   ],
+   "group": "pool"
+  },
+  "deck-chair": {
+   "use": "reclining deck chair (lounge pose fits)",
+   "size": [
+    0.7,
+    0.6,
+    1.8
+   ],
+   "group": "pool"
+  },
+  "umbrella": {
+   "use": "striped beach umbrella",
+   "size": [
+    2.2,
+    2.4,
+    2.2
+   ],
+   "group": "pool"
+  },
+  "palm": {
+   "use": "palm tree",
+   "size": [
+    2.4,
+    3.6,
+    2.4
+   ],
+   "group": "nature"
+  },
+  "float-ring": {
+   "use": "inflatable ring (floats on water)",
+   "size": [
+    0.9,
+    0.25,
+    0.9
+   ],
+   "group": "pool"
+  },
+  "duck": {
+   "use": "big rubber duck",
+   "size": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "group": "pool"
+  },
+  "towel": {
+   "use": "beach towel on the ground",
+   "size": [
+    0.8,
+    0.03,
+    1.6
+   ],
+   "group": "pool"
+  },
+  "cooler": {
+   "use": "drinks cooler box",
+   "size": [
+    0.7,
+    0.5,
+    0.45
+   ],
+   "group": "pool"
+  },
+  "fence": {
+   "use": "low picket fence segment (4 m)",
+   "size": [
+    4,
+    0.9,
+    0.12
+   ],
+   "group": "town"
+  },
+  "plant": {
+   "use": "potted plant",
+   "size": [
+    0.6,
+    1,
+    0.6
+   ],
+   "group": "nature"
+  },
+  "bush": {
+   "use": "round bush",
+   "size": [
+    1.2,
+    0.9,
+    1.2
+   ],
+   "group": "nature"
+  },
+  "tree": {
+   "use": "round leafy tree",
+   "size": [
+    2.2,
+    3.6,
+    2.2
+   ],
+   "group": "nature"
+  },
+  "banner": {
+   "use": "string of pennant flags between two poles (6 m)",
+   "size": [
+    6,
+    2.6,
+    0.2
+   ],
+   "group": "party"
+  },
+  "podium": {
+   "use": "winners' podium 1-2-3",
+   "size": [
+    2.4,
+    0.9,
+    0.8
+   ],
+   "group": "party"
+  },
+  "judge-table": {
+   "use": "judges' table with score cards",
+   "size": [
+    2,
+    1,
+    0.7
+   ],
+   "group": "party"
+  },
+  "shop": {
+   "use": "two-storey corner shop with awning and flat roof (parapet)",
+   "size": [
+    7.2,
+    5.9,
+    3.4
+   ],
+   "group": "town"
+  },
+  "lamp": {
+   "use": "street lamp (lights up in dusk/night moods)",
+   "size": [
+    1.2,
+    4.3,
+    0.3
+   ],
+   "group": "town"
+  },
+  "car": {
+   "use": "small hatchback car",
+   "size": [
+    3,
+    1.5,
+    1.5
+   ],
+   "group": "town"
+  },
+  "barrel-fire": {
+   "use": "oil drum with flames",
+   "size": [
+    0.7,
+    1.3,
+    0.7
+   ],
+   "group": "town"
+  },
+  "cone": {
+   "use": "traffic cone",
+   "size": [
+    0.36,
+    0.45,
+    0.36
+   ],
+   "group": "town"
+  },
+  "dumpster": {
+   "use": "green dumpster",
+   "size": [
+    1.6,
+    1.1,
+    1
+   ],
+   "group": "town"
+  },
+  "bench": {
+   "use": "park bench",
+   "size": [
+    1.6,
+    0.8,
+    0.5
+   ],
+   "group": "town"
+  },
+  "crate": {
+   "use": "wooden crate",
+   "size": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "group": "town"
+  },
+  "stall": {
+   "use": "market stall with striped awning and goods",
+   "size": [
+    2.4,
+    2.5,
+    1.4
+   ],
+   "group": "market"
+  },
+  "lanterns": {
+   "use": "string of glowing lanterns (6 m)",
+   "size": [
+    6,
+    3,
+    0.3
+   ],
+   "group": "market"
+  },
+  "table": {
+   "use": "small table",
+   "size": [
+    1,
+    0.75,
+    0.7
+   ],
+   "group": "market"
+  },
+  "stool": {
+   "use": "plastic stool",
+   "size": [
+    0.35,
+    0.45,
+    0.35
+   ],
+   "group": "market"
+  },
+  "cart": {
+   "use": "food cart with umbrella and steam",
+   "size": [
+    1.8,
+    2.2,
+    1
+   ],
+   "group": "market"
+  },
+  "heli": {
+   "use": "helicopter, rotor drawn as a motion-blur disc when spinning (spin: 1)",
+   "size": [
+    2,
+    2.4,
+    6.5
+   ],
+   "group": "vehicle"
+  },
+  "ball": {
+   "use": "beach ball",
+   "size": [
+    0.4,
+    0.4,
+    0.4
+   ],
+   "hold": true,
+   "group": "hand"
+  },
+  "trophy": {
+   "use": "gold trophy cup (hand prop: hold)",
+   "size": [
+    0.3,
+    0.45,
+    0.3
+   ],
+   "hold": true,
+   "group": "hand"
+  },
+  "flare": {
+   "use": "red road flare with smoke (hand prop)",
+   "size": [
+    0.1,
+    0.35,
+    0.1
+   ],
+   "hold": true,
+   "group": "hand"
+  },
+  "hammer": {
+   "use": "hammer (hand prop)",
+   "size": [
+    0.16,
+    0.4,
+    0.06
+   ],
+   "hold": true,
+   "group": "hand"
+  },
+  "scorecard": {
+   "use": "judge's score card (hand prop, color sets the card)",
+   "size": [
+    0.35,
+    0.3,
+    0.02
+   ],
+   "hold": true,
+   "group": "hand"
+  },
+  "drink": {
+   "use": "coconut / cup with a straw (hand prop)",
+   "size": [
+    0.14,
+    0.25,
+    0.14
+   ],
+   "hold": true,
+   "group": "hand"
+  }
+ },
+ "fx": {
+  "splash": {
+   "use": "water burst + foam + rings (auto on a jump that lands in water)",
+   "keys": [
+    "at",
+    "t",
+    "power"
+   ]
+  },
+  "ripples": {
+   "use": "expanding rings on the water",
+   "keys": [
+    "at",
+    "t",
+    "n"
+   ]
+  },
+  "wake": {
+   "use": "foam trail + rings behind a moving actor (swimmers)",
+   "keys": [
+    "who",
+    "from",
+    "to"
+   ]
+  },
+  "confetti": {
+   "use": "falling confetti over the slab",
+   "keys": [
+    "t",
+    "at",
+    "n"
+   ]
+  },
+  "smoke": {
+   "use": "rising smoke puffs",
+   "keys": [
+    "at",
+    "from",
+    "to"
+   ]
+  },
+  "sparkle": {
+   "use": "little star glints around a point (prizes, 'ding')",
+   "keys": [
+    "at",
+    "t",
+    "n",
+    "color"
+   ]
+  }
+ },
+ "pose_format": "{ j: { joint: [x, y, z] radians }, o: [[joint, axis 0|1|2, amp, freq rad/s, phase]], drop?, lift?, use? } — joints: torso head shoulderL/R elbowL/R wristL/R hipL/R kneeL/R ankleL/R pelvis",
+ "time_spec": "number = seconds from the shot start · \"@key\" line start · \"@key:word\" when that word is spoken · suffix +0.3 / -0.2"
+}

@@ -1,0 +1,15 @@
+/* st.css - sticker-explainer base: font, reset, the canvas stage, the red data-error card. Every sticker and the subtitles are painted ON the canvas by st-kit.js. */
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 700; src: url("fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 800; src: url("fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #dde6ef; font-family: "Kanit", sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.clip { position: absolute; inset: 0; }
+#stage canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#captions { display: none; }
+#sterr { position: absolute; left: 60px; right: 60px; top: 300px; z-index: 99; background: #b3121a; color: #fff; border: 6px solid #fff; border-radius: 22px; padding: 28px 32px; font: 600 30px/1.35 "Kanit", sans-serif; }
+#sterr b { display: block; font-size: 38px; margin-bottom: 14px; }
+#sterr p { margin: 0 0 12px; word-break: break-word; }
+#sterr i { display: block; font-style: normal; opacity: 0.85; font-size: 26px; }
+/* genhaha:51a2907c7c1c */

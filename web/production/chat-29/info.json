@@ -1,0 +1,22 @@
+{
+  "id": "chat-29",
+  "type": "chat",
+  "group_index": 0,
+  "title": "ของฝากเพื่อน · คุยกับเพื่อน",
+  "duration_s": 13.451416,
+  "video": "/production/chat-29/video.mp4",
+  "poster": "/production/chat-29/poster.jpg",
+  "captions": "/production/chat-29/captions.srt",
+  "script": "/production/chat-29/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "9fc58826594e14fd773cdce817b6c392157cbd35bdbe47ac40f4d8baff9c06f7",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

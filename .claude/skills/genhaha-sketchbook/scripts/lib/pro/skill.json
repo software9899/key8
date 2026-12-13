@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-sketchbook",
+  "var": "SB",
+  "driver": "sketchbook",
+  "prefix": "SB",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (self-drawing SVG ink strokes on paper)"
+}

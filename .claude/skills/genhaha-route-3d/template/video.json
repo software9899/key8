@@ -1,0 +1,25 @@
+{
+  "name": "{{SLUG}}",
+  "title": "{{TITLE}}",
+  "created": "{{DATE}}",
+  "mode": "narrated",
+  "aspect": "{{ASPECT}}",
+  "width": {{W}},
+  "height": {{H}},
+  "voice": { "voice": "{{VOICE}}", "language": "{{LANG}}", "rate": {{RATE}} },
+  "gap_phrase": 0.2,
+  "gap_shot": 0.3,
+  "tail": 2,
+  "music": { "mood": "calm", "level": 0.12 },
+  "sfx": { "scene_cut": "whoosh" },
+  "thumbnail": { "mode": "frame", "at": 1.2, "title": "" },
+  "cover": { "seconds": 0.1 },
+  "story": { "logline": "", "source": "", "fact_notes": "" },
+  "publish": {
+    "title": null,
+    "caption": null,
+    "hashtags": [],
+    "sources": [],
+    "ai_disclosure": "{{DISCLOSURE}}"
+  }
+}

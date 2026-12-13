@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db -> skills). All text Thai + English. mode: local (runs on the user's computer). access: free. style: swiss-motion. sort: list order.",
+  "name": "สวิสโมชัน ตัวอักษรเรขาคณิตบนกริด (Swiss motion)",
+  "name_en": "Swiss motion: geometric type and shapes on a grid (free)",
+  "summary": "ทำคลิปอธิบายแนวตั้ง 9:16 สไตล์โปสเตอร์สวิส ตัวอักษรใหญ่ ตัวเลขยักษ์ เส้นกริด แท่งกราฟ วงแหวน และรูปทรง 32 แบบที่วาดจากโค้ด ฉาก 8 แบบ (ตัวเลขใหญ่ เทียบสองฝั่ง ตัดคำ ไทม์ไลน์ ลิสต์ คำพูด แท่งอันดับ แผนภาพกริด) สีให้เลือก 4 ชุด ท่าเข้าฉาก 6 แบบ ซับคาราโอเกะ เสียงพากย์ไทยฟรี (edge-tts) ฟรีสำหรับทุกคนบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make vertical 9:16 explainers in a Swiss poster style: big type, giant numbers, grid lines, bars, rings and 32 geometric pieces drawn in code. 8 scene types (giant number, compare, word-cut statement, timeline, list, quote, ranked bars, grid diagram), 4 palettes, 6 motion presets, karaoke subtitles, a free edge-tts voice. Free for everyone on your computer, no API key",
+  "kind": "skill",
+  "style": "swiss-motion",
+  "access": "free",
+  "mode": "local",
+  "sort": 91
+}

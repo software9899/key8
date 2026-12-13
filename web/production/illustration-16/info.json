@@ -1,0 +1,22 @@
+{
+  "id": "illustration-16",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "เดินทางผิดฝั่ง · มุมเล็กของวัน",
+  "duration_s": 12.166504,
+  "video": "/production/illustration-16/video.mp4",
+  "poster": "/production/illustration-16/poster.jpg",
+  "captions": "/production/illustration-16/captions.srt",
+  "script": "/production/illustration-16/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "e65ef713f755510a58b37e1761f2a54fedc0e11bab6e0ddae66976293d971588",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Route 3D demo "แอปบอก 25 นาที ชีวิตจริงชั่วโมงครึ่ง" (an original story, fictional city, illustrative numbers). One <section data-shot> per shot id in captions.js (`route-3d voice` retimes them). The picture is SCENE (pure data, shots keyed by id).
+     Never edit engine/*. Portrait 1080x1920 only. The city is a FICTIONAL procedural model city, not a real map. Valid names are checked: errors show as a red card and in `route-3d check`. -->
+<html lang="{{LANG}}" data-resolution="{{RES}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <title>{{TITLE}}</title>
+    <script>
+      // HyperFrames waits for this promise before capturing (the module script at the end builds the WebGL city)
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.route = new Promise((res) => { window.__rtReady = res; });
+    </script>
+    <script src="vendor/gsap.min.js"></script>
+    <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="engine/motion.js"></script>
+    <script src="engine/rt-themes.js"></script>
+    <script src="engine/rt-icons.js"></script>
+    <script src="engine/rt-validate.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <style>
+      html, body, #root, section.clip { width: {{W}}px; height: {{H}}px; }
+      body { --sub-top: {{SUBTOP}}px; }
+      #rterr { position: absolute; left: 40px; right: 40px; top: 260px; z-index: 80; background: #b3261e; color: #fff; padding: 28px 32px; border-radius: 24px; font: 600 30px/1.35 "Kanit", sans-serif; }
+      #rterr p { margin-top: 12px; font-weight: 400; font-size: 24px; word-break: break-word; }
+    </style>
+  </head>
+  <body class="{{ORIENT}}">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28.2" data-width="{{W}}" data-height="{{H}}">
+      <div id="stage" class="clip" data-start="0" data-duration="28.2" data-track-index="0">
+        <canvas id="gl" width="{{W}}" height="{{H}}" data-layout-allow-overflow></canvas>
+        <div id="rtui"></div>
+      </div>
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="3.6" data-track-index="1"></section>
+      <section id="sc-go" class="clip" data-shot="go" data-start="3.6" data-duration="7.4" data-track-index="2"></section>
+      <section id="sc-way" class="clip" data-shot="way" data-start="7.4" data-duration="10.8" data-track-index="3"></section>
+      <section id="sc-near" class="clip" data-shot="near" data-start="10.8" data-duration="13.9" data-track-index="1"></section>
+      <section id="sc-arrive" class="clip" data-shot="arrive" data-start="13.9" data-duration="17" data-track-index="2"></section>
+      <section id="sc-twist" class="clip" data-shot="twist" data-start="17" data-duration="21.2" data-track-index="3"></section>
+      <section id="sc-cost" class="clip" data-shot="cost" data-start="21.2" data-duration="24.6" data-track-index="1"></section>
+      <section id="sc-end" class="clip" data-shot="end" data-start="24.6" data-duration="28.2" data-track-index="2"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="28.2" data-track-index="20" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="28.2" data-track-index="21"></div>
+      <div id="chrome" class="clip" data-start="0" data-duration="28.2" data-track-index="22"></div>
+    </div>
+    <script>
+const SCENE = {
+  theme: "day", recipe: "commute", seed: 7, mode: "car",
+  route: { preset: "commute" },
+  stops: [
+    { name: "คอนโด อารีย์", icon: "house", sub: "07:30 ออกจากบ้าน" },
+    { name: "ออฟฟิศ สีลม", icon: "briefcase" },
+  ],
+  legs: [{ mode: "car", minutes: 25, km: 12, start: "@b1-0.15", arrive: "@c1:ถึง" }],
+  labels: [{ text: "อารีย์", at: [-4, 1.5] }, { text: "ราชเทวี", at: [-3, -2.5] }, { text: "สยาม", at: [2, -2.5] }, { text: "คลองแสนแสบ", at: [3.5, -4.5] }, { text: "ลุมพินี", at: [4, -8.5] }],
+  eta: { twist: { at: "@d1:ชั่วโมงครึ่ง", text: "ชีวิตจริง 1 ชม. 30 นาที" } },
+  shots: {
+    hook: { cam: "establish" }, go: { cam: "follow" }, way: { cam: "chase" }, near: { cam: "top" },
+    arrive: { cam: "pin" }, twist: { cam: "overview" }, cost: { cam: "orbit" }, end: { cam: "crane", in: "glide" },
+  },
+  cards: [
+    { type: "hook", at: 0.3, until: "@b1", title: "แอปบอก 25 นาที", sub: "อารีย์ → สีลม · เช้าวันจันทร์", icon: "navigation" },
+    { type: "landmark", at: "@b2:สยาม", title: "สยาม", sub: "ไฟเขียวตลอดทาง", icon: "traffic-cone", near: 0.42 },
+    { type: "minimap", at: "@b3", until: "@b3.end" },
+    { type: "compare", at: "@d1-0.1", until: "@d1.end", title: "25 นาที จริงเหรอ?", rows: [
+      { icon: "navigation", label: "แอปบอก", value: "25 นาที", bar: 0.28, tone: "ok" },
+      { icon: "car-front", label: "ชีวิตจริง", value: "1 ชม. 30 นาที", bar: 1, tone: "bad" },
+    ] },
+    { type: "stat", at: "@d2", value: 200, unit: "บาท", label: "น้ำมัน + ที่จอด ต่อวัน (สมมติ)", icon: "wallet" },
+    { type: "question", at: "@e1", title: "คุณใช้เวลากี่นาที?", sub: "เมืองจำลอง ตัวเลขสมมติ", icon: "message-circle-question" },
+  ],
+};
+    </script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module">
+      // ---- engine (do not edit): validate the data, build the city, draw the subtitles ----
+      const root = document.querySelector("#root"), total = +root.dataset.duration;
+      const V = (window.__RT_VALIDATION = { errors: [], warnings: [] });
+      const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const showProblems = (list) => {
+        V.errors.push(...list);
+        const d = document.createElement("div"); d.id = "rterr";
+        d.innerHTML = "<b>SCENE data error (" + list.length + ")</b>" + list.slice(0, 4).map((p) => "<p>" + esc(p.length > 520 ? p.slice(0, 520) + " …" : p) + "</p>").join("");
+        root.appendChild(d);
+        tl.to({}, { duration: total }, 0);
+        console.error("route-3d: " + list.join("\n"));
+      };
+      try {
+        if (typeof SCENE === "undefined") throw Object.assign(new Error("no SCENE"), { problems: ["index.html must define const SCENE = { stops: [...], legs: [...], cards: [...] };"] });
+        if (SCENE.shots && typeof SCENE.shots === "object" && !Array.isArray(SCENE.shots)) SCENE.shots = Object.entries(SCENE.shots).map(([id, o]) => ({ ...(o && typeof o === "object" ? o : {}), id }));   // the kit wants an array
+        window.RT_SCENE = SCENE;
+        const r = window.RT_VALIDATE(SCENE, { captions: window.CAPTIONS, total });
+        const nice = (m) => String(m).replace(/RT_SCENE/g, "SCENE").replace(/\bcaptions\.js\b/g, "captions.js").replace(/\bscene\.js\b/g, "the SCENE in index.html");
+        r.warnings.forEach((w) => V.warnings.push(nice(w.msg)));
+        if (r.errors.length) throw Object.assign(new Error("invalid SCENE"), { problems: r.errors.map((e) => nice(e.msg)) });
+        const { build } = await import("./engine/rt-kit.mjs");
+        const M = Motion(tl);
+        build(tl, SCENE, M);
+        M.subtitles({ avTop: null });
+        tl.seek(0);
+      } catch (e) { showProblems(e.problems || ["engine error: " + (e && e.message ? e.message : e)]); }
+      finally { window.__RT_READY = true; window.__rtReady && window.__rtReady(); }
+    </script>
+  </body>
+</html>
+<!-- genhaha:24ef824db524 -->

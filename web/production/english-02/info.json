@@ -1,0 +1,22 @@
+{
+  "id": "english-02",
+  "type": "english",
+  "group_index": 0,
+  "title": "สั่งกาแฟ",
+  "duration_s": 11.640136,
+  "video": "/production/english-02/video.mp4",
+  "poster": "/production/english-02/poster.jpg",
+  "captions": "/production/english-02/captions.srt",
+  "script": "/production/english-02/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "6c8606e63e310bea1c3eb6c5114e3f6358304fe2e41763b58c0ff51c3b84b804",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

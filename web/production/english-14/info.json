@@ -1,0 +1,22 @@
+{
+  "id": "english-14",
+  "type": "english",
+  "group_index": 0,
+  "title": "ครอบครัว",
+  "duration_s": 12.43986,
+  "video": "/production/english-14/video.mp4",
+  "poster": "/production/english-14/poster.jpg",
+  "captions": "/production/english-14/captions.srt",
+  "script": "/production/english-14/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "8a7a90c26664762769306039d662e4fe88e4810aec29b9b72f6f318ea8b7ffc1",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

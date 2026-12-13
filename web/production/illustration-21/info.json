@@ -1,0 +1,22 @@
+{
+  "id": "illustration-21",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "วันลองเส้นทางใหม่ · มุมเล็กของวัน",
+  "duration_s": 12.246907,
+  "video": "/production/illustration-21/video.mp4",
+  "poster": "/production/illustration-21/poster.jpg",
+  "captions": "/production/illustration-21/captions.srt",
+  "script": "/production/illustration-21/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "cd36b48b62b39bd6a2e7e53b8b928b758d1d95315fd548b60e5ed8841384e277",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

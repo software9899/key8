@@ -1,0 +1,22 @@
+{
+  "id": "illustration-12",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "ตู้เย็นกับโพสต์อิท · มุมเล็กของวัน",
+  "duration_s": 11.43986,
+  "video": "/production/illustration-12/video.mp4",
+  "poster": "/production/illustration-12/poster.jpg",
+  "captions": "/production/illustration-12/captions.srt",
+  "script": "/production/illustration-12/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "31d81d4e835b6d8a8e26c96bfcd6d799055ce74e17054b6883c5ff8f36ab84aa",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

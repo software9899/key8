@@ -1,0 +1,257 @@
+<!doctype html>
+<!-- Sketchbook demo "ทำไมหมู่บ้านนี้ไม่มีใครล็อกประตู" (an original folk tale). One <section data-shot> per shot id in captions.js (`sketchbook voice` retimes them).
+     Every shot is a page DRAWN stroke by stroke in SCENE (items back -> front, all code, pure functions of time). Never edit engine/*.
+     16:9 and 9:16 use this same SCENE: the world is 1920x1080 px; in 9:16 the page shows a vertical vignette that crops the world with the camera.
+     Per-aspect tweaks are data: item.tall / item.wide = option overrides ({ x, y, s, hide: true ... }), item.only = "tall"|"wide", shot.tallCam / shot.wideCam. -->
+<html lang="{{LANG}}" data-resolution="{{RES}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <title>{{TITLE}}</title>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="engine/validate.js"></script>
+    <script src="engine/motion.js"></script>
+    <script src="engine/sk-kit.js"></script>
+    <script src="engine/sk-art.js"></script>
+    <script src="engine/sk-fx.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <link rel="stylesheet" href="engine/sketchbook.css" />
+  </head>
+  <body class="theme-sketch {{ORIENT}}">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="57" data-width="{{W}}" data-height="{{H}}">
+      <div id="stage" class="clip" data-start="0" data-duration="57" data-track-index="0"></div>
+      <section id="sc-village" class="clip" data-shot="village" data-start="0" data-duration="5.0" data-track-index="1"></section>
+      <section id="sc-doors" class="clip" data-shot="doors" data-start="4.7" data-duration="4.3" data-track-index="2"></section>
+      <section id="sc-bells" class="clip" data-shot="bells" data-start="8.7" data-duration="5.3" data-track-index="3"></section>
+      <section id="sc-arrive" class="clip" data-shot="arrive" data-start="13.7" data-duration="5.3" data-track-index="4"></section>
+      <section id="sc-walk" class="clip" data-shot="walk" data-start="18.7" data-duration="4.3" data-track-index="5"></section>
+      <section id="sc-wonder" class="clip" data-shot="wonder" data-start="22.7" data-duration="4.3" data-track-index="6"></section>
+      <section id="sc-rain" class="clip" data-shot="rain" data-start="26.7" data-duration="4.3" data-track-index="7"></section>
+      <section id="sc-huddle" class="clip" data-shot="huddle" data-start="30.7" data-duration="4.3" data-track-index="8"></section>
+      <section id="sc-pull" class="clip" data-shot="pull" data-start="34.7" data-duration="4.3" data-track-index="9"></section>
+      <section id="sc-ring" class="clip" data-shot="ring" data-start="38.7" data-duration="4.3" data-track-index="10"></section>
+      <section id="sc-help" class="clip" data-shot="help" data-start="42.7" data-duration="5.3" data-track-index="11"></section>
+      <section id="sc-warm" class="clip" data-shot="warm" data-start="47.7" data-duration="5.3" data-track-index="12"></section>
+      <section id="sc-end" class="clip" data-shot="end" data-start="52.7" data-duration="4.3" data-track-index="13"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="57" data-track-index="20" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="57" data-track-index="21"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+
+      // ---------- helpers: the village is data ----------
+      // A house row: ROW[i] = wide position; T = its place in the 9:16 layout (null = not shown in 9:16, undefined = keep the wide spot and let the tall camera scroll).
+      const ST = 70, OV = 26;                                                   // house stilt height / roof overhang (engine defaults)
+      const bellPt = (h, s = 1) => [h.x + s * (-h.w / 2 - OV + 22), h.y + s * (-ST - h.h + 12)];
+      const doorC = (h) => [h.x + h.w * 0.25, h.y - ST - h.h * 0.4];           // centre of the door opening
+      const ROW = [
+        { x: 330, y: 780, w: 250, h: 140, T: null },
+        { x: 760, y: 770, w: 230, h: 135, T: { x: 675, y: 782, w: 200, h: 120 } },
+        { x: 1170, y: 782, w: 260, h: 145, T: { x: 965, y: 774, w: 210, h: 125 } },
+        { x: 1580, y: 772, w: 235, h: 138, T: { x: 1255, y: 782, w: 200, h: 122 } },
+      ];
+      // houses (+ their bells, + the one rope that ties the bells together). rows: houses; o.pan keeps the wide positions in 9:16
+      const village = (rows, o = {}) => {
+        const out = [];
+        rows.forEach((h, i) => {
+          const tt = o.pan ? undefined : h.T === undefined ? undefined : h.T ? { x: h.T.x, y: h.T.y, w: h.T.w, h: h.T.h } : null;
+          out.push({ type: "house", x: h.x, y: h.y, w: h.w, h: h.h, bell: o.ring ? { ring: o.ring + "+" + (i * 0.12).toFixed(2), phase: i * 0.8 } : true, door: o.door ?? 0.4, lit: o.lit, draw: o.draw ?? 1.3,
+            t0: (o.t0 ?? 0) + i * (o.stagger ?? 0.22), ...(tt === null ? { tall: { hide: true } } : tt ? { tall: tt } : {}) });
+        });
+        if (o.rope !== false) for (let i = 0; i + 1 < rows.length; i++) {
+          const a = rows[i], b = rows[i + 1], ta = o.pan ? a : a.T ? { ...a, ...a.T } : null, tb = o.pan ? b : b.T ? { ...b, ...b.T } : null;
+          const hide = !o.pan && (a.T === null || b.T === null);
+          out.push({ type: "line", pts: [bellPt(a), bellPt(b)], sag: 24, w: 3.2, t0: (o.t0 ?? 0) + 0.9 + i * 0.2, draw: 0.5, ...(o.pan ? {} : { tall: hide ? { hide: true } : { pts: [bellPt(ta), bellPt(tb)] } }) });
+        }
+        return out;
+      };
+      const doorGlows = (rows, op = 0.55, t0 = 0, o = {}) => rows.map((h, i) => {
+        const w = doorC(h), tt = o.pan || h.T === undefined ? undefined : h.T ? doorC({ ...h, ...h.T }) : null;
+        return { type: "glow", x: w[0], y: w[1] + 20, r: h.w * 0.62, op, t0: t0 + i * 0.1, ...(tt === null ? { tall: { hide: true } } : tt ? { tall: { x: tt[0], y: tt[1] + 20, r: h.T.w * 0.62 } } : {}) };
+      });
+      const scenery = (kind, o = {}) => [
+        { type: "sky", kind, h: 640, sun: o.sun, moon: o.moon, clouds: o.clouds ?? 3, birds: o.birds ?? 0, stars: o.stars ?? 30, draw: o.draw ?? 1.0, ...(o.sunT || o.moonT ? { tall: { sun: o.sunT, moon: o.moonT } } : {}) },
+        { type: "hills", y: 505, h: 260, amp: 55, color: "#cdb283", draw: o.draw ?? 1.0 },
+        { type: "ground", y: 690, h: 330, tufts: 26, draw: o.draw ?? 1.0 },
+        { type: "river", y: 915, h: 260, draw: o.draw ?? 1.0 },
+      ];
+      const palm = (x, y, h = 330, lean = 24, t0 = 0.5, tall) => ({ type: "tree", kind: "palm", x, y, h, lean, t0, draw: 1.1, ...(tall ? { tall } : {}) });
+      const NIGHT = { type: "tone", color: "#4b3a28", op: 0.55 };
+
+      const SCENE = {
+        accent: "#a63d24",            // the ONE colour accent (bell tassels, scarf, marks, the spoken word); everything else is sepia
+        shots: [
+          // times: seconds from shot start, "@key" (a caption line starts), "@key:คำ" (that word is spoken), "@key.end", "@key+0.3", "end-0.5"
+          // trans (how this page is entered): cut | blot | turn | wash | scribble   (+ transAt: [fx, fy] centre of the blot, transDur)
+          { shot: "village", cam: [{ t: 0, at: [960, 540], z: 1.0 }, { t: "end", at: [960, 550], z: 1.06 }],
+            items: [
+              ...scenery("day", { sun: [1540, 240, 54], sunT: [1290, 250, 54], birds: 3, clouds: 3 }),
+              palm(110, 790, 340, 26, 0.5, { x: 520 }), palm(1840, 780, 300, -22, 0.9, { x: 1420 }),
+              ...village(ROW),
+              { type: "boat", x: 1000, y: 985, s: 0.95, t0: 1.6, draw: 1.0 },
+              { type: "ripples", x: 1000, y: 1010, w: 700, h: 80, n: 7, t0: 2 },
+            ] },
+          { shot: "doors", trans: "turn", cam: [{ t: 0, at: [960, 540], z: 1.0 }, { t: "end", at: [980, 540], z: 1.05 }],
+            items: [
+              { type: "sky", kind: "dusk", h: 930, sun: [260, 470, 70], clouds: 2, draw: 0.7, tall: { sun: [650, 380, 70] } },
+              { type: "ground", y: 905, h: 200, tufts: 18, draw: 0.7 },
+              palm(1640, 960, 520, -30, 0.5, { x: 1370 }),
+              { type: "fence", x: 60, y: 940, n: 6, h: 64, t0: 0.4, tall: { hide: true } },
+              { type: "house", x: 880, y: 1060, s: 2.1, w: 260, h: 150, door: { from: 0.15, to: 0.8, t0: "@b1:ประตู", t1: "end" }, lit: true, bell: true, draw: 1.5 },
+              { type: "glow", x: 1010, y: 800, r: 300, op: 0.55, t0: "@b1:แง้ม" },
+              { type: "tone", color: "#9a7a4a", op: 0.22 },
+            ] },
+          { shot: "bells", trans: "blot", transAt: [0.5, 0.35], cam: [{ t: 0, at: [960, 540], z: 1.0 }, { t: "end", at: [1000, 500], z: 1.07 }],
+            tallCam: [{ t: 0, at: [800, 520], z: 1.0 }, { t: "end", at: [1060, 500], z: 1.05 }],
+            items: [
+              { type: "sky", kind: "dusk", h: 1100, clouds: 2, draw: 0.6 },
+              { type: "hills", y: 760, h: 300, amp: 50, color: "#c4a574", draw: 0.8 },
+              { type: "ground", y: 900, h: 200, tufts: 12, draw: 0.8 },
+              { type: "line", pts: [[-120, 300], [2040, 300]], sag: 50, w: 4.2, draw: 1.2 },
+              { type: "bell", x: 760, y: 328, s: 1.5, size: 2.4, beam: false, ring: "@c2:เชือก", t0: 0.5 },
+              { type: "bell", x: 1230, y: 330, s: 1.0, size: 2.2, beam: false, ring: "@c2:เชือก+0.15", t0: 1.0 },
+              { type: "bell", x: 1600, y: 322, s: 0.8, size: 2.2, beam: false, ring: "@c2:เชือก+0.3", t0: 1.4 },
+              { type: "bell", x: 330, y: 316, s: 0.9, size: 2.2, beam: false, ring: "@c2:เชือก+0.45", t0: 1.8 },
+              { type: "mark", kind: "circle", x: 770, y: 480, w: 250, h: 300, t0: "@c1:กระดิ่ง" },
+            ] },
+          { shot: "arrive", trans: "wash", cam: [{ t: 0, at: [880, 540], z: 1.0 }, { t: "end", at: [1000, 540], z: 1.07 }],
+            tallCam: [{ t: 0, at: [500, 540], z: 1.0 }, { t: "end", at: [860, 545], z: 1.04 }],
+            items: [
+              ...scenery("dusk", { sun: [330, 520, 78], birds: 4, clouds: 3 }),
+              palm(1850, 790, 300, -20, 0.6),
+              ...village(ROW.slice(1), { lit: true, door: 0.5, stagger: 0.3, t0: 0.4, pan: true }),
+              { type: "tone", color: "#9a7a4a", op: 0.28 },
+              ...doorGlows(ROW.slice(1), 0.45, 1.2, { pan: true }),
+              { type: "person", kind: "stranger", x: -40, y: 905, s: 1.7, act: [[0, "hunchwalk"]], move: { to: 760, t0: 0.3, t1: "end", ease: "lin" }, t0: 0.2, draw: 1.0, mood: "worry" },
+            ] },
+          { shot: "walk", cam: [{ t: 0, at: [800, 560], z: 1.04 }, { t: "end", at: [1120, 560], z: 1.04 }],
+            tallCam: [{ t: 0, at: [600, 560], z: 1.04 }, { t: "end", at: [1260, 560], z: 1.04 }],
+            items: [
+              ...scenery("dusk", { sun: [220, 540, 74], clouds: 2, draw: 0.5 }),
+              palm(60, 800, 300, 22, 0.3),
+              ...village(ROW, { lit: true, door: 0.5, draw: 0.8, stagger: 0.08, pan: true }),
+              { type: "tone", color: "#9a7a4a", op: 0.3 },
+              ...doorGlows(ROW, 0.5, 0.8, { pan: true }),
+              { type: "person", kind: "stranger", x: 280, y: 905, s: 1.55, act: [[0, "hunchwalk"]], move: { to: 1560, t0: 0, t1: "end", ease: "lin" }, draw: 0.5, mood: "worry" },
+              { type: "mark", kind: "q", x: 760, y: 560, w: 90, h: 130, t0: "@e1:ประตู", lw: 5 },
+              { type: "mark", kind: "q", x: 1220, y: 575, w: 90, h: 130, t0: "@e1:ระแวง", lw: 5 },
+            ] },
+          { shot: "wonder", cam: [{ t: 0, at: [960, 540], z: 1.0 }, { t: "end", at: [940, 540], z: 1.05 }],
+            tallCam: [{ t: 0, at: [960, 540], z: 0.92 }, { t: "end", at: [950, 540], z: 0.97 }],
+            items: [
+              { type: "sky", kind: "dusk", h: 900, sun: [1500, 500, 70], draw: 0.6, tall: { sun: [1330, 470, 70] } },
+              { type: "ground", y: 880, h: 220, tufts: 14, draw: 0.6 },
+              { type: "house", x: 1370, y: 1040, s: 1.75, w: 260, h: 150, door: { from: 0.3, to: 0.7, t0: 0, t1: "end" }, lit: true, bell: true, draw: 1.0, tall: { x: 1170 } },
+              { type: "glow", x: 1500, y: 790, r: 260, op: 0.5, t0: 0.6, tall: { x: 1290 } },
+              { type: "tone", color: "#9a7a4a", op: 0.26 },
+              { type: "person", kind: "stranger", x: 620, y: 990, s: 2.05, act: [[0, "hunch"]], mood: "worry", draw: 1.1, t0: 0.2, tall: { x: 660 } },
+              { type: "mark", kind: "q", x: 800, y: 420, w: 100, h: 150, t0: "@e2:ออกมา", lw: 5.5, tall: { x: 760 } },
+              { type: "mark", kind: "x", x: 1130, y: 480, w: 70, h: 70, t0: "@e2:ไล่", lw: 5, tall: { x: 920, y: 420 } },
+            ] },
+          { shot: "rain", trans: "scribble", cam: [{ t: 0, at: [960, 540], z: 1.0 }, { t: "end", at: [940, 540], z: 1.05 }],
+            tallCam: [{ t: 0, at: [770, 540], z: 0.92 }, { t: "end", at: [740, 540], z: 0.97 }],
+            events: [{ type: "flash", t: "@f1:ลมแรง", amp: 0.6, dur: 0.4 }, { type: "shake", t: "@f1:ลมแรง", amp: 8 }],
+            items: [
+              { type: "sky", kind: "storm", h: 700, draw: 0.5 },
+              { type: "scribble", x: 100, y: 60, w: 700, h: 220, t0: 0.2, draw: 1.5 }, { type: "scribble", x: 900, y: 120, w: 800, h: 200, t0: 0.5, draw: 1.5 },
+              { type: "hills", y: 520, h: 260, amp: 55, color: "#b39a6c", draw: 0.5 },
+              { type: "ground", y: 700, h: 330, tufts: 12, draw: 0.5 },
+              { type: "river", y: 915, h: 260, flow: 60, draw: 0.5 },
+              palm(150, 790, 380, 70, 0.1), palm(1790, 780, 360, -70, 0.2, { hide: true }),
+              ...village(ROW.slice(0, 3), { lit: true, door: 0.5, draw: 0.6, stagger: 0.1, rope: false, pan: true }),
+              { type: "ripples", x: 960, y: 1000, w: 1500, h: 120, n: 16, period: 0.9 },
+              NIGHT, ...doorGlows(ROW.slice(0, 3), 0.55, 0.3, { pan: true }),
+              { type: "rain", n: 240, ramp: 1.2, slant: 0.4, len: 60, speed: 1100, w: 3, op: 0.7 },
+            ] },
+          { shot: "huddle", cam: [{ t: 0, at: [900, 560], z: 1.0 }, { t: "end", at: [860, 570], z: 1.06 }],
+            tallCam: [{ t: 0, at: [900, 560], z: 0.96 }, { t: "end", at: [880, 570], z: 1.02 }],
+            items: [
+              { type: "sky", kind: "storm", h: 800, draw: 0.5 },
+              { type: "ground", y: 760, h: 300, tufts: 12, draw: 0.5 },
+              { type: "river", y: 930, h: 200, flow: 50, draw: 0.5 },
+              { type: "tree", kind: "round", x: 640, y: 930, h: 560, t0: 0.3, draw: 1.2 },
+              ...village([{ x: 1450, y: 740, w: 230, h: 130, T: { x: 1190, y: 748, w: 230, h: 130 } }, { x: 1780, y: 735, w: 210, h: 125, T: null }], { lit: true, door: 0.5, draw: 0.5, rope: false }),
+              { type: "ripples", x: 1000, y: 1010, w: 1500, h: 100, n: 14, period: 0.9 },
+              NIGHT,
+              { type: "glow", x: 1560, y: 650, r: 200, op: 0.45, t0: 0.5, tall: { x: 1200, y: 660 } },
+              { type: "person", kind: "stranger", x: 700, y: 905, s: 1.8, act: [[0, "sit"]], mood: "worry", draw: 1.2, t0: 0.4 },
+              { type: "mark", kind: "spark", x: 560, y: 760, w: 50, t0: "@g1:ตัวสั่น", lw: 3 }, { type: "mark", kind: "spark", x: 850, y: 780, w: 50, t0: "@g1:ตัวสั่น+0.2", lw: 3 },
+              { type: "rain", n: 150, slant: 0.4, len: 56, speed: 1000, w: 2.8, op: 0.62 },
+            ] },
+          { shot: "pull", cam: [{ t: 0, at: [900, 540], z: 1.0 }, { t: "end", at: [860, 520], z: 1.08 }],
+            tallCam: [{ t: 0, at: [960, 540], z: 0.95 }, { t: "end", at: [900, 520], z: 1.02 }],
+            items: [
+              { type: "sky", kind: "storm", h: 900, draw: 0.4 },
+              { type: "ground", y: 880, h: 220, tufts: 10, draw: 0.4 },
+              ...village([{ x: 1380, y: 1020, w: 260, h: 150, T: { x: 1290, y: 1020, w: 260, h: 150 } }], { lit: true, door: 0.5, draw: 0.6, rope: false }),
+              { type: "line", pts: [[-120, 420], [2040, 420]], sag: 60, w: 4.2, draw: 0.7 },
+              { type: "bell", x: 360, y: 450, s: 1.3, size: 2.4, beam: false, t0: 0.3, tall: { x: 560 } },
+              { type: "line", pts: [[846, 452], [862, 612]], w: 3.4, t0: "@g2:เอื้อม", draw: 0.5 },
+              NIGHT, { type: "glow", x: 1500, y: 800, r: 330, op: 0.5, t0: 0.3, tall: { x: 1400 } },
+              { type: "person", kind: "stranger", x: 770, y: 990, s: 1.85, act: [[0, "hunch"], ["@g2:เอื้อม", "wave"]], mood: "worry", draw: 1.0, t0: 0.1 },
+              { type: "rain", n: 120, slant: 0.4, len: 52, speed: 1000, w: 2.8, op: 0.55 },
+            ] },
+          { shot: "ring", trans: "blot", transAt: [0.5, 0.3], cam: [{ t: 0, at: [960, 540], z: 1.0 }, { t: "end", at: [960, 540], z: 1.08 }],
+            events: [{ type: "shake", t: "@h1:ดัง", amp: 12, dur: 0.9 }, { type: "flash", t: "@h1:ดัง", amp: 0.3, dur: 0.5 }],
+            items: [
+              { type: "sky", kind: "night", h: 640, moon: [1560, 210, 56], draw: 0.4, tall: { moon: [1260, 200, 56] } },
+              { type: "hills", y: 505, h: 260, amp: 55, color: "#a88f63", draw: 0.4 },
+              { type: "ground", y: 690, h: 330, tufts: 20, draw: 0.4 },
+              { type: "river", y: 915, h: 260, draw: 0.4 },
+              palm(110, 790, 340, 26, 0.2, { x: 520 }), palm(1840, 780, 300, -22, 0.2, { x: 1420 }),
+              ...village(ROW, { lit: true, ring: "@h1:ดัง", door: { from: 0.2, to: 0.7, t0: "@h1:ดัง", t1: "@h1:ดัง+1.2" }, draw: 0.5, stagger: 0.06 }),
+              NIGHT, ...doorGlows(ROW, 0.6, 0.2),
+            ] },
+          { shot: "help", cam: [{ t: 0, at: [960, 580], z: 1.0 }, { t: "end", at: [1120, 620], z: 1.14 }],
+            tallCam: [{ t: 0, at: [1000, 590], z: 1.0 }, { t: "end", at: [1050, 610], z: 1.08 }],
+            items: [
+              { type: "sky", kind: "night", h: 640, moon: [320, 210, 52], draw: 0.4, tall: { moon: [700, 220, 52] } },
+              { type: "hills", y: 505, h: 260, amp: 55, color: "#a88f63", draw: 0.4 },
+              { type: "ground", y: 690, h: 330, tufts: 14, draw: 0.4 },
+              { type: "river", y: 930, h: 250, draw: 0.4 },
+              ...village(ROW.slice(0, 3), { lit: true, door: 0.85, draw: 0.5, stagger: 0.05, rope: false }),
+              NIGHT, ...doorGlows(ROW.slice(0, 3), 0.7, 0.1),
+              { type: "person", kind: "stranger", x: 1480, y: 930, s: 1.55, act: [[0, "sit"]], mood: "worry", draw: 0.6, tall: { x: 1390 } },
+              { type: "crowd", from: ROW.slice(0, 3).map((h) => [doorC(h)[0], h.y - 4]), to: [1090, 930], n: 9, s: 1.2, stagger: 0.3, dur: 2.3, spread: 78, depth: 36, t0: 0.2,
+                tall: { from: ROW.slice(1, 3).map((h) => [doorC({ ...h, ...h.T })[0], h.T.y - 4]), to: [1040, 930], spread: 60 } },
+              { type: "rain", n: 70, slant: 0.35, len: 46, speed: 900, w: 2.4, op: 0.4 },
+            ] },
+          { shot: "warm", trans: "wash", cam: [{ t: 0, at: [960, 540], z: 1.0 }, { t: "end", at: [960, 520], z: 1.05 }],
+            tallCam: [{ t: 0, at: [960, 560], z: 0.95 }, { t: "end", at: [960, 540], z: 1.0 }],
+            items: [
+              { type: "room", x0: 150, x1: 1770, y0: 60, floorY: 870, shelfX: 250, shelfY: 330, matX: 930, tall: { x0: 470, x1: 1450, shelfX: 510, matX: 960 } },
+              { type: "glow", x: 960, y: 380, r: 820, op: 0.55, color: "#f0c070", flicker: false, t0: 0.4 },
+              { type: "lantern", x: 960, y: 150, s: 1.6, cord: 90, glow: 220, t0: 0.5 },
+              { type: "door", x: 1440, y: 870, w: 190, h: 400, open: { from: 0.1, to: 0.45, t0: 0, t1: "end" }, t0: 0.7, tall: { x: 1230 } },
+              { type: "rain", x0: 1440, x1: 1620, y0: 480, y1: 870, n: 24, slant: 0.35, len: 40, speed: 800, w: 2.4, op: 0.5, t0: 0.9, tall: { x0: 1230, x1: 1410 } },
+              { type: "person", kind: "stranger", x: 930, y: 960, s: 2.2, act: [[0, "sit"]], mood: "o", staff: false, draw: 1.2, t0: 0.4, tall: { x: 850, s: 2.0 } },
+              { type: "person", kind: "villagerF", x: 560, y: 965, s: 2.1, act: [[0, "hold"]], holds: "bowl", draw: 1.2, t0: 1.0, tall: { x: 680, s: 1.9 } },
+              { type: "person", kind: "elder", x: 1280, y: 960, s: 2.0, act: [[0, "stand"], ["@j2:รอรับ", "wave"]], flip: true, draw: 1.2, t0: 1.4, tall: { x: 1050, s: 1.9 } },
+              { type: "person", kind: "child", x: 340, y: 975, s: 1.8, act: [[0, "stand"], ["@j1:ไม่ใช่", "cheer"]], draw: 1.0, t0: 1.8, tall: { x: 560, s: 1.65 } },
+              { type: "mark", kind: "heart", x: 930, y: 470, w: 76, h: 70, t0: "@j2:รอรับ", tall: { x: 850 } },
+              { type: "mark", kind: "spark", x: 960, y: 280, w: 170, t0: "@j2:รอรับ+0.3", lw: 3, tall: { x: 850 } },
+            ] },
+          { shot: "end", trans: "wash", transDur: 0.7, cam: [{ t: 0, at: [960, 520], z: 1.1 }, { t: "end", at: [960, 540], z: 1.0 }],
+            items: [
+              ...scenery("night", { moon: [1500, 230, 62], moonT: [1250, 230, 62], draw: 1.0, stars: 36 }),
+              palm(110, 790, 340, 26, 0.5, { x: 520 }), palm(1840, 780, 300, -22, 0.7, { x: 1420 }),
+              ...village(ROW, { lit: true, door: 0.5, draw: 1.0, stagger: 0.18 }),
+              { type: "boat", x: 1000, y: 985, s: 0.95, lantern: true, t0: 1.2, draw: 0.8 },
+              NIGHT, ...doorGlows(ROW, 0.6, 1.2),
+              { type: "glow", x: 1000, y: 940, r: 150, op: 0.6, t0: 1.6 },
+            ] },
+        ],
+      };
+      Sketch(tl, M, SCENE);
+
+      M.subtitles();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:0569d641f1cf -->

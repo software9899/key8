@@ -1,0 +1,30 @@
+{
+  "name": "{{SLUG}}",
+  "title": "{{TITLE}}",
+  "created": "{{DATE}}",
+  "voice": {
+    "provider": "edge",
+    "language": "{{LANG}}",
+    "voice": "{{VOICE}}",
+    "english": "en-US-AriaNeural",
+    "rate": {{RATE}},
+    "edge_rate": "+0%",
+    "edge_pitch": "+0Hz"
+  },
+  "speakers": {
+    "ton": { "name": "ต้น", "initial": "ต", "role": "พิธีกร", "color": "#f0b46a", "deep": "#2a2118",
+             "avatar": { "preset": "man", "hair": "side", "skin": 2, "accessory": "headphones" },
+             "voice": "{{VOICE_A}}", "gemini": "Puck", "openai": "onyx", "elevenlabs": "pNInz6obpgDQGcFmaJgB" },
+    "fon": { "name": "ฝน", "initial": "ฝ", "role": "แขกรับเชิญ", "color": "#6fd0c0", "deep": "#16282a",
+             "avatar": { "preset": "woman", "hair": "long", "skin": 3, "accessory": "none" },
+             "voice": "{{VOICE_B}}", "gemini": "Kore", "openai": "coral", "elevenlabs": "21m00Tcm4TlvDq8ikWAM" }
+  },
+  "gap_phrase": 0.03,
+  "gap_turn": 0.32,
+  "gap_shot": 0.6,
+  "tail": 2.2,
+  "sfx": { "scene_cut": null },
+  "music": { "mood": "calm", "level": 0.07 },
+  "cover": { "at": 3.0, "eyebrow": "พอดแคสต์", "title": "{{TITLE_COVER}}", "seconds": 0.1, "top": 262, "size": "118,118" },
+  "sources": []
+}

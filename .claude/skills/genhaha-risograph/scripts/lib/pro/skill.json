@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-risograph",
+  "var": "RI",
+  "driver": "risograph",
+  "prefix": "RI",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (self-drawing SVG ink strokes on paper)"
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mitr;font-weight:600;src:url(/fonts/mitr/mitr-thai-600-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Mitr;font-weight:600;src:url(/fonts/mitr/mitr-latin-600-normal.woff2) format("woff2")}
+html,body{margin:0;background:#000}
+canvas{display:block;width:1080px;height:1920px}
+</style></head>
+<body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<script src="/kit/stickman.js"></script>
+<script src="/kit/illustration.js"></script>
+<script src="/kit/chat.js"></script>
+<script>
+  const cv = document.getElementById("cv"), kit = KangKit.make(cv.getContext("2d"));
+  let DATA = null, drawIllustration=null;
+  window.__init = async (data) => { DATA = data; await KangKit.loadArt(data); drawIllustration=["illustration","kids"].includes(data.visual_style)?await IllustrationKit.make(cv,data):data.visual_style==="chat"?ChatKit.make(cv,data):null; await document.fonts.load("600 60px Mitr"); await document.fonts.load("600 60px Mitr", "กขค"); return true; };
+  window.__drawAt = (t) => { (drawIllustration ? drawIllustration(t) : kit.draw(DATA, t)); };
+  window.__jpeg = (t, q) => { (drawIllustration ? drawIllustration(t) : kit.draw(DATA, t)); return cv.toDataURL("image/jpeg", q || 0.9).slice(23); };
+  window.__png = (t) => { (drawIllustration ? drawIllustration(t) : kit.draw(DATA, t)); return cv.toDataURL("image/png").slice(22); };
+</script>
+</body></html>

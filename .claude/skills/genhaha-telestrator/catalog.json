@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local | connector. access: free | paid | sub.",
+  "name": "รายการขีดทับภาพรีเพลย์ (Telestrator)",
+  "name_en": "Telestrator (replay analysis)",
+  "summary": "ทำคลิปสไตล์รายการวิเคราะห์บอล แนวตั้ง 9:16 หรือแนวนอน 16:9 ภาพมุมบนแล้วขีดวง ลูกศร เส้นสายตา ไม้บรรทัด ทับภาพตรงคำที่พูด มีฟรีซเฟรมและตราประทับปิดคดี เสียงผู้บรรยายคนเดียว ในเครื่องคุณ ฟรี",
+  "summary_en": "Make a sports-replay analysis clip (vertical 9:16 or wide 16:9): a top-down scene with neon circles, arrows, sight cones and rulers drawn on it exactly on the narrator's words, a freeze frame and a closing stamp, one analyst voice, free, on your computer",
+  "kind": "skill",
+  "style": "telestrator",
+  "access": "free",
+  "mode": "local",
+  "sort": 62
+}

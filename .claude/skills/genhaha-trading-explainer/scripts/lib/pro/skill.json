@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-trading-explainer",
+  "var": "TX",
+  "driver": "trading-explainer",
+  "prefix": "TX",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (a simulated trading screen painted by code on a 2D canvas)"
+}

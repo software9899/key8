@@ -1,0 +1,22 @@
+{
+  "id": "english-10",
+  "type": "english",
+  "group_index": 0,
+  "title": "ขอโทษ",
+  "duration_s": 10.575918,
+  "video": "/production/english-10/video.mp4",
+  "poster": "/production/english-10/poster.jpg",
+  "captions": "/production/english-10/captions.srt",
+  "script": "/production/english-10/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "27097c065852555e83d8a5013bf235ee8d5d90e636c8c9d55b3fa714945dd300",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

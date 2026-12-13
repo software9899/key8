@@ -1,0 +1,22 @@
+{
+  "id": "english-01",
+  "type": "english",
+  "group_index": 0,
+  "title": "แนะนำตัว",
+  "duration_s": 11.031087,
+  "video": "/production/english-01/video.mp4",
+  "poster": "/production/english-01/poster.jpg",
+  "captions": "/production/english-01/captions.srt",
+  "script": "/production/english-01/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "efcac370fcea688ddf997c31d53d8860e869aef63de3845c05469b181c54dec3",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

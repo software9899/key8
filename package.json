@@ -1,0 +1,39 @@
+{
+  "name": "kang-video",
+  "version": "0.2.0",
+  "description": "Topic to narrated vertical explainer video (Thai/English), Genhaha-style",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/e2e.js",
+    "start": "node src/server.js",
+    "mcp": "node src/mcp-stdio.js",
+    "music": "node scripts/make-music.js",
+    "up": "zsh mac/up.sh",
+    "down": "zsh mac/down.sh",
+    "helper": "node mac/helper.js",
+    "version:show": "node -e \"import('./src/version.js').then(v=>console.log(v.appVersion, v.sourceBuild()))\"",
+    "test:social": "node --test test/social.test.js test/channel-matching.test.js test/channel-cards.test.js test/channel-picker.test.js test/usage.test.js test/assistant.test.js test/assistant-voice.test.js test/app-shell.test.js test/voice-queue.test.js",
+    "worker": "node worker/start.js",
+    "test:automation": "node --test test/automation.test.js",
+    "test:news": "node --test test/news.test.js",
+    "test:chatgpt": "node --test test/chatgpt.test.js",
+    "test:demo": "node --test test/demo.test.js",
+    "test:content": "node --test test/content.test.js",
+    "skill-worker": "node worker/skill-runner.js",
+    "skills:catalog": "node scripts/build-skill-catalog.mjs",
+    "local:up": "zsh mac/local-up.sh",
+    "local:down": "zsh mac/local-down.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-thai": "^5.3.0",
+    "@fontsource/mitr": "^5.3.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^4.22.3",
+    "puppeteer-core": "^23.11.1",
+    "zod": "^4.6.7"
+  },
+  "type": "module"
+}

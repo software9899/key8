@@ -1,0 +1,16 @@
+{
+  "id": "english-3",
+  "type": "english",
+  "group_index": 3,
+  "title": "Present simple แบบง่าย",
+  "duration_s": 14.396647,
+  "video": "/showcase/english-3/video.mp4",
+  "poster": "/showcase/english-3/poster.jpg",
+  "captions": "/showcase/english-3/captions.srt",
+  "script": "/showcase/english-3/script.txt",
+  "playable": true,
+  "published": false,
+  "example": true,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null
+}

@@ -1,0 +1,13 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db -> skills). All text Thai + English. mode: local (runs on the user's computer). access: free (the skill download is free; using the MCP style costs credits). style: silkscreen-poster. sort: list order. active: 0 = the skills row is created INACTIVE (shown only after the owner activates it in the admin).",
+  "name": "โปสเตอร์ซิลค์สกรีนพิมพ์ต่อหน้ากล้อง หมึกทึบ หมึกโปร่ง แผ่นละช็อต (Silkscreen poster)",
+  "name_en": "Silkscreen poster: one screen-printed poster per shot, printed on camera (free)",
+  "summary": "ทำคลิปแนวตั้ง 9:16 ที่ทุกช็อตคือโปสเตอร์ซิลค์สกรีนหนึ่งแผ่นบนโต๊ะไม้ ถูกพิมพ์ทีละหมึกด้วยยางปาด หมึกทึบ 5 สี + หมึกโปร่ง 1 สีที่ผสมเป็นสีที่สาม แม่พิมพ์เหลื่อม เครื่องหมายตัดตก ชนิดแผ่น 8 แบบ (ปก ตัวเลขเด่น เปรียบเทียบ ไทม์ไลน์ คำพูด รายการ เส้นทาง กำแพงโปสเตอร์) ชุดหมึก 4 ชุด ชิ้นส่วนภาพ 47 ชิ้นวาดจากโค้ด กล้อง 6 แบบ ตัวเลขทุกตัวต้องมีที่มาหรือป้ายตัวอย่างสมมติ ซับเป็นแถบกระดาษ เสียงพากย์ไทยฟรี (edge-tts) ฟรีสำหรับทุกคนบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make vertical 9:16 clips where every shot is one screen-printed poster on a wooden bench, inked colour by colour under a squeegee: 5 opaque spot inks plus one transparent ink that mixes a third colour, misregistration, trim marks. 8 poster types (hook, big number, compare, timeline, quote, list, route, poster wall), 4 ink sets, 47 art pieces drawn in code, 6 camera moves. Every number carries a source or a made-up-example label. Printed-paper subtitles, a free edge-tts voice. The skill is free for everyone on your computer, no API key",
+  "kind": "skill",
+  "style": "silkscreen-poster",
+  "access": "free",
+  "mode": "local",
+  "active": 0,
+  "sort": 100
+}

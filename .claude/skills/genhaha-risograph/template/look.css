@@ -1,0 +1,27 @@
+/* look.css (risograph) — flat theme hooks, no filter / mix-blend-mode / box-shadow blur (HyperFrames fast capture stays on). Deliberately NOT look.css (docs/39 §7).
+   Fonts: Kanit from the project's assets/fonts. --paper / --ink-b / --ink-p are set by RISO.build from the chosen palette. */
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 700; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 800; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+:root { --paper: #f3eee1; --ink-b: #0078bf; --ink-p: #ff48b0; --sub-top: 1330px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+/* the frame size (1080x1920 or 1920x1080) is set by index.html (`risograph aspect` rewrites it) */
+html, body { overflow: hidden; background: var(--paper); font-family: "Kanit", system-ui, sans-serif; }
+#root { position: relative; overflow: hidden; background: var(--paper); }
+section.clip { position: absolute; left: 0; top: 0; overflow: hidden; }
+.sheet { position: absolute; left: 0; top: 0; overflow: hidden; }
+.sheet svg { display: block; }
+#captions { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+/* subtitle: a paper label with a blue keyline and a hard pink plate printed a few px off (misregistration) — zero-blur offset shadow, no filter */
+.cap { position: absolute; left: 90px; right: 90px; top: var(--sub-top); text-align: center; opacity: 0; }
+.cap .line { display: inline-block; max-width: 880px; text-wrap: balance; padding: 14px 44px 18px; font-size: 58px; font-weight: 800; line-height: 1.24; color: var(--ink-b); background: var(--paper); border: 6px solid var(--ink-b); box-shadow: 12px 12px 0 var(--ink-p); }
+.cap .hl { color: var(--ink-p); }
+.cap .w { display: inline-block; white-space: pre; }
+
+/* red "SCENE data error" card (validate.js): shown instead of a blank frame, inside the safe area */
+#rserr { position: absolute; z-index: 99; left: 50px; top: 270px; width: 980px; max-height: 1210px; overflow: hidden; padding: 28px 34px; border-radius: 28px; background: rgba(120, 16, 28, 0.97); border: 6px solid #ffe800; color: #fff; font-family: "Kanit", system-ui, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.3; }
+body.land #rserr { left: 120px; top: 90px; width: 1680px; max-height: 760px; font-size: 28px; padding: 24px 34px; }
+#rserr b { display: block; font-size: 42px; font-weight: 800; color: #ffe800; margin-bottom: 12px; }
+#rserr p { margin: 0 0 10px; word-break: break-word; }
+body.land .cap .line { max-width: 1400px; }
+/* genhaha:ae6fb57172bc */

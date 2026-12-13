@@ -1,0 +1,42 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>สไตล์จาก Skill · ก้างวิดีโอ</title><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/channels.css"><link rel="stylesheet" href="/workspace-ui.css"><link rel="stylesheet" href="/skills.css"></head><body class="workspace-ui"><main class="channel-page skills-page">
+
+<section id="gallery" hidden>
+ <h1>สไตล์จาก Skill</h1>
+ <p class="lead-s">ทุกสไตล์ทำด้วย Skill ตัวจริงบนเครื่อง Mac ของเจ้าของระบบ แต่ละคลิปจะมีคนหาข้อมูลจริงพร้อมแหล่งที่มา เขียนบท ทำเสียงพากย์ เรนเดอร์ แล้วตรวจภาพจากคลิปจริงก่อนส่งกลับมาที่นี่</p>
+ <p class="worker-state" id="workerState" role="status"></p>
+ <section class="card ai-pick">
+  <h2>ไม่รู้จะใช้สไตล์ไหน</h2>
+  <form id="suggestForm" class="row-form"><label class="grow">หัวข้อคลิป<input name="topic" maxlength="600" placeholder="เช่น ประวัติ ม.ราม อุทัยธานี และที่เที่ยวในจังหวัด" required></label><button class="btn" type="submit">แนะนำสไตล์</button></form>
+  <div id="suggestions" class="suggest-list"></div>
+ </section>
+ <div class="skill-tools"><label class="grow">ค้นหาสไตล์<input id="search" type="search" placeholder="เช่น แผนที่ นิทาน ตัวเลข หมึก"></label><span id="count" class="small"></span></div>
+ <div id="groups"></div>
+</section>
+
+<section id="detail" hidden>
+ <p><a href="/skills">← ทุกสไตล์</a></p>
+ <div class="skill-head"><div><h1 id="skillName"></h1><p id="skillBest" class="tags"></p></div><span id="skillRunner" class="pill"></span></div>
+ <p id="skillDesc" class="lead-s"></p>
+ <p class="worker-state" id="workerState2" role="status"></p>
+ <section class="card">
+  <h2>สั่งทำคลิป</h2>
+  <form id="orderForm">
+   <label>หัวข้อ / เรื่องที่อยากเล่า<textarea name="topic" rows="3" maxlength="600" required placeholder="บอกเรื่องที่อยากเล่า ยิ่งชัดยิ่งดี เช่น ใครดู จะเน้นอะไร"></textarea></label>
+   <div class="grid4">
+    <label>ความยาว<select name="seconds"><option value="30">30 วินาที</option><option value="45" selected>45 วินาที</option><option value="60">1 นาที</option><option value="90">1 นาทีครึ่ง</option><option value="120">2 นาที</option></select></label>
+    <label id="aspectField">สัดส่วน<select name="aspect"><option value="9:16">แนวตั้ง 9:16</option><option value="16:9">แนวนอน 16:9</option></select></label>
+    <label>เสียงพากย์<select name="voice"><option value="th-TH-NiwatNeural">ไทย · ชาย (Niwat)</option><option value="th-TH-PremwadeeNeural">ไทย · หญิง (Premwadee)</option><option value="en-US-GuyNeural">English · male</option><option value="en-US-AriaNeural">English · female</option></select></label>
+    <label>ลงช่อง<select name="channel" id="channelSelect"><option value="">ยังไม่ระบุช่อง</option></select></label>
+   </div>
+   <label>สิ่งที่ต้องมี / ห้ามมี (ไม่บังคับ)<textarea name="notes" rows="2" maxlength="1500" placeholder="เช่น ต้องมีรูปถ่ายจริง ใส่แผนที่ จบด้วยคำถาม ห้ามพูดราคา"></textarea></label>
+   <div class="row"><button class="btn" type="submit" id="orderBtn">ส่งเข้าคิวผลิต</button><span id="orderStatus" role="status" class="small"></span></div>
+  </form>
+ </section>
+</section>
+
+<section class="card" id="jobsCard" hidden>
+ <h2 id="jobsTitle">งานของฉัน</h2>
+ <div id="jobs" class="skill-jobs"></div>
+</section>
+
+<script type="module" src="/skills.js"></script></main></body></html>

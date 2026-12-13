@@ -1,0 +1,16 @@
+{
+  "id": "music-2",
+  "type": "music",
+  "group_index": 2,
+  "title": "New Day Groove",
+  "duration_s": 19.273193,
+  "video": "/showcase/music-2/video.mp4",
+  "poster": "/showcase/music-2/poster.jpg",
+  "captions": "/showcase/music-2/captions.srt",
+  "script": "/showcase/music-2/script.txt",
+  "playable": true,
+  "published": false,
+  "example": true,
+  "production": "original procedural music",
+  "has_vocals": false
+}

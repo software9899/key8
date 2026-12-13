@@ -1,0 +1,8 @@
+{
+  "title": "fertility",
+  "logline": "line-graph example 2: Thai fertility 6.3 → 1.2 births per woman (1960–2024) vs world 2.2.",
+  "source": "World Bank WDI SP.DYN.TFRT.IN (Fertility rate, total, births per woman; UN WPP-based), Thailand and World 1960–2024, API lastupdated 2026-10-08",
+  "source_url": "https://api.worldbank.org/v2/country/THA/indicator/SP.DYN.TFRT.IN?format=json&date=1960:2024&per_page=100",
+  "data_file": "data/tfr_THA.json, data/tfr_WLD.json (https://api.worldbank.org/v2/country/WLD/indicator/SP.DYN.TFRT.IN?format=json&date=1960:2024&per_page=100)",
+  "fact_notes": "TH 1960 6.33 (~6), 1980 3.29 (~3, 'almost half'), 1990 2.06 (~2, below replacement ~2.1 — the conventional replacement level, approximate), 2010 1.56 (1.6), 2024 1.20; world 2010 2.57 (>2), 2024 2.19. 6.33/1.20 = 5.3 → 'more than 5 times fewer'."
+}

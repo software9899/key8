@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- crayon-book project. Data lives in captions.js (spoken lines + shot ids) + scene.js (CB_SCENE: palette, motion, pages).
+     One <section data-shot> per page (`crayon-book sync` writes them from captions.js + scene.js, `crayon-book voice` retimes them to the voice).
+     Everything is painted on ONE canvas by cb-kit.js as a pure function of time. Nothing else to edit here. -->
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <link rel="stylesheet" href="cb.css" />
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="cb-lib.js"></script>
+    <script src="cb-art.js"></script>
+    <script src="cb-validate.js"></script>
+    <script src="scene.js"></script>
+    <script src="cb-kit.js"></script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7.2" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="7.2" data-track-index="0"></div>
+      <!-- cb:sections -->
+      <section id="sc-s1" class="clip" data-shot="s1" data-start="0" data-duration="3.4" data-track-index="1"></section>
+      <section id="sc-s2" class="clip" data-shot="s2" data-start="3.4" data-duration="3.4" data-track-index="2"></section>
+      <!-- /cb:sections -->
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="7.2" data-track-index="30" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="7.2" data-track-index="31"></div>
+      <div id="chrome" class="clip" data-start="0" data-duration="7.2" data-track-index="32"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      CBK.boot(tl, window.CB_SCENE);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:9c69e6c2aece -->

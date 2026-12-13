@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local (runs on the user's computer) | connector. access: free | paid | sub. style: the MCP style it drives, or the skill's own style name. sort: list order (podcast is 55).",
+  "name": "ก้างเล่าเรื่อง ตัวไม้ขีด",
+  "name_en": "Stickman explainer (ก้างเล่าเรื่อง)",
+  "summary": "ทำคลิปอธิบายด้วยตัวไม้ขีดหัวกลมสไตล์ Behind the Mind มีตัวละครให้เลือก 18 แบบ ในเครื่องคุณ ฟรี",
+  "summary_en": "Make a round-headed stickman explainer clip (Behind the Mind look) with 18 characters to pick from, free, on your computer",
+  "kind": "skill",
+  "style": "stickman",
+  "access": "free",
+  "mode": "local",
+  "sort": 56
+}

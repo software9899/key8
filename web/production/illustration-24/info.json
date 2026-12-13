@@ -1,0 +1,22 @@
+{
+  "id": "illustration-24",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "คำถามที่ลืมถาม · มุมเล็กของวัน",
+  "duration_s": 11.197916,
+  "video": "/production/illustration-24/video.mp4",
+  "poster": "/production/illustration-24/poster.jpg",
+  "captions": "/production/illustration-24/captions.srt",
+  "script": "/production/illustration-24/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "f9f5ac00f27af2d9b48b2eba300f156609d83d10ed1744b2a17f83b6844fdd82",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

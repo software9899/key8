@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local (runs on the user's computer) | connector. access: free | paid | sub — FREE for everyone: the live value is D1 skills.access, written from this file at the FIRST publish only (default free; later versions do not change it). style: the MCP style it drives, or the skill's own style name. sort: list order.",
+  "name": "คลิปโปสเตอร์ริโซกราฟ หมึกสปอตซ้อนสี ตลาดและถนนไทย (Risograph)",
+  "name_en": "Risograph — spot-ink print posters that move: Thai street and market stories (free)",
+  "summary": "ทำคลิปที่ทุกฉากเหมือนโปสเตอร์ริโซกราฟ หมึกสปอตพิมพ์ทีละแผ่นวางเหลื่อมกัน จุดฮาล์ฟโทน กระดาษมีเกรน ตลาด ถนน ตุ๊กตุ๊ก รถเมล์ แผงผลไม้ แมว ป้ายคำพูด 4 พาเลตต์ 5 กระดาษ ซับคาราโอเกะ เสียงพากย์ไทยฟรี (edge-tts) เพลงและเสียงประกอบสร้างจากโค้ด แนวตั้ง 9:16 หรือแนวนอน 16:9 ฟรีสำหรับทุกคนบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make clips where every shot is a risograph print: spot-ink plates printed one by one and slightly out of register, halftone dots, paper grain. Thai markets, streets, tuk-tuks, buses, stalls, cats, speech bubbles, 4 palettes, 5 papers, karaoke subtitles, a free edge-tts voice, synthesized SFX and music. 9:16 or 16:9. Free for everyone on your computer, no API key",
+  "kind": "skill",
+  "style": "risograph",
+  "access": "free",
+  "mode": "local",
+  "sort": 65
+}

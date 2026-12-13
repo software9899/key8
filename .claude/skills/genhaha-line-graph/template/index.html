@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- Line graph: one line, one big number. The script is captions.js (one shot = one beat of the chart); the chart is DATA in scene.js (window.LG_SCENE).
+     `line-graph sync` writes the <section data-shot> list below from the captions.js shots; `line-graph voice` retimes them to the voice.
+     Never edit engine/*. 9:16 (1080x1920) or 16:9 (1920x1080): the size is #root data-width/height (`line-graph aspect` switches it); the engine re-flows the chart for the frame. Wrong enums / x values / shot ids / anchor words are named in `line-graph check` and shown as a red card. -->
+<html lang="{{LANG}}" data-resolution="{{RES}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <title>{{TITLE}}</title>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="engine/lg-core.js"></script>
+    <script src="engine/lg-icons.js"></script>
+    <script src="engine/lg-intros.js"></script>
+    <script src="scene.js"></script>
+    <script src="engine/lg-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <style>
+      #lgerr { position: absolute; left: 40px; right: 40px; top: 260px; z-index: 50; background: #b3261e; color: #fff; padding: 28px 32px; border-radius: 24px; font: 600 30px/1.35 "Kanit", sans-serif; }
+      #lgerr p { margin-top: 12px; font-weight: 400; font-size: 26px; word-break: break-word; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-width="{{W}}" data-height="{{H}}">
+      <div id="stage" class="clip" data-start="0" data-duration="{{DURATION}}" data-track-index="0"></div>
+      <!-- lg:sections -->
+      <!-- /lg:sections -->
+      {{AUDIO}}
+    </div>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const total = +document.querySelector("#root").dataset.duration;
+        const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const fmt = (e) => `${e.path}: ${e.msg} -> ${e.fix}`;
+        window.__LG_VALIDATION = { errors: [], warnings: [] };
+        const showProblems = (list) => {
+          const shown = list.slice(0, 4).map((p) => `<p>${esc(p.length > 520 ? p.slice(0, 520) + " …" : p)}</p>`).join("");
+          const d = document.createElement("div"); d.id = "lgerr";
+          d.innerHTML = `<b>SCENE data error (${list.length}) - fix scene.js</b>${shown}${list.length > 4 ? `<p>… and ${list.length - 4} more (fix these first)</p>` : ""}`;
+          document.querySelector("#root").appendChild(d);
+          tl.to({}, { duration: total }, 0);
+          console.error("line-graph: " + list.join("\n"));
+        };
+        try {
+          if (!window.LG_SCENE) throw Object.assign(new Error("no scene"), { problems: ["scene.js must set window.LG_SCENE = { y: [...], x: {...}, beats: {...} };"] });
+          const chk = window.LGC.check(window.LG_SCENE, window.CAPTIONS || [], window.TTS_TIMING || null, total, null);
+          window.__LG_VALIDATION = { errors: chk.errors.map(fmt), warnings: chk.warnings.map(fmt) };
+          if (chk.errors.length) throw Object.assign(new Error("invalid scene"), { problems: window.__LG_VALIDATION.errors });
+          LG.build(tl, window.LG_SCENE);
+        } catch (e) {
+          if (!window.__LG_VALIDATION.errors.length) window.__LG_VALIDATION.errors = e.problems || ["engine error: " + (e && e.message ? e.message : e)];
+          showProblems(window.__LG_VALIDATION.errors);
+        }
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+        window.__LG_READY = true;
+      })();
+    </script>
+  </body>
+</html>
+<!-- genhaha:8a12695c43f7 -->

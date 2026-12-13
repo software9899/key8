@@ -1,0 +1,22 @@
+{
+  "id": "chat-25",
+  "type": "chat",
+  "group_index": 0,
+  "title": "กล่องของบริจาค · คุยกับเพื่อน",
+  "duration_s": 14.18986,
+  "video": "/production/chat-25/video.mp4",
+  "poster": "/production/chat-25/poster.jpg",
+  "captions": "/production/chat-25/captions.srt",
+  "script": "/production/chat-25/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "38bc65cc01ab23cdb5c7911ce9fff387f568ea7f6542945e8bd88e3755131bd7",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

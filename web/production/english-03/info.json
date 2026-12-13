@@ -1,0 +1,22 @@
+{
+  "id": "english-03",
+  "type": "english",
+  "group_index": 0,
+  "title": "ถามทาง",
+  "duration_s": 13.175238,
+  "video": "/production/english-03/video.mp4",
+  "poster": "/production/english-03/poster.jpg",
+  "captions": "/production/english-03/captions.srt",
+  "script": "/production/english-03/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "95ec09cff78dd88dac03f1b7d2a4516a52cbcb7e63a1b9aaf11a8337b8de9c64",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "kids-03",
+  "type": "kids",
+  "group_index": 0,
+  "title": "นกเก็บสี",
+  "duration_s": 11.360839,
+  "video": "/production/kids-03/video.mp4",
+  "poster": "/production/kids-03/poster.jpg",
+  "captions": "/production/kids-03/captions.srt",
+  "script": "/production/kids-03/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "6adf515c76d4541c143b1d209fc9a6628355dd3d28e04255b7b8cc39d9ca611c",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

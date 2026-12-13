@@ -1,0 +1,22 @@
+{
+  "id": "english-30",
+  "type": "english",
+  "group_index": 0,
+  "title": "จบบทสนทนา",
+  "duration_s": 10.68986,
+  "video": "/production/english-30/video.mp4",
+  "poster": "/production/english-30/poster.jpg",
+  "captions": "/production/english-30/captions.srt",
+  "script": "/production/english-30/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "a2e50aaeca0f9653a011144ad15165bd0d19dcc98bff2321fb12306881711a44",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

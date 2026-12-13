@@ -1,0 +1,22 @@
+{
+  "id": "kids-17",
+  "type": "kids",
+  "group_index": 0,
+  "title": "แมวกับกระจก",
+  "duration_s": 11.856526,
+  "video": "/production/kids-17/video.mp4",
+  "poster": "/production/kids-17/poster.jpg",
+  "captions": "/production/kids-17/captions.srt",
+  "script": "/production/kids-17/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "f5dda0c1cf699cd395dcc233303b87e3d1a788af5b37baafa53b50d10a5db4c6",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

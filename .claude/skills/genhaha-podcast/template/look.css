@@ -1,0 +1,53 @@
+/* look.css — podcast look: calm dark ink, two round avatar circles, ONE accent colour per speaker, no glass, no shake.
+   Phone safe area (Reels / TikTok / Shorts on 1080×1920): text only between y 250 and y 1520, nothing right of x 960 below y 900.
+   Layout: topic label y ≈ 300 · avatars centred y ≈ 760 (names under them, to y ≈ 1040) · optional note y ≈ 1110–1200 ·
+   subtitle lane y 1270–1500 (speaker name + karaoke line). */
+
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 700; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 800; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+
+:root {
+  --bg: #0f1115;
+  --ink: #eceef2;       /* main text */
+  --grey: #8d929c;      /* roles, eyebrow */
+  --accent: #f0b46a;    /* fallback accent; every speaker brings their own (video.json → speakers.<id>.color) */
+  --sub-top: 1268px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Kanit", system-ui, sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background-color: var(--bg); }
+.clip { position: absolute; inset: 0; }
+
+/* topic label (top, small) */
+.topic { position: absolute; left: 0; width: 1080px; top: 296px; text-align: center; }
+.topic .eb { font-weight: 700; font-size: 26px; letter-spacing: 0.06em; color: var(--grey); white-space: nowrap; }
+.topic .tt { margin-top: 18px; font-weight: 800; font-size: 56px; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+.topic .item { position: absolute; left: 0; right: 0; top: 0; }
+
+/* people */
+.person { position: absolute; display: flex; flex-direction: column; align-items: center; }
+.person .stagebox { position: relative; }
+.person .halo { position: absolute; border-radius: 50%; opacity: 0; }
+.person .ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--c); opacity: 0; }
+.person .av { position: absolute; inset: 0; border-radius: 50%; background: var(--deep); border: 4px solid var(--c); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.person .av img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.person .av svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.person .ini { position: relative; font-weight: 800; color: var(--c); line-height: 1; padding-top: 0.1em; }
+.person .nm { margin-top: 30px; font-weight: 800; font-size: 46px; line-height: 1.1; color: var(--ink); white-space: nowrap; }
+.person .rl { margin-top: 4px; font-weight: 600; font-size: 28px; letter-spacing: 0.03em; color: var(--grey); white-space: nowrap; }
+
+/* (Thai text is never letter-spaced: it breaks vowels and tone marks off their letters) */
+/* optional note under the people: one short phrase, hairline, no box */
+.note { position: absolute; left: 120px; width: 840px; top: 1110px; text-align: center; }
+.note .ln { width: 72px; height: 3px; margin: 0 auto 18px; background: var(--c, var(--accent)); }
+.note .tx { font-weight: 700; font-size: 44px; line-height: 1.25; color: var(--ink); white-space: nowrap; }
+
+/* karaoke subtitles: speaker name in their colour, the spoken word pops in the speaker's colour then settles to light */
+#captions { z-index: 50; pointer-events: none; }
+.cap { position: absolute; left: 120px; right: 120px; top: var(--sub-top); text-align: center; opacity: 0; }
+.cap .who { font-weight: 700; font-size: 32px; letter-spacing: 0.04em; margin-bottom: 8px; color: var(--c); white-space: nowrap; }
+.cap .line { display: inline-block; max-width: 840px; text-wrap: balance; font-size: 52px; font-weight: 700; line-height: 1.32; color: var(--ink); }
+.cap .w { display: inline-block; white-space: pre; }
+/* genhaha:2358b87b825f */

@@ -1,0 +1,45 @@
+/* Shared look for the member pages (home, login, my work). Same palette as the studio. */
+[hidden]{display:none!important}
+@font-face{font-family:Mitr;font-weight:500;src:url(/fonts/mitr/mitr-thai-500-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Mitr;font-weight:500;src:url(/fonts/mitr/mitr-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Mitr;font-weight:600;src:url(/fonts/mitr/mitr-thai-600-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Mitr;font-weight:600;src:url(/fonts/mitr/mitr-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:400;src:url(/fonts/plex/ibm-plex-sans-thai-thai-400-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Plex;font-weight:400;src:url(/fonts/plex/ibm-plex-sans-thai-latin-400-normal.woff2) format("woff2")}
+:root{--paper:#f6f8fc;--sheet:#fff;--ink:#1d2340;--muted:#5b6382;--line:#d5dbea;--grid:#e6ecf8;--hi:#ffe14d;--red:#e0312b;--ok:#1f9d5a;--focus:#2f6bff;--soft:#eef2fb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#141829;--sheet:#1c2136;--ink:#e9ecf7;--muted:#a3aac6;--line:#323a5a;--grid:#1a1f33;--red:#ff5a4f;--ok:#4cc98a;--focus:#7aa2ff;--soft:#232a45;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Plex,"Noto Sans Thai",system-ui,sans-serif;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+h1,h2,h3{font-family:Mitr,sans-serif;font-weight:500;margin:0;line-height:1.25}
+a{color:var(--ink);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.brand{font:600 1.5rem Mitr,sans-serif;color:var(--ink);text-decoration:none}
+.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{font:500 1rem Mitr,sans-serif;border:2px solid var(--ink);background:var(--hi);color:#1d2340;border-radius:12px;padding:9px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-decoration:none;display:inline-block}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:var(--sheet);color:var(--ink)}
+.btn.small{padding:5px 12px;font-size:.9rem;box-shadow:2px 2px 0 var(--ink)}
+.btn.danger{background:var(--sheet);color:var(--red);border-color:var(--red);box-shadow:2px 2px 0 var(--red)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.card{background:var(--sheet);border:2px solid var(--ink);border-radius:18px;padding:20px}
+label{display:block;font-weight:500;margin:12px 0 6px}
+input[type=text],input[type=email],input[type=password],input[type=search]{width:100%;font:inherit;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.small{font-size:.9rem}
+.small:not(.btn){color:var(--muted)}
+.status{min-height:1.5em;margin:8px 0 0;font-size:.95rem}.err{color:var(--red)}.good{color:var(--ok)}
+.aib{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;border-radius:999px;padding:3px 12px;border:1.5px solid;text-decoration:none;white-space:nowrap}
+.aib::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.aib.off{color:var(--red);border-color:var(--red);background:var(--sheet)}
+.aib.on{color:var(--ok);border-color:var(--ok);background:var(--sheet)}
+.tag{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:.82rem}
+
+.news-origin-badge{display:inline-block;background:#fff1bd;color:#654500;border:1px solid #d7a92f;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:700;position:relative;z-index:2}.cat-clip .news-origin-badge,.up-cover .news-origin-badge{position:absolute;top:36px;left:8px;right:8px}.header-ai-sessions{display:flex;gap:5px;align-items:center;max-width:200px;overflow:auto}.header-ai-sessions a{font-size:11px;white-space:nowrap;border:1px solid #b6d4c2;border-radius:20px;padding:5px 8px;text-decoration:none;color:#176542;background:#edf8f1}.header-ai-sessions small{font-size:10px;color:#64748b}@media(max-width:600px){.header-ai-sessions{max-width:110px}.header-ai-sessions a{padding:4px;font-size:10px}}
+
+.up-thumb>.news-origin-badge,.done-thumb>.news-origin-badge{position:absolute;top:40px;left:8px;z-index:4}.lay-list .cat-clip>.news-origin-badge,.lay-list .up-thumb>.news-origin-badge,.lay-list .done-thumb>.news-origin-badge{position:static;grid-column:2;font-size:10px;margin:4px}.header-tools{flex-wrap:nowrap}
+
+@media(max-width:600px){.header-ai-sessions{max-width:180px}}
+
+.news-idea-list{margin:16px 0;padding:16px;border:1px solid #e6cc7a;border-radius:12px;background:#fffaf0}.news-idea-card{padding:14px 0;border-top:1px solid #ecdfbc}.news-idea-card>b{display:block;margin:8px 0}.news-idea-card p{font-size:14px;line-height:1.65}

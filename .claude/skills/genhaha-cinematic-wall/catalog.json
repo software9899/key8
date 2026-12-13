@@ -1,0 +1,13 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db -> skills). All text Thai + English. mode: local (runs on the user's computer). access: free (the skill download is free; using the MCP style costs credits). style: cinematic-wall. active: 0 = the skills row is created INACTIVE (shown only after the owner activates it in the admin).",
+  "name": "กระดานสืบสวนภาพยนตร์ ภาพจริง แผนที่ ตราประทับ ลงตรงคำพูด (Cinematic Evidence Wall)",
+  "name_en": "Cinematic evidence wall: real photos, maps and stamps that land on the spoken word (free)",
+  "summary": "ทำคลิปสารคดีสั้น 16:9 หรือ 9:16 กล้องตัวเดียวเคลื่อนต่อเนื่องบนกระดานสืบสวนผืนเดียว ภาพถ่ายจริงปักหมุด หนังสือพิมพ์ฉีกขอบ เอกสาร ตราประทับ ตัวเลขนับขึ้น ปากกาวงและไฮไลต์ เชือกแดงโยงหลักฐาน และแผนที่โลกพร้อมเส้นทาง ทุกอย่างโผล่ตรงคำที่ผู้บรรยายพูด กล้องเลือกมุมเองได้ ตัวหนังสือไทยบนกระดานได้ ค้นภาพสาธารณสมบัติจาก Wikimedia Commons พร้อมเครดิตให้ เหมาะกับประวัติศาสตร์ คดีดัง เรื่องจริงแปลกๆ ประวัติแบรนด์ เสียงพากย์ไทยฟรี (edge-tts) เพลงและเสียงประกอบสังเคราะห์เอง ฟรีบนเครื่องคุณ ไม่ต้องมี API key ไม่ต้องมีการ์ดจอ",
+  "summary_en": "Make short documentary clips (16:9 or 9:16): one continuous camera over one evidence wall of pinned real photos, torn clippings, documents, stamps, rolling numbers, pen marks, red string and a world map with routes, every hit landing on the narrator's word. The camera can frame itself, Thai text works on the board, and the skill finds public-domain archive photos on Wikimedia Commons with their credits. For history, true crime, strange true stories and brand stories. Free Thai voice (edge-tts), synthesized music and sound, free on your computer, no API key, no GPU needed.",
+  "kind": "skill",
+  "style": "cinematic-wall",
+  "access": "free",
+  "mode": "local",
+  "active": 0,
+  "sort": 96
+}

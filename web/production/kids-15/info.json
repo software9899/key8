@@ -1,0 +1,22 @@
+{
+  "id": "kids-15",
+  "type": "kids",
+  "group_index": 0,
+  "title": "กระต่ายเก็บของ",
+  "duration_s": 10.722177,
+  "video": "/production/kids-15/video.mp4",
+  "poster": "/production/kids-15/poster.jpg",
+  "captions": "/production/kids-15/captions.srt",
+  "script": "/production/kids-15/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "85a26189f6a5e161142a50abb30a2dac9aeb3226d70a9cd9f223f3c9ba4e118f",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

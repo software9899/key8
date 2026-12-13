@@ -1,0 +1,2 @@
+// written by route.mjs layers — the page loads these with MK.layer()
+window.MAP_LAYERS = [{"name":"base","file":"assets/gen/base.jpg","bbox":[78,-12,122,25.5]},{"name":"thailand","file":"assets/gen/thailand.jpg","bbox":[96.5,4.8,106.5,19.5]},{"name":"province","file":"assets/gen/province.jpg","bbox":[98.7,14.6,100.5,16.2]},{"name":"hkk","file":"assets/gen/hkk.jpg","bbox":[98.95,15.1,99.55,15.7]},{"name":"town","file":"assets/gen/town.jpg","bbox":[99.94,15.27,100.14,15.47]},{"name":"campus","file":"assets/gen/campus.jpg","bbox":[100.031,15.39,100.071,15.43]}];

@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,304
+Where is the check-in counter?
+
+2
+00:00:04,304 --> 00:00:08,474
+Here is my passport.
+
+3
+00:00:08,474 --> 00:00:12,486
+Which gate should I go to?

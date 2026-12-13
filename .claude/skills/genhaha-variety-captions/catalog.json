@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db -> skills). All text Thai + English. mode: local (runs on the user's computer). access: free. style: variety-captions. sort: list order.",
+  "name": "แคปชันระเบิดแบบรายการวาไรตี้ (Variety captions)",
+  "name_en": "Variety-show bursting captions — loud Thai captions and cartoon stickers (free)",
+  "summary": "ทำคลิปแนวตั้ง 9:16 สไตล์รายการวาไรตี้ แคปชันตัวหนาไทยระเบิดขึ้นตรงคำที่พูด 9 แบบ (ระเบิด สั่น ตราประทับ ไฮไลต์ ซ้อนบรรทัด เด้ง เอียง ตัวเลขนับขึ้น หมายเหตุ) สติกเกอร์การ์ตูนวาดด้วยโค้ด 38 แบบ ชุดสี 4 ชุด กล้อง 7 แบบ ซับคาราโอเกะ เสียงพากย์ไทยฟรี (edge-tts) เพลงและเสียงประกอบจากโค้ด ฟรีสำหรับทุกคนบนเครื่องคุณ ไม่ต้องมี API key ไม่มีภาพ AI ไม่มีอีโมจิ",
+  "summary_en": "Make vertical 9:16 variety-show clips: bold Thai captions that burst in on the spoken word in 9 kinds (burst, shake, stamp, highlighter swipe, word stack, bounce, tilt, counting number, aside), 38 code-drawn cartoon stickers, 4 colour sets, 7 camera moves, karaoke subtitles, a free edge-tts voice, synthesized music and SFX. Free for everyone on your computer, no API key, no AI pictures, no emoji",
+  "kind": "skill",
+  "style": "variety-captions",
+  "access": "free",
+  "mode": "local",
+  "sort": 90
+}

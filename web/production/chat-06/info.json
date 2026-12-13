@@ -1,0 +1,22 @@
+{
+  "id": "chat-06",
+  "type": "chat",
+  "group_index": 0,
+  "title": "กล่องที่ยังไม่แกะ · คุยกับเพื่อน",
+  "duration_s": 13.636848,
+  "video": "/production/chat-06/video.mp4",
+  "poster": "/production/chat-06/poster.jpg",
+  "captions": "/production/chat-06/captions.srt",
+  "script": "/production/chat-06/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "f0ee0b29f99229dea32c3af0e6e86f573b1f4f72e684e4681b4cc261e2da174d",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

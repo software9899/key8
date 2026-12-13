@@ -1,0 +1,22 @@
+{
+  "id": "illustration-04",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "รายการซื้อของ · มุมเล็กของวัน",
+  "duration_s": 13.258866,
+  "video": "/production/illustration-04/video.mp4",
+  "poster": "/production/illustration-04/poster.jpg",
+  "captions": "/production/illustration-04/captions.srt",
+  "script": "/production/illustration-04/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "b5f7f344f41fe07f6b7afad5c94ceec44cb076e0e8a0e52e9eaad3131d1ddc84",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

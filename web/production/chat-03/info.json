@@ -1,0 +1,22 @@
+{
+  "id": "chat-03",
+  "type": "chat",
+  "group_index": 0,
+  "title": "แก้วน้ำบนโต๊ะ · คุยกับเพื่อน",
+  "duration_s": 14.08195,
+  "video": "/production/chat-03/video.mp4",
+  "poster": "/production/chat-03/poster.jpg",
+  "captions": "/production/chat-03/captions.srt",
+  "script": "/production/chat-03/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "b252e118f570262d3c61c178327e3a70d0d11729f05a1c51ce7311351a46a5c0",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

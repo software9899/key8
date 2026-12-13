@@ -1,0 +1,24 @@
+{
+  "name": "{{SLUG}}",
+  "title": "{{TITLE}}",
+  "series": null,
+  "created": "{{DATE}}",
+  "voice": {
+    "provider": "edge",
+    "language": "{{LANG}}",
+    "voice": "{{VOICE}}",
+    "english": "en-US-AriaNeural",
+    "rate": {{RATE}},
+    "edge_rate": "+0%",
+    "edge_pitch": "+0Hz"
+  },
+  "gap_phrase": 0.2,
+  "gap_shot": 0.3,
+  "tail": 1.6,
+  "sfx": { "scene_cut": null },
+  "music": { "mood": "ragtime", "level": 0.1 },
+  "cover": { "at": 1.2, "top": 1300, "size": "84,84", "title": "{{TITLE_COVER}}", "seconds": 0.1 },
+  "encode": { "crf": 27, "maxrate": "5M", "bufsize": "10M", "preset": "slow" },
+  "sources": [],
+  "ai_disclosure": "เสียงพากย์สร้างด้วย AI · ภาพเคลื่อนไหววาดด้วยโค้ด"
+}

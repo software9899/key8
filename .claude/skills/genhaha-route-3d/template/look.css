@@ -1,0 +1,77 @@
+/* rt.css — route-3d look (flat cards, no blur / glass / blend). Colours come from the theme (rt-themes.js) as CSS variables set by rt-kit.mjs. */
+@font-face { font-family: "Kanit"; font-weight: 500; src: url("assets/fonts/Kanit-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 700; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+:root { --bg: #eef0f1; --card: #fff; --ink: #16181b; --sub: #6b6f75; --sub-bg: rgba(22,24,27,.86); --sub-ink: #fff; --lbl: #77797c; --halo: #fff; --bad: #e5392f; --good: #16a34a; --pin: #f0483e; --sub-top: 1330px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); font-family: "Kanit", system-ui, sans-serif; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+.clip { position: absolute; inset: 0; }
+#gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+#rtui { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#rtui > div { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform, opacity; }
+.ti { width: 62px; height: 62px; border-radius: 18px; display: grid; place-items: center; color: #fff; flex: none; }
+
+/* decorative place labels */
+.rt-lbl { font: 600 30px/1 "Kanit"; color: var(--lbl); white-space: nowrap; text-shadow: 0 0 4px var(--halo), 0 0 4px var(--halo), 0 0 8px var(--halo); }
+
+/* ETA card (top-left) */
+.rt-eta { left: 90px !important; top: 262px !important; background: var(--card); border-radius: 28px; padding: 20px 30px 20px 22px; display: flex; align-items: center; gap: 20px; box-shadow: 0 10px 30px rgba(20,30,50,.16); max-width: 600px; }
+.rt-eta .ic { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; color: #fff; flex: none; }
+.rt-eta b { display: block; font: 700 46px/1.15 "Kanit"; color: var(--ink); white-space: nowrap; }
+.rt-eta span { display: block; margin-top: 2px; font: 500 30px/1.2 "Kanit"; color: var(--sub); white-space: nowrap; }
+.rt-eta em { display: none; margin-top: 6px; font: 600 32px/1.2 "Kanit"; font-style: normal; color: var(--bad); white-space: nowrap; }
+
+/* stop card (one per stop = the card per leg) */
+.rt-stop { background: var(--card); border-radius: 26px; padding: 18px 28px 20px 18px; display: flex; align-items: center; gap: 18px; box-shadow: 0 14px 40px rgba(20,30,50,.18); white-space: nowrap; }
+.rt-stop b { display: block; font: 700 44px/1.2 "Kanit"; color: var(--ink); }
+.rt-stop span { display: flex; align-items: center; gap: 10px; margin-top: 4px; font: 500 31px/1.2 "Kanit"; color: var(--sub); }
+.rt-stop span i { display: grid; }
+
+/* landmark callout: card + stem down to the ground ring */
+.rt-lm { width: 0; height: 0; }
+.rt-lm .box { position: absolute; left: 0; bottom: 70px; transform: translateX(-50%); background: var(--card); border-radius: 24px; padding: 14px 24px 16px 14px; display: flex; align-items: center; gap: 16px; box-shadow: 0 12px 34px rgba(20,30,50,.18); white-space: nowrap; }
+.rt-lm .box b { display: block; font: 700 38px/1.2 "Kanit"; color: var(--ink); }
+.rt-lm .box span { display: block; font: 500 28px/1.2 "Kanit"; color: var(--sub); }
+.rt-lm .stem { position: absolute; left: -2px; bottom: 0; width: 4px; height: 72px; background: var(--card); border-radius: 2px; }
+
+/* centre cards (hook / compare / stat / list / question / note): x 90…950, y = slot centre */
+.rt-card { left: 90px !important; width: 860px; background: var(--card); border-radius: 32px; padding: 30px 36px; display: flex; align-items: center; gap: 24px; box-shadow: 0 18px 50px rgba(20,30,50,.2); }
+.rt-card b { display: block; font: 700 44px/1.25 "Kanit"; color: var(--ink); }
+.rt-card b.big { font-size: 58px; line-height: 1.18; text-wrap: balance; }
+.rt-card b.huge { font-size: 96px; line-height: 1.05; letter-spacing: -.01em; }
+.rt-card b.huge small { font-size: 44px; font-weight: 600; color: var(--sub); }
+.rt-card span { display: block; font: 500 32px/1.3 "Kanit"; color: var(--sub); margin-top: 4px; }
+.rt-card .ti { width: 84px; height: 84px; border-radius: 24px; }
+.rt-card .rows { width: 100%; }
+.rt-card .ttl { font-size: 40px; margin-bottom: 14px; }
+.rt-card .row { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; column-gap: 16px; padding: 12px 0; border-top: 2px solid rgba(127,127,127,.15); }
+.rt-card .row:first-of-type { border-top: 0; }
+.rt-card .row .ri { display: grid; }
+.rt-card .row .rl { margin: 0; font: 500 34px/1.25 "Kanit"; color: var(--ink); }
+.rt-card .row .rv { margin: 0; font: 700 38px/1.2 "Kanit"; color: var(--ink); white-space: nowrap; }
+.rt-card .row.tone-bad .rv { color: var(--bad); }
+.rt-card .row.tone-ok .rv { color: var(--good); }
+.rt-card .row.bold .rl, .rt-card .row.bold .rv { font-weight: 700; }
+.rt-card .row .bar { grid-column: 2 / 4; display: block; height: 16px; margin-top: 10px; border-radius: 8px; background: rgba(127,127,127,.16); overflow: hidden; }
+.rt-card .row .bar > i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); border-radius: 8px; }
+.rt-card .row.struck .rv { text-decoration: line-through; text-decoration-thickness: 4px; opacity: .55; }
+.rt-note { width: auto; max-width: 860px; padding: 18px 30px 18px 18px; border-radius: 26px; }
+.rt-note .ti { width: 62px; height: 62px; border-radius: 18px; }
+
+/* minimap frame (the WebGL inset is drawn under it, x 630…940, y 280…640) */
+.rt-mini { left: 622px !important; top: 272px !important; width: 326px; height: 376px; border: 8px solid var(--card); border-radius: 10px; box-shadow: 0 12px 34px rgba(20,30,50,.22); }
+.rt-mini span { position: absolute; left: 10px; bottom: 10px; padding: 4px 14px; border-radius: 12px; background: var(--card); font: 600 26px/1.2 "Kanit"; color: var(--ink); }
+
+/* whip-pan streaks */
+.rt-whip { inset: 0; width: 1080px; height: 1920px; }
+.rt-whip i { position: absolute; left: -200px; width: 1480px; height: 10px; border-radius: 5px; background: var(--card); opacity: .55; }
+.rt-whip i:nth-child(1) { top: 520px; } .rt-whip i:nth-child(2) { top: 760px; height: 6px; } .rt-whip i:nth-child(3) { top: 980px; height: 14px; } .rt-whip i:nth-child(4) { top: 1150px; height: 6px; } .rt-whip i:nth-child(5) { top: 640px; height: 4px; }
+
+/* subtitles: dark pill under the map (POC look), bottom ≤ 1520 */
+#captions { z-index: 50; pointer-events: none; }
+.cap { position: absolute; left: 90px; right: 120px; top: var(--sub-top); text-align: center; opacity: 0; }
+.cap .line { display: inline-block; max-width: 860px; text-wrap: balance; font-size: 46px; font-weight: 600; line-height: 1.32; color: var(--sub-ink); background: var(--sub-bg); padding: 12px 30px 16px; border-radius: 24px; }
+.cap .hl { color: #ffd23f; }
+.cap .w { display: inline-block; white-space: pre; }
+/* genhaha:24ef824db524 */

@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-silkscreen-poster",
+  "var": "SS",
+  "driver": "silkscreen-poster",
+  "prefix": "SS",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (geometric type and shapes on a grid)"
+}

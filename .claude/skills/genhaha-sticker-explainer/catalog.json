@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db -> skills). All text Thai + English. mode: local (runs on the user's computer). access: free. style: sticker-explainer. sort: list order.",
+  "name": "สติกเกอร์สอนทีละขั้น ลอกแล้วแปะทีละแผ่น (Sticker explainer)",
+  "name_en": "Sticker explainer — peel-and-stick stickers, one step at a time (free)",
+  "summary": "ทำคลิปสอนวิธีทำแนวตั้ง 9:16 ที่แต่ละขั้นเป็นสติกเกอร์ลอกแล้วแปะลงบนโต๊ะ กระดานครัว กระดาษคราฟต์ หรือผ้า มีเลขขั้น แถบความคืบหน้า ตัวจับเวลา ป้ายเตือน โน้ตเคล็ดลับ ก่อน-หลัง และแผ่นสรุปตอนจบ ไอคอน 60 แบบวาดด้วยโค้ด ซับคาราโอเกะ เสียงพากย์ไทยฟรี (edge-tts) เพลงและเสียงประกอบสร้างจากโค้ด ฟรีสำหรับทุกคนบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make vertical 9:16 how-to videos where every step is a peel-and-stick sticker pressed onto a desk, kitchen, craft-paper or fabric sheet: number badges, progress bar, timer, warning tag, tip note, before/after and a finished sticker sheet. 60 code-drawn icons, karaoke subtitles, a free edge-tts voice, synthesized music and SFX. Free for everyone on your computer, no API key",
+  "kind": "skill",
+  "style": "sticker-explainer",
+  "access": "free",
+  "mode": "local",
+  "sort": 92
+}

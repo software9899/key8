@@ -1,0 +1,6 @@
+{
+  "files": [
+    { "name": "logo", "file": "assets/user/logo.svg", "role": "logo", "width": 600, "height": 600, "vector": true, "transparent": true, "source": "drawn in code for the demo (not a real brand)", "accent_hint": "#d9532b" },
+    { "name": "cup", "file": "assets/user/cup.svg", "role": "photo", "width": 800, "height": 960, "vector": true, "transparent": false, "source": "drawn in code for the demo (stands in for a product photo)" }
+  ]
+}

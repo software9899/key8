@@ -1,0 +1,22 @@
+{
+  "id": "chat-12",
+  "type": "chat",
+  "group_index": 0,
+  "title": "ตู้เย็นกับโพสต์อิท · คุยกับเพื่อน",
+  "duration_s": 13.201172,
+  "video": "/production/chat-12/video.mp4",
+  "poster": "/production/chat-12/poster.jpg",
+  "captions": "/production/chat-12/captions.srt",
+  "script": "/production/chat-12/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "e1bc7b4d58dd499f1dfc1ae702d0e170760061c06aadfdcde6a81123f9ff0222",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

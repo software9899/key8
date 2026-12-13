@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local (runs on the user's computer) | connector. access: free | paid | sub. style: the MCP style it drives, or the skill's own style name. sort: list order.",
+  "name": "คลิปตัวอักษรเคลื่อนไหวบนการ์ดสี แนวตั้ง 9:16 และแนวนอน 16:9 (Kinetic Cards)",
+  "name_en": "Kinetic Cards — giant words on colour cards, every word lands when spoken (9:16 and 16:9)",
+  "summary": "ทำคลิปตัวอักษรเคลื่อนไหว คำยักษ์บนการ์ดสีดำ ครีม ส้ม ทุกคำขึ้นตรงที่เสียงพูด ดูรู้เรื่องแม้ปิดเสียง 5 ฉากสำเร็จรูป (เปิดเรื่อง ประโยคเด็ด ตัวเลขนับ ลิสต์ สรุป) เขียนเป็นข้อมูล เลือกแนวตั้ง 9:16 สำหรับ TikTok/Reels/Shorts หรือแนวนอน 16:9 สำหรับ YouTube/ทีวี ได้จากข้อมูลชุดเดียว เสียงพากย์ไทยฟรี เพลงและเสียงประกอบสร้างจากโค้ด ฟรีบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make kinetic-type explainers: giant words on black / cream / orange cards, every word lands exactly when spoken (works with sound off), 5 ready scene types (opener, punch, counting number, list, summary) written as data. Vertical 9:16 for TikTok/Reels/Shorts or wide 16:9 for YouTube/TV from the same scene data, free Thai edge-tts voice, synthesized SFX and music. Free on your computer, no API key",
+  "kind": "skill",
+  "style": "kinetic-cards",
+  "access": "free",
+  "mode": "local",
+  "sort": 62
+}

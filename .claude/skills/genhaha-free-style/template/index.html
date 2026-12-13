@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="motion.js"></script>
+    <script src="svg-kit.js"></script>
+    <script src="icons.js"></script>
+    <script src="free-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <style>
+      @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 400; src: url("assets/fonts/IBMPlexSansThai-Regular.ttf") format("truetype"); }
+      @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 600; src: url("assets/fonts/IBMPlexSansThai-SemiBold.ttf") format("truetype"); }
+      @font-face { font-family: "IBM Plex Sans Thai"; font-weight: 700; src: url("assets/fonts/IBMPlexSansThai-Bold.ttf") format("truetype"); }
+      @font-face { font-family: "Noto Serif Thai"; font-weight: 100 900; src: url("assets/fonts/NotoSerifThai.ttf") format("truetype"); }
+      @font-face { font-family: "Fraunces"; font-weight: 100 900; src: url("assets/fonts/Fraunces.ttf") format("truetype"); }
+      @font-face { font-family: "Newsreader"; font-weight: 200 800; src: url("assets/fonts/Newsreader.ttf") format("truetype"); }
+
+      /* ===== 1. THEME — replace these tokens with the palette and fonts of THIS video's art direction ===== */
+      body.theme-free { --bg: #f4f1ea; --fg: #17171a; --muted: #6e6b66; --accent: #e2572b; --accent2: #2b59c3; --card: #ffffff; --line: #d9d4c8;
+        --font: "Kanit", system-ui, sans-serif; --font-head: var(--font); --sub-top: 1290px; --sub-color: #17171a; --sub-shadow: rgba(244,241,234,0.9);
+        background: var(--bg); color: var(--fg); font-family: var(--font); }
+      #root { background: var(--bg); }
+      #svg, #cv, #grain { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #grain { mix-blend-mode: multiply; opacity: 0; }   /* film grain: #grain { opacity: .10 } */
+      #cut { position: absolute; inset: 0; background: var(--bg); opacity: 0; pointer-events: none; }
+
+      /* ===== 2. BUILDING BLOCKS — all start hidden; reveal with pop / slam / reveal / tl.fromTo ===== */
+      .lbl { position: absolute; color: var(--fg); font-family: var(--font-head); font-weight: 700; font-size: 56px; line-height: 1.3; opacity: 0; white-space: nowrap; }
+      .lbl.big { font-size: 120px; font-weight: 800; letter-spacing: -2px; line-height: 1.15; }
+      .lbl.sm { font-size: 36px; font-weight: 500; color: var(--muted); }
+      .lbl.ctr { left: 0; width: 1080px; text-align: center; }
+      .lbl.wrap { white-space: normal; }
+      .acc { color: var(--accent); } .acc2 { color: var(--accent2); }
+      .tag { position: absolute; padding: 8px 28px 12px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 38px; font-weight: 700; opacity: 0; white-space: nowrap; }
+      .box { position: absolute; background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 36px 40px; opacity: 0; }
+      .rule { position: absolute; height: 6px; background: var(--accent); border-radius: 3px; opacity: 0; }
+      .num { font-variant-numeric: tabular-nums; text-shadow: none; }
+      .cap .line { font-family: var(--font); font-size: 56px; font-weight: 600; color: var(--sub-color); -webkit-text-stroke: 0; paint-order: normal;
+        text-shadow: 0 0 14px var(--sub-shadow), 0 0 4px var(--sub-shadow); }
+      .cap .hl { color: var(--accent); }
+      .asset { position: absolute; left: 140px; top: 400px; width: 800px; height: auto; object-fit: contain; opacity: 0; }   /* the user's own image: assets/user/<name>.png */
+
+      /* ===== 3. THIS VIDEO'S LAYOUT — your own classes (start animated ones at opacity: 0) ===== */
+      .eyebrow { position: absolute; left: 90px; top: 300px; font: 600 34px var(--font); letter-spacing: 8px; color: var(--accent); opacity: 0; }
+      .ttl { left: 90px; top: 380px; width: 900px; white-space: normal; }
+      .stat { left: 90px; top: 520px; font-size: 300px; font-weight: 800; line-height: 1; }
+    </style>
+  </head>
+  <body class="theme-free">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="10" data-track-index="0">
+        <svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        <canvas id="cv" width="1080" height="1920" data-layout-allow-overflow></canvas>
+        <canvas id="grain" width="540" height="960"></canvas>
+        <div id="cut"></div>
+      </div>
+
+      <!-- One <section> per shot in captions.js. `free voice` rewrites data-start / data-duration. Alternate track 1 / 2. -->
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="4" data-track-index="1">
+        <div class="eyebrow" id="hk-e">EYEBROW</div>
+        <div class="lbl big ttl" id="hk-t">{{HOOK_LINE_1}}<span style="display:block" class="acc">{{HOOK_LINE_2}}</span></div>
+        <div class="rule" id="hk-r" style="left:90px;top:860px;width:0"></div>
+      </section>
+      <section id="sc-body" class="clip" data-shot="body" data-start="3.4" data-duration="4" data-track-index="2">
+        <div class="lbl stat acc num" id="bd-n">0</div>
+        <div class="lbl wrap" id="bd-t" style="left:90px;top:860px;width:900px">หัวข้อของข้อนี้</div>
+      </section>
+      <section id="sc-end" class="clip" data-shot="end" data-start="6.8" data-duration="3.2" data-track-index="1">
+        <div class="lbl sm" id="en-t" style="left:90px;top:520px">ขอบคุณที่ดู</div>
+      </section>
+
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="10" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="10" data-track-index="5"></div>
+    </div>
+    <script>
+      // each section's content goes in a .scene-inner so shots can crossfade (never tween a .clip itself)
+      document.querySelectorAll("section.clip").forEach((sec) => { if (sec.querySelector(":scope > .scene-inner")) return;
+        const w = document.createElement("div"); w.className = "scene-inner"; while (sec.firstChild) w.appendChild(sec.firstChild); sec.appendChild(w); });
+
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const { $, CAP, TOTAL, at, end, atW, S, D, pop, slam, reveal, hide, punch, shake, count, flash } = M;
+      M.scenes({ crossfade: 0.2 });
+      const K = SvgKit("#svg", { grain: "#grain" }), W = 1080, H = 1920;
+      const { g, rect, circle, ellipse, path, poly, line, text, tf, set, op, blur, lin, rad, ease, ramp, lerp, clamp, easeIn, easeOut } = K;
+      const F = FreeKit(K, document.getElementById("cv")), X = F.X;   // K = SVG kit · X = canvas 2D (1080×1920) · F.icon / F.split / F.clear
+      const talking = (t) => CAP.some((c) => t >= c.start && t <= (c.said ?? c.end));
+      const SC = Array.from(document.querySelectorAll("section[data-shot]")).map((el) => ({ id: el.dataset.shot, s: parseFloat(el.dataset.start), d: parseFloat(el.dataset.duration) }));
+      let CUT_DIP = 0;   // 0 = hard cut with a 0.2 s crossfade; 0.35 = dip to --bg between shots
+
+      // ---------- motion: top-level, once. Times from at("key") / atW("key", "word") / S("shot") ----------
+      tl.fromTo("#hk-e", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4 }, 0.1);
+      slam("#hk-t", 0.2);
+      tl.fromTo("#hk-r", { width: 0, opacity: 1 }, { width: 320, duration: 0.5, ease: "power2.out" }, 0.5);
+      slam("#bd-n", at("b1")); count("#bd-n", 0, 5, at("b1"), 0.6);
+      reveal("#bd-t", at("b1") + 0.15);
+      reveal("#en-t", at("c1"));
+
+      // ---------- per-shot drawing: SCENE[shot](t, u) — t global seconds, u seconds since the shot started.
+      // Empty is fine for HTML-only shots. SVG: build with K.scene("id", bg) at top level and only change attributes here.
+      // Canvas: F.clear() then draw on X (clear in every shot that draws, and in the shot after it).
+      const SCENE = {
+        hook() { F.clear(); },
+        body(t, u) { F.clear(); X.strokeStyle = "#e2572b"; X.lineWidth = 8; X.beginPath(); X.arc(780, 640, 160, -1.571, -1.571 + 6.283 * ease(clamp(u / 0.9))); X.stroke(); },
+        end() { F.clear(); },
+      };
+
+      // ---------- engine footer: do not edit ----------
+      const CUT = document.getElementById("cut");
+      SvgKit.clock(tl, TOTAL, (t) => {
+        let k = SC.length - 1; while (k > 0 && t < SC[k].s) k--;
+        const sc = SC[k], u = t - sc.s;
+        if (K.scenes[sc.id]) K.show(sc.id);
+        if (typeof SCENE !== "undefined" && SCENE[sc.id]) SCENE[sc.id](t, u);
+        CUT.style.opacity = k > 0 ? String(Math.max(0, CUT_DIP * (1 - u / 0.2))) : "0";
+        K.fx(t);
+      });
+      M.subtitles({ avTop: null });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:a1cec595132f -->

@@ -1,0 +1,16 @@
+{
+  "id": "illustration-4",
+  "type": "illustration",
+  "group_index": 4,
+  "title": "แสงสุดท้ายของวัน",
+  "duration_s": 14.716463,
+  "video": "/showcase/illustration-4/video.mp4",
+  "poster": "/showcase/illustration-4/poster.jpg",
+  "captions": "/showcase/illustration-4/captions.srt",
+  "script": "/showcase/illustration-4/script.txt",
+  "playable": true,
+  "published": false,
+  "example": true,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null
+}

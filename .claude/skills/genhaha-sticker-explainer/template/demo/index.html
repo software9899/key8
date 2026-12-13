@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- sticker-explainer project. Data lives in captions.js (spoken lines + keys) and scene.js (ST_SCENE: paper, lines, shots -> items).
+     One <section data-shot> per shot (`sticker-explainer sync` writes them from scene.js + captions.js, `sticker-explainer voice` retimes them to the voice).
+     Everything is drawn on ONE canvas by st-kit.js as a pure function of time. Nothing else to edit here. -->
+<html lang="th" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="vendor/gsap.min.js"></script>
+        <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="st-lib.js"></script>
+    <script src="st-art.js"></script>
+    <script src="st-validate.js"></script>
+    <script src="scene.js"></script>
+    <script src="st-kit.js"></script>
+    <link rel="stylesheet" href="st.css" />
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.6" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="30.6" data-track-index="0"></div>
+      <!-- st:sections -->
+      <section id="sc-c1" class="clip" data-shot="c1" data-start="0" data-duration="3.4" data-track-index="1"></section>
+      <section id="sc-s1" class="clip" data-shot="s1" data-start="3.4" data-duration="3.6" data-track-index="2"></section>
+      <section id="sc-s2" class="clip" data-shot="s2" data-start="7" data-duration="4.4" data-track-index="3"></section>
+      <section id="sc-s3" class="clip" data-shot="s3" data-start="11.4" data-duration="4.0" data-track-index="4"></section>
+      <section id="sc-s4" class="clip" data-shot="s4" data-start="15.4" data-duration="4.2" data-track-index="5"></section>
+      <section id="sc-s5" class="clip" data-shot="s5" data-start="19.6" data-duration="3.4" data-track-index="6"></section>
+      <section id="sc-s6" class="clip" data-shot="s6" data-start="23" data-duration="4.2" data-track-index="7"></section>
+      <section id="sc-r1" class="clip" data-shot="r1" data-start="27.2" data-duration="3.4" data-track-index="8"></section>
+      <!-- /st:sections -->
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="30.6" data-track-index="30" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="30.6" data-track-index="31"></div>
+      <div id="chrome" class="clip" data-start="0" data-duration="30.6" data-track-index="32"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      ST.boot(tl, window.ST_SCENE);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:51a2907c7c1c -->

@@ -1,0 +1,39 @@
+/* kc.css — kinetic-cards engine (both shapes). Fonts + page base come from look.css (Kanit). Palette: black / cream / orange (set in kc-kit.js THEME). */
+body.theme-kc { --accent: #ff6a1f; --ink: #0d0d0d; background: #0d0d0d; }
+#captions { display: none; }                                   /* the kinetic words ARE the subtitles; the .srt ships too */
+.kcard { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+.kin, .kg { position: absolute; inset: 0; }
+.kdeco { position: absolute; inset: -120px; pointer-events: none; }
+.kdeco.dots { background-image: radial-gradient(circle, var(--dot) 0 7px, transparent 8px); background-size: 108px 108px; }
+.kdeco.stripes { background-image: repeating-linear-gradient(-45deg, var(--dot) 0 26px, transparent 26px 108px); background-size: 153px 153px; }
+.kr { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 0.28em; transform: translateY(-50%); white-space: nowrap; }
+body.wide .kr { right: auto; justify-content: flex-start; }    /* landscape: type is left-aligned (kc-kit sets left) */
+.kw { display: inline-block; font-weight: 800; line-height: 1.08; white-space: nowrap; }
+.kw.kn { font-variant-numeric: tabular-nums; line-height: 1; }
+/* number meter (battery / bar): size + position set by the kit per shape */
+.kmeter { position: absolute; height: 130px; border: 12px solid; border-radius: 34px; padding: 10px; transform: translateY(-50%); }
+.kmeter .kfill { height: 100%; width: 100%; border-radius: 18px; }
+.kmeter .knub { position: absolute; right: -34px; top: 50%; width: 22px; height: 52px; margin-top: -26px; border-radius: 0 10px 10px 0; }
+/* list: message bubbles / numbered steps (left set by the kit: portrait 90, landscape 2 columns) */
+.kitem { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; transform: translateY(-50%); }
+.kirow { display: flex; align-items: center; gap: 30px; }
+.kcap { font-weight: 700; font-size: 58px; line-height: 1.1; padding-left: 14px; }
+body.wide .kcap { font-size: 56px; }
+.kitem .kbox { display: inline-flex; align-items: center; gap: 0.28em; white-space: nowrap; }
+.kitem.bub .kbox { padding: 0.28em 0.62em 0.34em; border-radius: 0.62em 0.62em 0.62em 0.12em; }
+.kitem.stp .kbox { padding: 0; }
+.kbadge { flex: none; width: 124px; height: 124px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 78px; line-height: 1; }
+body.wide .kbadge { width: 110px; height: 110px; font-size: 68px; }
+/* summary card rows (left + width set by the kit) */
+.ksum { position: absolute; padding: 0.18em 0.3em 0.26em; border: 9px solid; border-radius: 0.6em; text-align: center; font-weight: 800; line-height: 1.08; transform: translateY(-50%); white-space: nowrap; }
+/* chrome: spoken line (sound-off subtitles), progress rail, scene counter */
+.ksub { position: absolute; font-weight: 600; font-size: 46px; line-height: 1.28; left: 150px; width: 780px; text-align: center; }
+body.wide .ksub { left: 140px; width: 1560px; text-align: left; font-size: 46px; }
+.ksw { transition: none; }
+.krail { position: absolute; height: 10px; border-radius: 5px; overflow: hidden; }
+.krailf { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); }
+.kctr { position: absolute; font-weight: 700; font-size: 38px; line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+#kc-fl { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 80; pointer-events: none; }
+#kc-blk { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 90; pointer-events: none; }
+.kfl { position: absolute; }
+/* genhaha:59e457919da0 */

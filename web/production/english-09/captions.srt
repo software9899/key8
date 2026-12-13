@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,066
+Could you help me, please?
+
+2
+00:00:04,066 --> 00:00:07,388
+I don't understand.
+
+3
+00:00:07,388 --> 00:00:11,018
+Could you say that again?

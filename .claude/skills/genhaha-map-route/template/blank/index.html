@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script>
+      // HyperFrames waits for this before frame 0: the satellite layers load asynchronously.
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.map = new Promise((res) => { window.__mapReady = res; });
+    </script>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="layers.js"></script>
+    <script src="motion.js"></script>
+    <script src="map-data.js"></script>
+    <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/jsm/" } }</script>
+    <link rel="stylesheet" href="look.css" />
+    <style>
+      body.theme-mapsat { --accent: #ffb547; --cream: #f3ead6; --sub-top: 1290px; background: #04060f; }
+      #root { background: #04060f; }
+      #topfade { position: absolute; left: 0; top: 0; width: 1080px; height: 330px; background: linear-gradient(180deg, rgba(4,6,15,.97) 0%, rgba(4,6,15,.9) 38%, rgba(4,6,15,0) 100%); } /* hides the cloud strip at the top of the overview */
+      #gl { position: absolute; left: 0; top: 0; }
+      #mapui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; pointer-events: none; }
+      .lbl { position: absolute; color: var(--cream); font-weight: 700; font-size: 44px; line-height: 1.3; text-shadow: 0 4px 18px rgba(0,0,0,.65); opacity: 0; white-space: nowrap; }
+      .lbl.big { font-size: 84px; font-weight: 800; letter-spacing: -1px; }
+      .lbl.acc, .acc { color: var(--accent); }
+      .lbl.sm { font-size: 32px; font-weight: 600; color: #b8bfd8; }
+      .lbl.ctr { left: 0; width: 1080px; text-align: center; }
+      .cap .line { font-size: 56px; font-weight: 700; color: var(--cream); text-shadow: 0 4px 16px rgba(0,0,0,.8), 0 0 2px #000; }
+      .cap .hl { color: var(--accent); }
+    </style>
+  </head>
+  <body class="theme-mapsat">
+    <!-- data-start / data-duration are rewritten by `route.mjs voice` from the real voice. One <section> per shot in captions.js (same ids). -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="10" data-track-index="0"><canvas id="gl" data-layout-allow-overflow></canvas><div id="mapui"><div id="topfade"></div></div></div>
+
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="4" data-track-index="1">
+        <div class="lbl big ctr" id="h-t" style="top: 300px">{{TITLE}}</div>
+      </section>
+      <section id="sc-go" class="clip" data-shot="go" data-start="3.4" data-duration="4" data-track-index="2"></section>
+      <section id="sc-end" class="clip" data-shot="end" data-start="7" data-duration="3" data-track-index="1"></section>
+
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="10" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="10" data-track-index="5"></div>
+    </div>
+
+    <!-- 1) classic script: timeline, label helpers, karaoke subtitles. HyperFrames reads window.__timelines["main"] from here. -->
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const { $, CAP, TOTAL, at, end, atW, S, D, pop, slam, reveal, hide, punch, count } = M;
+      const W = 1080, H = 1920;
+      const SC = Array.from(document.querySelectorAll("section[data-shot]")).map((el) => ({ id: el.dataset.shot, s: parseFloat(el.dataset.start), d: parseFloat(el.dataset.duration) }));
+      M.subtitles({ avTop: null });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+
+    <!-- 2) module: the map + the journey. Build everything ONCE at the top; the clock callback sets it from t (a pure function of t). -->
+    <script type="module">
+      import { MapKit, ramp } from "./map-kit.mjs";
+      import { Route } from "./route-kit.mjs";
+      const MK = MapKit("#gl", { w: W, h: H, ui: "#mapui", origin: [100.0, 16.2] });
+      try {
+      // ---------- 1. satellite layers: written by `route.mjs layers` from layers.json (base first) ----------
+      for (const L of window.MAP_LAYERS) MK.layer(L.file, { bbox: L.bbox });
+
+      // ---------- 2. the route: named points are stops (pin + label), unnamed ones only bend the line. [lon, lat], lon first ----------
+      // TODO: your journey. First and last point need a name (they are stops); add { name, lon, lat, h } for stops in between, and unnamed { lon, lat } points to bend the line along the real path.
+      const R = Route(MK, [
+        { name: "TODO start", lon: 100.5316, lat: 13.8032, h: 0 },
+        { name: "TODO end", lon: 99.015, lat: 18.783, h: 13 },
+      ], { color: "#ffb547", approx: true });                                            // add totalKm: <real length> when you know it
+      MK.credits({ mode: "end", total: TOTAL });                           // required attribution line in the last 2 s
+
+      // ---------- 3. when the marker leaves / reaches each stop: tied to the narration, so line and voice stay in sync ----------
+      R.schedule([
+        { depart: at("b1") + 0.1 },
+        { arrive: end("b1") - 0.1 },
+      ]);
+      // ---------- 4. camera: [start time, spec]; { follow: true } rides the marker, others are fixed views (flown to over spec.dur) ----------
+      const CAM = [
+        [0, { lon: 99.8, lat: 16.3, zoom: 6.3, up: 70, zoomRate: 0.03 }],
+        [at("b1") - 0.7, { follow: true, zoom: 8.5, dur: 1.9 }],
+        [end("b1") + 0.3, { lon: 99.8, lat: 16.3, zoom: 6.3, up: 70, zoomRate: 0.03, dur: 2.4 }],
+      ];
+      // text labels (HTML): at most one per beat, hide before the next
+      slam("#h-t", 0.15); hide("#h-t", at("b1") - 0.5);
+      // ---------- server footer: do not edit ----------
+      await MK.ready();
+      MapKit.clock(tl, TOTAL, (t) => {
+        R.cam(t, CAM);          // camera first (the marker's heading uses it) …
+        R.frame(t);             // … then line, marker, pins, labels, stage title, distance / time chip
+      }, MK);
+      tl.seek(0);
+      } finally { window.__mapReady(); }
+    </script>
+  </body>
+</html>
+<!-- genhaha:915fb0ee0889 -->

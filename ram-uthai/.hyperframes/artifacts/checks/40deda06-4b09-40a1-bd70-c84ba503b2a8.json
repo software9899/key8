@@ -1,0 +1,591 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "Track 1 has 4 timed elements in this HTML file. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/th15012824/Documents/MCP/kang-video/ram-uthai/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "Track 2 has 4 timed elements in this HTML file. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/th15012824/Documents/MCP/kang-video/ram-uthai/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"stage\"> is a timeline element that contains nested <canvas id=\"gl\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#stage",
+        "dataAttributes": {},
+        "sourceFile": "/Users/th15012824/Documents/MCP/kang-video/ram-uthai/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"stage\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"sc-hook\"> is a timeline element that contains nested <div id=\"h-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#sc-hook",
+        "dataAttributes": {},
+        "sourceFile": "/Users/th15012824/Documents/MCP/kang-video/ram-uthai/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"sc-hook\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"sc-hist\"> is a timeline element that contains nested <div id=\"y1\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#sc-hist",
+        "dataAttributes": {},
+        "sourceFile": "/Users/th15012824/Documents/MCP/kang-video/ram-uthai/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"sc-hist\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"sc-elev\"> is a timeline element that contains nested <div id=\"elevbox\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#sc-elev",
+        "dataAttributes": {},
+        "sourceFile": "/Users/th15012824/Documents/MCP/kang-video/ram-uthai/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"sc-elev\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 11,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 62.816,
+        "selector": "#mapui > div:nth-of-type(5) > div:nth-of-type(1) > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 220.57,
+          "top": 816,
+          "right": 231.03,
+          "bottom": 846,
+          "width": 10.45,
+          "height": 30
+        },
+        "containerSelector": "#mapui > div:nth-of-type(14) > div:nth-of-type(1) > i:nth-of-type(1)",
+        "text": "2",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 220.57,
+          "y": 816,
+          "width": 10.45,
+          "height": 30
+        },
+        "firstSeen": 62.816,
+        "lastSeen": 62.816,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          62.816
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 62.816,
+        "selector": "#mapui > div:nth-of-type(10) > div:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 322.89,
+          "top": 823.41,
+          "right": 500.71,
+          "bottom": 873.41,
+          "width": 177.83,
+          "height": 50
+        },
+        "containerSelector": "#mapui > div:nth-of-type(14) > div:nth-of-type(1) > i:nth-of-type(1)",
+        "text": "เขาสะแกกรัง",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.59,
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 322.89,
+          "y": 823.41,
+          "width": 177.83,
+          "height": 50
+        },
+        "firstSeen": 62.816,
+        "lastSeen": 62.816,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          62.816
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 72.76,
+        "selector": "div.rk-chip > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 571.68,
+          "top": 396,
+          "right": 721.32,
+          "bottom": 453,
+          "width": 149.64,
+          "height": 57
+        },
+        "containerSelector": "#mapui > div:nth-of-type(9) > div:nth-of-type(1)",
+        "text": "ราว 40 น.",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 571.68,
+          "y": 396,
+          "width": 149.64,
+          "height": 57
+        },
+        "firstSeen": 72.76,
+        "lastSeen": 72.76,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          72.76
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 72.76,
+        "selector": "div.rk-chip > span:nth-of-type(2) > b:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 635.49,
+          "top": 396,
+          "right": 682.13,
+          "bottom": 453,
+          "width": 46.64,
+          "height": 57
+        },
+        "containerSelector": "#mapui > div:nth-of-type(9) > div:nth-of-type(1)",
+        "text": "40",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 635.49,
+          "y": 396,
+          "width": 46.64,
+          "height": 57
+        },
+        "firstSeen": 72.76,
+        "lastSeen": 72.76,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          72.76
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 84.257,
+        "selector": "#mapui > div:nth-of-type(17) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 405.19,
+          "top": 1176.26,
+          "right": 543.6,
+          "bottom": 1226.01,
+          "width": 138.41,
+          "height": 49.75
+        },
+        "containerSelector": "div.note",
+        "text": "เสือโคร่งในห้วยขาแข้ง",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 405.19,
+          "y": 1176.26,
+          "width": 138.41,
+          "height": 49.75
+        },
+        "firstSeen": 84.257,
+        "lastSeen": 84.257,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          84.257
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 84.257,
+        "selector": "div.mk-card-cap > b:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 542.03,
+          "top": 1171.31,
+          "right": 685.35,
+          "bottom": 1221.23,
+          "width": 143.32,
+          "height": 49.92
+        },
+        "containerSelector": "div.note",
+        "text": "ห้วยขาแข้ง",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 542.03,
+          "y": 1171.31,
+          "width": 143.32,
+          "height": 49.92
+        },
+        "firstSeen": 84.257,
+        "lastSeen": 84.257,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          84.257
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 85.658,
+        "selector": "#mapui > div:nth-of-type(4) > div:nth-of-type(1) > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1230.04,
+          "top": 715.8,
+          "right": 1237.36,
+          "bottom": 745.8,
+          "width": 7.32,
+          "height": 30
+        },
+        "containerSelector": "#root",
+        "text": "1",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 157.36
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1230.04,
+          "y": 715.8,
+          "width": 7.32,
+          "height": 30
+        },
+        "firstSeen": 85.658,
+        "lastSeen": 97.079,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          85.658,
+          97.079
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 85.658,
+        "selector": "#mapui > div:nth-of-type(5) > div:nth-of-type(1) > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1192.67,
+          "top": 753.5,
+          "right": 1203.13,
+          "bottom": 783.5,
+          "width": 10.46,
+          "height": 30
+        },
+        "containerSelector": "#root",
+        "text": "2",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 123.13
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1192.67,
+          "y": 753.5,
+          "width": 10.46,
+          "height": 30
+        },
+        "firstSeen": 85.658,
+        "lastSeen": 97.079,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          85.658,
+          97.079
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 85.658,
+        "selector": "#mapui > div:nth-of-type(6) > div:nth-of-type(1) > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1207.16,
+          "top": 743.7,
+          "right": 1217.84,
+          "bottom": 773.7,
+          "width": 10.68,
+          "height": 30
+        },
+        "containerSelector": "#root",
+        "text": "3",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 137.84
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1207.16,
+          "y": 743.7,
+          "width": 10.68,
+          "height": 30
+        },
+        "firstSeen": 85.658,
+        "lastSeen": 97.079,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          85.658,
+          97.079
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 85.658,
+        "selector": "#mapui > div:nth-of-type(7) > div:nth-of-type(1) > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1248.81,
+          "top": 802.6,
+          "right": 1259.79,
+          "bottom": 832.6,
+          "width": 10.98,
+          "height": 30
+        },
+        "containerSelector": "#root",
+        "text": "4",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 179.79
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1248.81,
+          "y": 802.6,
+          "width": 10.98,
+          "height": 30
+        },
+        "firstSeen": 85.658,
+        "lastSeen": 97.079,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          85.658,
+          97.079
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 98.157,
+        "selector": "#mapui > div:nth-of-type(19) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 227.05,
+          "top": 589.17,
+          "right": 450.35,
+          "bottom": 661.17,
+          "width": 223.3,
+          "height": 72
+        },
+        "containerSelector": "div.sub",
+        "text": "ห้วยขาแข้ง",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 227.05,
+          "y": 589.17,
+          "width": 223.3,
+          "height": 72
+        },
+        "firstSeen": 98.157,
+        "lastSeen": 98.157,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          98.157
+        ]
+      }
+    ],
+    "duration": 102.79,
+    "samples": [
+      5.711,
+      17.132,
+      28.553,
+      39.974,
+      51.395,
+      62.816,
+      74.237,
+      85.658,
+      97.079
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 11,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      5.711,
+      28.553,
+      51.395,
+      74.237,
+      97.079
+    ],
+    "checked": 79,
+    "passed": 79
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

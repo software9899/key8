@@ -1,0 +1,22 @@
+{
+  "id": "kids-24",
+  "type": "kids",
+  "group_index": 0,
+  "title": "เต่ากับหนังสือ",
+  "duration_s": 10.168864,
+  "video": "/production/kids-24/video.mp4",
+  "poster": "/production/kids-24/poster.jpg",
+  "captions": "/production/kids-24/captions.srt",
+  "script": "/production/kids-24/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "e2885a6c2f0285f48e8b988cb9aa46ffb8720f5d66bff7f1a9c3f4693b3f73cd",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

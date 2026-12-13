@@ -1,0 +1,22 @@
+{
+  "id": "chat-16",
+  "type": "chat",
+  "group_index": 0,
+  "title": "เดินทางผิดฝั่ง · คุยกับเพื่อน",
+  "duration_s": 13.906494,
+  "video": "/production/chat-16/video.mp4",
+  "poster": "/production/chat-16/poster.jpg",
+  "captions": "/production/chat-16/captions.srt",
+  "script": "/production/chat-16/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "23244b93e34d97ae0be1dc9878f45b9b72be78b84d00681452799dea8573cd93",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

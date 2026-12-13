@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,522
+Passport. Please show your passport.
+
+2
+00:00:04,522 --> 00:00:09,106
+Boarding pass. Here is my boarding pass.
+
+3
+00:00:09,106 --> 00:00:13,305
+Gate. Where is gate number five?

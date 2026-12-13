@@ -1,0 +1,22 @@
+{
+  "id": "kids-26",
+  "type": "kids",
+  "group_index": 0,
+  "title": "หมีช่วยยก",
+  "duration_s": 12.174785,
+  "video": "/production/kids-26/video.mp4",
+  "poster": "/production/kids-26/poster.jpg",
+  "captions": "/production/kids-26/captions.srt",
+  "script": "/production/kids-26/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "0c29e528eb6d650fa45c71336d9cd64fa103567ab0272c51ce2218ffb6f4206d",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "kids-25",
+  "type": "kids",
+  "group_index": 0,
+  "title": "แมวเลือกสี",
+  "duration_s": 12.567302,
+  "video": "/production/kids-25/video.mp4",
+  "poster": "/production/kids-25/poster.jpg",
+  "captions": "/production/kids-25/captions.srt",
+  "script": "/production/kids-25/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "5b99db429051580a588e8f993ea6ffbb34e922098ce478771d4903a98862d1af",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

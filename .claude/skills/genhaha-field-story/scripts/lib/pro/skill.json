@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-field-story",
+  "var": "FST",
+  "driver": "field-story",
+  "prefix": "FST",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (self-drawing SVG ink strokes on paper)"
+}

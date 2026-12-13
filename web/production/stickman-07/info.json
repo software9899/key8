@@ -1,0 +1,22 @@
+{
+  "id": "stickman-07",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "ต้นไม้ที่ตั้งชื่อ",
+  "duration_s": 14.653492,
+  "video": "/production/stickman-07/video.mp4",
+  "poster": "/production/stickman-07/poster.jpg",
+  "captions": "/production/stickman-07/captions.srt",
+  "script": "/production/stickman-07/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "0f253f7d9b3bff301f8d43d340579617eeeacad1dc6c96c0d14c2945237a9adb",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

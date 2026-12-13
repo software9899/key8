@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="motion.js"></script>
+    <script src="pixel.js"></script>
+    <link rel="stylesheet" href="look.css" />
+  </head>
+  <body>
+    <!-- data-start / data-duration are rewritten by `pv voice` from the real voice. One <section> per shot in captions.js. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="10" data-track-index="0"><canvas id="px" width="180" height="320" data-layout-allow-overflow></canvas></div>
+
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="4" data-track-index="1">
+        <div class="lbl big" id="h-t" style="top: 270px">{{HOOK_LINE_1}}<span class="l2 acc">{{HOOK_LINE_2}}</span></div>
+      </section>
+      <section id="sc-idea" class="clip" data-shot="idea" data-start="3.4" data-duration="4" data-track-index="2">
+        <div class="lbl mid num" id="b-l" style="top: 300px"><span class="acc">1</span> ขั้น</div>
+      </section>
+      <section id="sc-end" class="clip" data-shot="end" data-start="6.8" data-duration="3.2" data-track-index="1">
+      </section>
+
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="10" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="10" data-track-index="5"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const { CAP, TOTAL, at, end, atW, S, slam, hide } = M;
+      const P = Pixel("#px"), W = 180, H = 320, GY = 208;   // horizon at 65 %; subtitles sit on the ground below it
+      // ---------- small helpers (pure functions of t) ----------
+      const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+      const ramp = (t, a, b) => ease((t - a) / Math.max(0.001, b - a));       // 0 → 1 between a and b seconds
+      const lerp = (a, b, f) => a + (b - a) * f;
+      const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+      const B = (k, w) => (w ? atW(k, w) : at(k));                            // B("a1") line start · B("a1", "word") word time
+      const hash = (a, b = 0) => { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >> 13)) * 1274126177; h = h ^ (h >> 16); return ((h >>> 0) % 10000) / 10000; };
+      // No characters by default: the subject carries every scene. Only if the user asks for a character (video.json "characters": true):
+      //   const talk = (t) => CAP.some((c) => t >= c.start && t <= c.end);
+      //   const kid = (x, y, t, o = {}) => P.kid(x, y, t, { talk: talk(t), ...o });   // astronaut mascot, feet at y; KY = GY + 8
+
+      // ---------- beats: a new composition every 2–4 s, at line starts or on keywords ----------
+      const BEATS = [
+        [0, "hook"], [B("a2"), "question"],
+        [B("b1"), "idea"],
+        [B("c1"), "end"],
+      ];
+      const SCENE = {
+        hook(t, u) { P.clear("#0a0f24"); P.stars(t); P.planet(90, 120, 46 + u * 2, "earth", t); P.orbit(90, 120, 66, t * 0.5, "cream"); P.ground(GY, { c: "#5a6a98" }); },
+        question(t, u) { P.gradient([[0, "#1c2a5a"], [GY, "#6a9ad8"]]); P.cloud2(30 + t * 3, 60, 50); P.ball(120, 110, 22 + u, "#ffb24a", { outline: false }); P.ground(GY, { c: "#437846" }); },
+        idea(t, u) { P.gradient([[0, "#2a4a8a"], [GY, "#9ad0f0"]]); P.ground(GY, { c: "#437846" }); P.cells(40, 150, 5, Math.min(5, Math.floor(u * 2) + 1), "sky"); P.chevrons(90, 180, 3, t, "cream"); },
+        end(t, u) { P.gradient([[0, "#2f2f7a"], [90, "#e0607a"], [GY, "#ffd68a"]]); P.ball(60, GY - 30, 20, "#ffb24a", { outline: false }); P.cloud2(110 + t * 2, 70, 40); P.ground(GY, { c: "#5a2f58" }); },
+      };
+      Pixel.clock(tl, TOTAL, (t) => {
+        let k = BEATS.length - 1; while (k > 0 && t < BEATS[k][0]) k--;
+        const [t0, id] = BEATS[k], u = t - t0;
+        P.tilt(0); P.clear("#02040b"); SCENE[id](t, u);
+        if (k > 0 && u < 0.15) P.dither(u / 0.15, "#02040b");               // 0.15 s pixel dissolve on every cut
+      });
+
+      // ---------- labels (≤ 1 per beat; hide before the next scene) ----------
+      slam("#h-t", 0.15); hide("#h-t", B("a2") - 0.15);
+      slam("#b-l", B("b1", "ทีละขั้น")); hide("#b-l", S("end") - 0.15);
+
+      M.subtitles();
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:54f65d2889b8 -->

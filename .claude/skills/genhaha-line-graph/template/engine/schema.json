@@ -1,0 +1,278 @@
+{
+ "$comment": "line-graph scene catalog (templates/line-graph). tools/lg-sync.mjs uses it for the lint and prints it with --catalog. Enums must match lg-core.js registries (the lint checks).",
+ "name": "line-graph",
+ "symbol": "LG_SCENE",
+ "frame": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "safe": {
+   "top": 250,
+   "bottom": 1520,
+   "right": 960
+  }
+ },
+ "required": [
+  "y",
+  "beats"
+ ],
+ "enums": {
+  "theme": [
+   "light",
+   "dark",
+   "paper",
+   "accent",
+   "neon"
+  ],
+  "kind": [
+   "line",
+   "step",
+   "area",
+   "bars"
+  ],
+  "intro": [
+   "people",
+   "waffle",
+   "pictogram",
+   "bars",
+   "ticker",
+   "none"
+  ],
+  "payoff": [
+   "drop",
+   "zoom",
+   "ratio",
+   "none"
+  ],
+  "xfmt": [
+   "auto",
+   "year",
+   "month",
+   "category"
+  ],
+  "tip": [
+   "ring",
+   "solid"
+  ],
+  "ticks": [
+   "auto",
+   "milestones",
+   "none"
+  ],
+  "icon": [
+   "figure",
+   "arrow-down",
+   "banknote",
+   "bed-double",
+   "building-2",
+   "dna",
+   "droplets",
+   "factory",
+   "flask-conical",
+   "landmark",
+   "map-pin",
+   "motorbike",
+   "mountain",
+   "person",
+   "plane",
+   "ruler",
+   "scroll-text",
+   "shield",
+   "train-front",
+   "trending-down",
+   "vote",
+   "waves",
+   "wind",
+   "baby"
+  ],
+  "sceneKeys": [
+   "theme",
+   "accent",
+   "seed",
+   "kind",
+   "title",
+   "source",
+   "unit",
+   "x",
+   "xfmt",
+   "be",
+   "ticks",
+   "readout",
+   "y",
+   "ymin",
+   "ymax",
+   "grid",
+   "smooth",
+   "tip",
+   "scatter",
+   "compare",
+   "intro",
+   "beats",
+   "refs",
+   "bands",
+   "notes",
+   "payoff",
+   "sfx"
+  ]
+ },
+ "fields": {
+  "theme": {
+   "type": "enum|auto",
+   "default": "light",
+   "use": "look; \"auto\" picks one from seed"
+  },
+  "accent": {
+   "type": "#rrggbb",
+   "default": null,
+   "use": "recolour the line/tip/dots in any theme"
+  },
+  "seed": {
+   "type": "int 0..1e6",
+   "default": 1,
+   "use": "variation knob: auto theme/kind/intro/payoff, grid count, tip style, scattered lit cells; same seed = same video"
+  },
+  "kind": {
+   "type": "enum|auto",
+   "default": "line"
+  },
+  "title": {
+   "type": "text ≤ ~30 Thai chars",
+   "use": "what the big number measures, with unit"
+  },
+  "source": {
+   "type": "text ≤ ~55 chars",
+   "use": "ที่มา: … (always)"
+  },
+  "unit": {
+   "type": "{prefix,suffix,decimals 0..4,scale}",
+   "default": {
+    "prefix": "",
+    "suffix": "",
+    "decimals": 0,
+    "scale": 1
+   },
+   "use": "suffix > 2 chars is drawn small (\" ล้านคน\"); scale divides values (1e6)"
+  },
+  "x": {
+   "type": "array same length as y | {from,to,step}",
+   "default": "0..N-1",
+   "use": "years (2000), months (\"2024-01\"), or category strings"
+  },
+  "xfmt": {
+   "type": "enum",
+   "default": "auto"
+  },
+  "be": {
+   "type": "bool",
+   "default": false,
+   "use": "Buddhist-era years (+543) in labels"
+  },
+  "ticks": {
+   "type": "auto|milestones|none|[x values]",
+   "default": "auto"
+  },
+  "readout": {
+   "type": "string prefix | false",
+   "default": "\"ปี \" for years, else \"\""
+  },
+  "y": {
+   "type": "number[] (2..120)",
+   "use": "the series"
+  },
+  "ymin": {
+   "type": "number",
+   "default": "min(0, data)"
+  },
+  "ymax": {
+   "type": "number",
+   "default": "max(data)"
+  },
+  "grid": {
+   "type": "int 0..6",
+   "default": "seed (2/3/0)"
+  },
+  "smooth": {
+   "type": "0..1",
+   "default": 0.5,
+   "use": "0 = straight segments"
+  },
+  "tip": {
+   "type": "ring|solid",
+   "default": "seed"
+  },
+  "scatter": {
+   "type": "bool",
+   "default": "seed even"
+  },
+  "compare": {
+   "type": "{y[], name, dash=true, readout=true}",
+   "use": "second series in muted colour (world average, other country)"
+  },
+  "intro": {
+   "type": "{mode, at, on_at, out, label, n, on, cols, icon, hl, part, each, span, items[], spacing}",
+   "default": {
+    "mode": "auto"
+   }
+  },
+  "beats": {
+   "type": "[{shot, to | i, from, land, count}] one per captions.js shot",
+   "use": "to = x value the line reaches by the end of that shot; omit `to` to hold"
+  },
+  "refs": {
+   "type": "[{y, label, at}]",
+   "use": "horizontal dashed reference line (target, replacement level, average)"
+  },
+  "bands": {
+   "type": "[{from, to, label, at, out}]",
+   "use": "shaded x range (ช่วงโควิด, recession)"
+  },
+  "notes": {
+   "type": "[{x, text, side up|down, at, out}]",
+   "use": "short label with a leader line on a point"
+  },
+  "payoff": {
+   "type": "{mode, at, x, text, sub, scale}",
+   "default": {
+    "mode": "auto"
+   },
+   "use": "x = point to zoom on (default last milestone); text placeholders {ratio} {pct} {first} {last} {delta} {from} {to}"
+  },
+  "sfx": {
+   "type": "{land: sound name | null, mul}",
+   "default": {
+    "land": null
+   },
+   "use": "lg-sync writes assets/film.js with one cue per landing"
+  }
+ },
+ "times": "beat fields: number = seconds from the shot start; intro: from the first shot; refs/bands/notes/payoff: from video start. Strings: \"start\", \"end\" (last spoken word of the shot), \"@key\", \"@key:word\" (word as written in captions t), \"@key.end\"; any +/-0.3 suffix.",
+ "recipes": {
+  "theme": {
+   "light": "white + black hairline (POC look); neutral facts",
+   "dark": "black + white line; serious, night, tech",
+   "paper": "warm sepia ink + red compare; history, long spans",
+   "accent": "white + one red line (set accent); one bold claim",
+   "neon": "navy + cyan line with soft glow + pink compare; internet, energy, youth, money"
+  },
+  "kind": {
+   "line": "smooth curve through every point (default)",
+   "step": "holds then jumps; prices, rates, laws that change on dates",
+   "area": "line + faint fill; totals, volumes, shares",
+   "bars": "bars rise as the tip passes; months, categories, ≤ 30 points"
+  },
+  "intro": {
+   "people": "grid of N figures, `on` light up; \"4 of 100 people\" (percent of a population)",
+   "waffle": "10×10 / 20×5 squares fill `on` (fractional ok); shares, percentages",
+   "pictogram": "≤ 12 big icons pop one by one; small counts (6 children per woman)",
+   "bars": "2–5 horizontal bars grow; a comparison in the first year",
+   "ticker": "tape of years rewinds from the last x to the first milestone while the number counts back; any series, \"let us go back to…\"",
+   "none": "empty axes (lint warns if > 3 s)"
+  },
+  "payoff": {
+   "drop": "dotted drop-line from the last point to the axis + bold x label (POC)",
+   "zoom": "the chart zooms on the last point (scale, text)",
+   "ratio": "connector first→last milestone + big ×N or −N% callout (text/sub)",
+   "none": "end on the last landing"
+  }
+ }
+}

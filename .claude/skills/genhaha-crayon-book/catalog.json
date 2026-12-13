@@ -1,0 +1,13 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db -> skills). All text Thai + English. mode: local (runs on the user's computer). access: free (the skill download is free; using the cloud MCP style costs credits). style: crayon-book. sort: list order. active 0 = the row is created INACTIVE on the first publish (the owner activates it in the admin).",
+  "name": "หนังสือภาพสีเทียน นิทานเด็กพลิกทีละหน้า (Crayon book)",
+  "name_en": "Crayon picture book: stories told page by page (free)",
+  "summary": "ทำคลิปนิทานแนวตั้ง 9:16 แบบหนังสือภาพที่กำลังถูกวาดด้วยสีเทียน กระดาษมีเม็ด เส้นสั่นเบาๆ ระบายล้นขอบแบบเด็กวาด พลิกหน้าทีละหน้า วาดสดจากโค้ด 40 ชิ้น (สัตว์ เด็ก ต้นไม้ ท้องฟ้า บ้าน รถ อาหาร ของใช้) พาเลต 4 ชุด หน้า 8 ชนิด เหมาะกับนิทานก่อนนอน นิทานสัตว์ วิธีทำง่ายๆ สำหรับเด็ก นับเลข เปรียบเทียบสองอย่าง ซับเป็นตัวหนังสือบนหน้ากระดาษ เสียงพากย์ไทยฟรี (edge-tts) ฟรีสำหรับทุกคนบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make vertical 9:16 story clips told as a picture book being drawn in wax crayon: grainy paper, lightly wobbling lines, childlike colouring over the edges, pages that turn. 40 pieces drawn in code (animals, children, trees, sky, houses, vehicles, food, objects), 4 palettes, 8 page types. For bedtime and animal tales, easy kids how-tos, counting and this-vs-that. The printed words sit on the paper page, a free edge-tts voice. Free for everyone on your computer, no API key",
+  "kind": "skill",
+  "style": "crayon-book",
+  "access": "free",
+  "mode": "local",
+  "sort": 95,
+  "active": 0
+}

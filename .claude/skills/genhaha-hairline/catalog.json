@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local (runs on the user's computer) | connector. access: free | paid | sub — FREE for everyone: the live value is D1 skills.access, written from this file at the FIRST publish only (default free; later versions do not change it). style: the MCP style it drives, or the skill's own style name. sort: list order.",
+  "name": "คลิปเส้นบาง จุดเดียว ประโยคเดียว เล่าอะไรก็ได้ด้วยอุปมา (Hairline minimal storytelling)",
+  "name_en": "Hairline — one dot, thin lines, one quiet sentence: minimal metaphor storytelling for any topic (free)",
+  "summary": "ทำคลิปมินิมอลเล่าเรื่องอะไรก็ได้ด้วยอุปมาเส้นบางๆ พื้นเรียบ มีจุดทึบจุดเดียวกระโดดไปทีละสถานีตามเสียงพูด ข้อความเงียบๆ บรรทัดเดียวต่อจังหวะ มีตอนจบเล็กๆ เลือกอุปมาได้ 10 แบบ (บันได ทางขึ้นเขา สะพาน วงปี กราฟแท่ง ขีดนับ บล็อก กลุ่มดาว บันไดลิง ประตู) ธีม 6 แบบ ตอนจบ 5 แบบ จึงไม่ซ้ำกันทุกหัวข้อ เหมาะกับคำคม เรื่องเล่าสั้น นิสัย ลิสต์ N ข้อ ซับคาราโอเกะเสียงพากย์ไทยฟรี (edge-tts) เพลงสร้างจากโค้ด แนวตั้ง 9:16 ฟรีสำหรับทุกคนบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make a minimal clip about any topic with a thin-line metaphor: a flat canvas, ONE solid dot that hops from station to station as the voice speaks, one quiet line of text per beat and a small payoff. 10 metaphors (stairs, hill path, bridge, rings, bars, tally, blocks, constellation, ladder, door), 6 themes and 5 endings picked by data so clips do not look alike. For quotes, short stories, habits, 'N things' lists. Free edge-tts voice, synthesized music, 9:16. Free on your computer, no API key",
+  "kind": "skill",
+  "style": "hairline",
+  "access": "free",
+  "mode": "local",
+  "sort": 81
+}

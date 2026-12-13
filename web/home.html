@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ก้างวิดีโอ · พิมพ์หัวข้อ ได้คลิปอธิบายพร้อมเสียงพากย์</title>
+<meta name="description" content="พิมพ์หัวข้อ แล้ว AI เขียนบท วาดภาพ และพากย์เสียงไทย ออกมาเป็นคลิปแนวตั้งสำหรับ Reels, TikTok และ Shorts">
+<link rel="stylesheet" href="/site.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center;margin:4vh 0 56px}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.hero h1{font:600 clamp(2rem,4.6vw,3.2rem)/1.2 Mitr,sans-serif}
+.hero h1 mark{background:var(--hi);color:#1d2340;padding:0 .15em;border-radius:6px}
+.lead{font-size:1.15rem;color:var(--muted);margin:16px 0 24px;max-width:36em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.phones{display:flex;gap:12px;justify-content:center}
+.phones img{width:31%;max-width:180px;aspect-ratio:9/16;object-fit:cover;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);background:var(--soft)}
+.phones img:nth-child(2){transform:translateY(-18px)}
+h2{font-size:1.5rem;margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:48px;padding:0;list-style:none}
+.steps li{background:var(--sheet);border:2px solid var(--ink);border-radius:18px;padding:18px}
+.steps b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--hi);color:#1d2340;border:2px solid var(--ink);font-family:Mitr,sans-serif;margin-bottom:8px}
+.steps h3{font-size:1.1rem;margin-bottom:4px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;margin-bottom:48px;padding:0;list-style:none}
+.feat li{padding-left:28px;position:relative}.feat li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+.band{background:var(--ink);color:var(--paper);border-radius:22px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.band h2{margin:0;color:var(--paper)}
+footer{margin-top:40px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/">ก้างวิดีโอ</a>
+    <nav class="nav" aria-label="บัญชี" id="nav">
+      <a href="/dashboard?demo=1" class="btn ghost small">ลอง Dashboard ตัวอย่าง</a>
+      <a href="/login" class="btn ghost small" id="loginBtn">เข้าสู่ระบบ</a>
+      <a href="/dashboard" class="btn ghost small" id="dashboardBtn" hidden>Dashboard</a>
+      <a href="/my" class="btn ghost small" id="myBtn" hidden>ประวัติการสร้าง</a>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div>
+      <h1>พิมพ์หัวข้อ<br>ได้<mark>คลิปอธิบาย</mark>พร้อมเสียงพากย์</h1>
+      <p class="lead">AI เขียนบท วาดภาพการ์ตูนตามเรื่อง และพากย์เสียงไทย ออกมาเป็นคลิปแนวตั้ง 1080×1920 พร้อมซับ ใช้ลง Reels, TikTok และ Shorts ได้ทันที</p>
+      <div class="cta">
+        <a class="btn" href="/login?mode=signup&amp;next=/studio" id="startBtn">เริ่มสร้างคลิปฟรี</a>
+        <span class="small">สมัครแล้วได้เครดิตฟรีทุกวัน</span>
+      </div>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <img src="/img/sample-1.jpg" alt=""><img src="/img/sample-2.jpg" alt=""><img src="/img/sample-3.jpg" alt="">
+    </div>
+  </section>
+
+  <h2>ทำคลิปได้ในสามขั้น</h2>
+  <ol class="steps">
+    <li><b>1</b><h3>พิมพ์หัวข้อ</h3><p class="small">เช่น "ทำไมแมวชอบกล่อง" หรือ "เทคนิคอ่านหนังสือสอบ" แล้วเลือกความยาว AI จะเขียนบทให้ แก้ได้ทุกประโยค</p></li>
+    <li><b>2</b><h3>ดูตัวอย่าง</h3><p class="small">ระบบวาดภาพประกอบตามเนื้อเรื่องและพากย์เสียง ดูพรีวิวได้ก่อนเรนเดอร์จริง</p></li>
+    <li><b>3</b><h3>ดาวน์โหลด</h3><p class="small">ได้วิดีโอ MP4 ภาพปก ซับ .srt และบทพากย์ งานทุกชิ้นเก็บไว้ในหน้า "ประวัติการสร้าง" กลับมาแก้ได้</p></li>
+  </ol>
+
+  <h2>มีอะไรให้บ้าง</h2>
+  <ul class="feat">
+    <li>เสียงพากย์ภาษาไทยและอังกฤษ ปรับความเร็วได้</li>
+    <li>ซับไตเติลแบบคาราโอเกะ เน้นคำสำคัญด้วยสี</li>
+    <li>ภาพประกอบการ์ตูนตามเนื้อเรื่องของแต่ละคลิป</li>
+    <li>เพลงพื้นหลังไม่ติดลิขสิทธิ์</li>
+    <li>ประวัติงานและวิดีโอทั้งหมดในบัญชีเดียว</li>
+    <li>สั่งผ่าน Claude ได้ด้วย (MCP)</li>
+  </ul>
+
+  <div class="band">
+    <h2>ลองทำคลิปแรกของคุณ</h2>
+    <a class="btn" href="/login?mode=signup&amp;next=/studio">สมัครฟรี</a>
+  </div>
+  <footer>ก้างวิดีโอ</footer>
+</div>
+<script>
+fetch("/api/me").then((r) => {
+  if (!r.ok) return;
+  document.getElementById("loginBtn").hidden = true;
+  document.getElementById("myBtn").hidden = false;
+  document.getElementById("dashboardBtn").hidden = false;
+  document.querySelectorAll('a[href^="/login?mode=signup"]').forEach((a) => { a.href = "/studio"; if (a.id === "startBtn") a.textContent = "เข้าสตูดิโอ"; });
+}).catch(() => {});
+</script>
+</body>
+</html>

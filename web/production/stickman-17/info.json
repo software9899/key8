@@ -1,0 +1,22 @@
+{
+  "id": "stickman-17",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "เสียงในห้องประชุม",
+  "duration_s": 10.869887,
+  "video": "/production/stickman-17/video.mp4",
+  "poster": "/production/stickman-17/poster.jpg",
+  "captions": "/production/stickman-17/captions.srt",
+  "script": "/production/stickman-17/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "b8a4f784ed4bacc05e50ea8e198c2e8121c1f87db48838c7f51950eb1b939c30",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

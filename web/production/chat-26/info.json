@@ -1,0 +1,22 @@
+{
+  "id": "chat-26",
+  "type": "chat",
+  "group_index": 0,
+  "title": "ซักผ้าวันหยุด · คุยกับเพื่อน",
+  "duration_s": 13.773193,
+  "video": "/production/chat-26/video.mp4",
+  "poster": "/production/chat-26/poster.jpg",
+  "captions": "/production/chat-26/captions.srt",
+  "script": "/production/chat-26/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "e94fb2b19f285c84c08480a964906b7de2d80dd3713c195f41555a034ecab313",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

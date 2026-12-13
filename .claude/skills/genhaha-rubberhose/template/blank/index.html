@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Blank rubber-hose skeleton (two shots, one narrator). One <section data-shot="id"> per shot in captions.js; `voice` rewrites data-start / data-duration.
+     Every limb, mover and the camera keeps its own build-time state: write each one's tweens in TIME ORDER. The demo (`new <slug>` without --blank) shows every trick. -->
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="motion.js"></script>
+    <script src="hose-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <link rel="stylesheet" href="hose.css" />
+  </head>
+  <body class="theme-hose">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="11" data-track-index="0"></div>
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="5.6" data-track-index="1"></section>
+      <section id="sc-body" class="clip" data-shot="body" data-start="5" data-duration="6" data-track-index="2"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="11" data-track-index="9" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="11" data-track-index="8"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const S = Hose(tl, M, { seed: 7 });                                  // seed = where the scratches / specks fall
+      const { at, end, atW } = M, W = S.world, P = S.P, st = S.stroke, FLOOR = 1250, TOT = parseFloat(document.querySelector("#root").dataset.duration);
+
+      // ---------- the set (world coordinates; extend past the frame for camera moves) ----------
+      S.add(W, `<rect x="-900" y="-900" width="2880" height="2150" fill="#f2ebd8"/><rect x="-900" y="${FLOOR}" width="2880" height="1500" fill="#ddd0ac"/><path d="M-900 ${FLOOR} H1980" fill="none" ${st(10)}/>`);
+      const hero = S.char({ x: 380, y: FLOOR, s: 1.0 });                    // legs + shoes (noLegs: true for a character in bed; cap:false · tie:false · flip:true)
+      const bug = S.bug({ x: 1400, y: 500, s: 1.0 });                       // the mosquito (faces right)
+
+      // ---------- shot 1 · hook (each character's tweens in time order) ----------
+      hero.faceTo(0, "grin"); hero.bounceBeat(0, at("h2"));                 // everything bounces on a ~0.5 s beat
+      hero.take(atW("h2", "ปัญหา"));                                        // double-take: stretch, eyes pop, jaw drops
+      hero.faceTo(atW("h2", "ปัญหา") + 0.8, "worry"); hero.pose("chest", atW("h2", "ปัญหา") + 0.8, 0.3);
+
+      // ---------- shot 2 · body ----------
+      hero.faceTo(at("b1"), "pleased"); hero.say("b1", { rest: "smile", gest: ["wave", "rest"] });   // mouth flaps on the real voice timing
+      hero.bounceBeat(at("b1"), TOT);
+      { const p = hero.pt(150, -620); S.icon("bang", p.x, p.y, at("b2"), 0.9, 1.1); }   // icons near the head, not over the bug
+
+      // the mosquito: waypoints [t, x, y, rot?] in time order
+      bug.fly([[0, 1400, 420], [at("h2"), 760, 560, -8], [at("b1"), 700, 480, 6], [TOT, 720, 520, 0]]);
+      bug.flip(0, -1); bug.buzz(0, TOT); bug.faceTo(0, "smug");
+
+      // ---------- camera (in time order) + iris-out ----------
+      // wide(): the shoes (world y ≈ 1270) land on screen y 1310 at any zoom, so the subtitle (from y 1320) sits under the scene
+      const wide = (t, fx, z, d, ease) => S.cam(t, fx, 1270 - 350 / z, z, d, ease);
+      wide(0, 540, 1.0, 0); wide(at("h2") - 0.3, 480, 1.3, 0.6); wide(at("b1") - 0.2, 540, 1.05, 0.6);
+      S.iris(TOT - 0.9, 380, 800, 0.8, "close");                           // old-cartoon iris-out on the hero
+
+      M.subtitles();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:71f0edee535c -->

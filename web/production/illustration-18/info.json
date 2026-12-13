@@ -1,0 +1,22 @@
+{
+  "id": "illustration-18",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "อาหารกลางวัน · มุมเล็กของวัน",
+  "duration_s": 12.96898,
+  "video": "/production/illustration-18/video.mp4",
+  "poster": "/production/illustration-18/poster.jpg",
+  "captions": "/production/illustration-18/captions.srt",
+  "script": "/production/illustration-18/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "d4fa43a25630dd779ea10680d8bf4b52a40adc77899515011022726f30ea891a",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

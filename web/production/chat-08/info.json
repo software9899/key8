@@ -1,0 +1,22 @@
+{
+  "id": "chat-08",
+  "type": "chat",
+  "group_index": 0,
+  "title": "ถุงผ้าติดประตู · คุยกับเพื่อน",
+  "duration_s": 13.157145,
+  "video": "/production/chat-08/video.mp4",
+  "poster": "/production/chat-08/poster.jpg",
+  "captions": "/production/chat-08/captions.srt",
+  "script": "/production/chat-08/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "fbe8be8e79e04c56e17248ee3e5b5506e95e5a2890e1d555a8ea4610b98c9556",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

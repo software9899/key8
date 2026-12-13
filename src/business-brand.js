@@ -1,0 +1,7 @@
+import * as store from './automation/store.js';
+export const DEFAULT_NAME='ก้างวิดีโอ';
+export const getBrand=()=>{const b=store.get('business_brand','global');return {name:b?.name||DEFAULT_NAME,version:b?.version||0};};
+export function saveBrand(user,b){const old=getBrand();if(b.version!==old.version)throw Object.assign(Error('มีการแก้ชื่อแล้ว กรุณาโหลดใหม่ก่อนบันทึก'),{status:409});const name=typeof b.name==='string'?b.name.trim():'';if(name.length<2||name.length>80||/[\u0000-\u001f\u007f<>]/.test(name))throw Object.assign(Error('ชื่อธุรกิจต้องยาว 2–80 ตัวอักษร และไม่มีเครื่องหมาย < > หรืออักขระควบคุม'),{status:400});if(name===old.name)return old;store.put('business_brand',{id:'global',owner:user.id,name,version:old.version+1,updated:Date.now()});return getBrand();}
+const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const brandText=text=>String(text).replace(/ก้างวิดีโอ|Kang Video/gi,()=>getBrand().name);
+export function brandHtml(html){const name=getBrand().name,escaped=escape(name);const parts=html.split(/(<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>)/gi);html=parts.map((p,i)=>i%2?p:p.replace(/ก้างวิดีโอ|Kang Video/gi,()=>escaped)).join('');const json=JSON.stringify(name).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');return html.replace(/<head>/i,()=>`<head><script>window.businessName=${json};</script>`);}

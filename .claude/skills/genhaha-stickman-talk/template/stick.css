@@ -1,0 +1,19 @@
+/* stick.css — Stick2D looks (load AFTER look.css). body.theme-stick.talk = flat big-head dialogue on teal grain; body.theme-stick.ink = thick black line on grey vignette.
+   The subtitle sits UNDER the characters' feet (talk floor y 1210 → subtitle from y 1245; ink floor y 1230 → from y 1335) and must end by y 1520. */
+body.theme-stick { --accent: #ffd23f; --sub-top: 1245px; --ink: #151515; background: #78aeb9; }
+body.theme-stick #root { background: #78aeb9; }
+body.theme-stick.ink { background: #cfcfcf; --sub-top: 1335px; }
+body.theme-stick.ink #root { background: #cfcfcf; }
+#stage svg { position: absolute; left: 0; top: 0; }
+
+/* subtitle: white Kanit 800, thick black stroke, no plate; [accent] words yellow; kept left of x 960 (phone buttons) */
+#captions { z-index: 90; }
+.cap { left: 60px; right: 120px; }
+.cap .line { max-width: 900px; font-size: 70px; font-weight: 800; line-height: 1.2; color: #fff; -webkit-text-stroke: 16px #151515; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0, 0, 0, 0.35); }
+.cap .hl { color: #ffd23f; }
+body.theme-stick.ink .cap .line { line-height: 1.15; }   /* ink: 2 rows from y 1335 + the 10 px pop-in still end above y 1520 */
+
+/* S.title("ข้อความ<em>เน้น</em>", t0, t1): the big hook title at the top (y ≈ 290), white with a black stroke, <em> yellow */
+#stage > .hl { position: absolute; left: 60px; right: 60px; top: 290px; text-align: center; font-size: 104px; font-weight: 800; line-height: 1.05; color: #fff; -webkit-text-stroke: 22px #151515; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0, 0, 0, 0.3); z-index: 40; }
+#stage > .hl em { font-style: normal; color: #ffd23f; -webkit-text-stroke: 22px #151515; paint-order: stroke fill; }   /* stroke set on the em itself so the contrast audit sees it */
+/* genhaha:a4065275ab64 */

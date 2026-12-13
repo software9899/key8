@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- Stick2D "talk" skeleton: two characters talk. One <section data-shot> per shot in captions.js (`voice` rewrites data-start / data-duration).
+     kid.say(key) lip-syncs a character to a caption line (+ hand gestures); S.cam / S.cut / S.icon / S.title are the camera, transition and gag helpers.
+     Full API: README.md of the skill template (stick2d-kit.js header). Keep every frame a pure function of time (no Math.random / Date.now). -->
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="motion.js"></script>
+    <script src="stick2d-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <link rel="stylesheet" href="stick.css" />
+  </head>
+  <body class="theme-stick talk">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="12" data-track-index="0"></div>
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="6" data-track-index="1"></section>
+      <section id="sc-body" class="clip" data-shot="body" data-start="5.4" data-duration="6.6" data-track-index="2"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="12" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="12" data-track-index="5"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const S = Stick2D(tl, M, { theme: "talk" });
+      const { at, end, atW, TOTAL } = M, { T, O, add, stroke } = S, FLOOR = 1210, L = T.line;
+      const cutAt = (k) => at(k) - 0.12;
+      // camera that keeps the feet on screen y 1210 at any zoom, so the subtitle (from y 1245) always sits UNDER the feet: cam(t, focusX, zoom ≤ 1.4, dur, ease)
+      const cam = (t, fx, z = 1, d = 0.6, ease) => S.cam(t, fx, FLOOR - (1210 - 960) / z, z, d, ease);
+
+      // a set behind the characters (optional): S.layer + S.cut(t, from, to) swaps sets with a swipe
+      const room = S.layer("room");
+      add(room, `<rect x="-400" y="${FLOOR}" width="1900" height="900" fill="#5d8f99"/><path d="M-400 ${FLOOR} H1500" stroke="${L}" stroke-width="6"/>`);
+      S.cut(0, null, room, { swipe: false });
+
+      // characters: variable name = speaker id (who in captions.js)
+      const kid = S.char({ x: 310, y: FLOOR, s: 0.95, skin: "#e0a066", shirt: "#f6f6f6", face: "happy" });
+      const prof = S.char({ x: 780, y: FLOOR, s: 0.95, skin: "#f09a52", shirt: "#4a4a4a", glasses: true, flip: true });
+      kid.sway(0, TOTAL, 1.4, 1.3); prof.sway(0.4, TOTAL, -1.2, 1.7);
+
+      // ---------- shot 1 · hook ----------
+      S.title("หัวข้อ<em>คำเน้น</em>", 0.15, Math.min(3.0, at("h2") - 0.2));   // gone before the camera zooms in (heads rise into the title lane)
+      kid.say("h1"); kid.face(at("h1"), "surprised");
+      cam(at("h2") - 0.15, 700, 1.25, 0.5);   // zoom towards the speaker
+      prof.say("h2"); prof.face(at("h2"), "smug"); prof.pose("pointUp", atW("h2", "ตอบ"), 0.25);
+
+      // ---------- shot 2 · body ----------
+      cam(cutAt("b1"), 360, 1.25, 0.5);
+      kid.say("b1"); kid.face(at("b1"), "think");
+      cam(at("b2") - 0.1, 540, 1.0, 0.6);
+      prof.say("b2"); prof.face(at("b2"), "happy"); kid.face(at("b2") + 0.3, "grin");
+
+      window.SUB_GLUE = [];   // Thai words the subtitle must never break across rows, e.g. ["น้ำผึ้ง"]
+      M.subtitles();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:a4065275ab64 -->

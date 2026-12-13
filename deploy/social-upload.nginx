@@ -1,0 +1,58 @@
+# Included inside the key8 server block. Stream uploads instead of buffering on the root disk.
+location = /api/social/assets {
+    client_max_body_size 200m;
+    client_body_timeout 300s;
+    proxy_request_buffering off;
+    proxy_pass http://127.0.0.1:3095;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 330s;
+    proxy_send_timeout 330s;
+}
+
+location ~ ^/api/automation/worker/runs/[A-Za-z0-9_-]+/video$ {
+    client_max_body_size 200m;
+    client_body_timeout 300s;
+    proxy_request_buffering off;
+    proxy_pass http://127.0.0.1:3095;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 330s;
+    proxy_send_timeout 330s;
+}
+
+# Skill worker (Mac) uploads the finished clip, cover and subtitles.
+location ~ ^/api/skills/worker/jobs/[A-Za-z0-9_-]+/files/[a-z0-9.-]+$ {
+    client_max_body_size 300m;
+    client_body_timeout 600s;
+    proxy_request_buffering off;
+    proxy_pass http://127.0.0.1:3095;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 900s;
+    proxy_send_timeout 900s;
+}
+
+# Mac worker uploads a studio render (video, cover, subtitles, script) when key8 cannot render itself.
+location ~ ^/api/render-worker/jobs/[A-Za-z0-9_-]+/files/[a-z0-9.-]+$ {
+    client_max_body_size 300m;
+    client_body_timeout 600s;
+    proxy_request_buffering off;
+    proxy_pass http://127.0.0.1:3095;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 900s;
+    proxy_send_timeout 900s;
+}

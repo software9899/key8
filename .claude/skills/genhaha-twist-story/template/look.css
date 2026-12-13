@@ -1,0 +1,23 @@
+/* look.css (twist-story) — flat theme hooks: no blur or blend rules (HyperFrames fast capture stays on). Subtitles: white heavy Thai, a [keyword] turns gold when spoken (engine/ts-kit.js). Fonts: Kanit from the project's assets/fonts. */
+@font-face { font-family: "Kanit"; font-weight: 400; src: url("assets/fonts/Kanit-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 500; src: url("assets/fonts/Kanit-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 700; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 800; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+:root { --gold: #ffc83d; --sub-top: 1310px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #05060b; color: #fff; font-family: "Kanit", system-ui, sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.clip { position: absolute; inset: 0; }
+#stage svg { position: absolute; left: 0; top: 0; }
+#captions { z-index: 50; pointer-events: none; }
+.cap { position: absolute; left: 110px; right: 110px; top: var(--sub-top); text-align: center; opacity: 0; }
+.cap .line { display: inline-block; max-width: 860px; text-wrap: balance; font-size: 72px; font-weight: 800; line-height: 1.22; color: #fff; -webkit-text-stroke: 15px rgba(8, 8, 14, 0.62); paint-order: stroke fill; }
+.cap .w { display: inline-block; white-space: pre; }
+.cap.redbox .line { background: #d92d2d; border-radius: 18px; padding: 2px 26px 6px; -webkit-text-stroke: 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+body.theme-twist { --gold: #ffc83d; --sub-top: 1310px; }
+
+#tserr { position: absolute; left: 60px; right: 60px; top: 300px; z-index: 99; background: #b3121a; color: #fff; border: 6px solid #fff; border-radius: 22px; padding: 28px 32px; font: 600 30px/1.35 "Kanit", sans-serif; }
+#tserr b { display: block; font-size: 38px; margin-bottom: 14px; }
+#tserr p { margin: 0 0 12px; word-break: break-word; }
+/* genhaha:2af91b8c41e8 */

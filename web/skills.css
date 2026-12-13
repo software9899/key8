@@ -1,0 +1,26 @@
+.skills-page .lead-s{color:var(--muted);max-width:52em;margin:6px 0 14px}
+.worker-state{font-size:.9rem;padding:8px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);display:inline-block}
+.skill-tools{display:flex;gap:12px;align-items:end;margin:18px 0 6px;flex-wrap:wrap}
+.skill-tools .grow,.row-form .grow{flex:1;min-width:220px}
+.row-form{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.skill-group h2{font-size:1.1rem;margin:22px 0 10px}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.skill-card{display:flex;flex-direction:column;gap:6px;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--sheet);color:var(--ink);text-decoration:none;min-height:150px}
+.skill-card:hover,.skill-card:focus-visible{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.skill-card .skill-desc{font-size:.82rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags i{font-style:normal;font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.tags i.warn{background:#fff1d6;border-color:#e8c27a}
+.skill-head{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.skill-jobs{display:grid;gap:12px}
+.skill-job{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
+.skill-job video{width:150px;max-height:270px;border-radius:10px;background:#000}
+.skill-job:not(:has(video)){grid-template-columns:1fr}
+.skill-job progress{width:160px;vertical-align:middle}
+.skill-job .err{color:var(--red)}
+.state-done .pill{background:#dff5e6;border-color:#9fd3b0}
+.state-error .pill{background:#fde2e2;border-color:#e9a3a3}
+.suggest-list{margin-top:10px}
+@media (max-width:600px){.skill-job{grid-template-columns:1fr}.skill-job video{width:100%}}

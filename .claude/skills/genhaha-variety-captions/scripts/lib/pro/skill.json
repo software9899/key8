@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-variety-captions",
+  "var": "VC",
+  "driver": "variety-captions",
+  "prefix": "VC",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (self-drawing SVG ink strokes on paper)"
+}

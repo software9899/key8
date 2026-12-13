@@ -1,0 +1,22 @@
+{
+  "id": "kids-16",
+  "type": "kids",
+  "group_index": 0,
+  "title": "นกกล้าถาม",
+  "duration_s": 12.087302,
+  "video": "/production/kids-16/video.mp4",
+  "poster": "/production/kids-16/poster.jpg",
+  "captions": "/production/kids-16/captions.srt",
+  "script": "/production/kids-16/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "17f88f7ba91668c72c0c8f974a42c21eeeda004e636ffe19875144ad52079efe",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

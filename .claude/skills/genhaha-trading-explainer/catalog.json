@@ -1,0 +1,13 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db -> skills). All text Thai + English. mode: local (runs on the user's computer). access: free. style: trading-explainer. sort: list order. DRAFT: the skill row stays inactive until the owner switches it on in the admin.",
+  "name": "กราฟเทรดสอนมือใหม่ สอนอ่านกราฟด้วยข้อมูลจำลอง (Trading chart explainer)",
+  "name_en": "Trading chart explainer — teach chart reading with simulated data (free)",
+  "summary": "ทำคลิปสอนพื้นฐานการอ่านกราฟแนวตั้ง 9:16 สำหรับครูและผู้สอน หน้าจอเทรดเสมือนวาดด้วยโค้ด 6 ตลาด (หุ้น คริปโต ฟอเร็กซ์ ฟิวเจอร์ส ดัชนี ทองคำ) กราฟแท่งเทียน Heikin-Ashi เส้น พื้นที่ OHLC อินดิเคเตอร์ EMA VWAP ปริมาณ เส้นแนวรับต้าน ฟีโบนักชี การ์ดสอน 10 แบบ (คำศัพท์ ตัวอย่าง เปรียบเทียบ ควิซ สรุป ฯลฯ) ใส่รูปของผู้สอนได้ มาสคอตเปิดได้ถ้าต้องการ 3 ธีม ราคาในคลิปเป็นข้อมูลจำลอง หรือใช้ไฟล์ราคาของคุณเองพร้อมระบุที่มา ทุกคลิปมีบรรทัด ข้อมูลจำลอง · เพื่อการศึกษา · ไม่ใช่คำแนะนำการลงทุน ไม่ทำสัญญาณซื้อขายหรือคาดการณ์ราคา เสียงพากย์ไทยฟรี (edge-tts) ฟรีบนเครื่องคุณ ไม่ต้องมี API key",
+  "summary_en": "Make vertical 9:16 lessons on reading trading charts, for teachers: a simulated trading screen drawn by code for 6 markets (stocks, crypto, forex, futures, indices, gold), candles, Heikin-Ashi, line, area and OHLC, EMA, VWAP, volume, support and resistance, Fibonacci, 10 lesson cards (term, worked example, compare, quiz, recap and more), your own pictures, an optional mascot, 3 themes. Prices are simulated, or your own file with its source. Every clip carries the line: simulated data, education only, not investment advice. No buy/sell signals or price predictions. Free edge-tts voice. Free on your computer, no API key",
+  "kind": "skill",
+  "style": "trading-explainer",
+  "access": "free",
+  "mode": "local",
+  "sort": 99,
+  "active": 0
+}

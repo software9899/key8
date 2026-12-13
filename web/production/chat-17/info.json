@@ -1,0 +1,22 @@
+{
+  "id": "chat-17",
+  "type": "chat",
+  "group_index": 0,
+  "title": "เสียงในห้องประชุม · คุยกับเพื่อน",
+  "duration_s": 12.635782,
+  "video": "/production/chat-17/video.mp4",
+  "poster": "/production/chat-17/poster.jpg",
+  "captions": "/production/chat-17/captions.srt",
+  "script": "/production/chat-17/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "1e1609a9c031fbe94680514db3da4efc24c84370e120f40313bc563505e1dd4d",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

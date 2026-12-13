@@ -1,0 +1,23 @@
+{
+  "name": "{{SLUG}}",
+  "title": "{{TITLE}}",
+  "series": { "name": "Stick Man 2" },
+  "created": "{{DATE}}",
+  "voice": {
+    "provider": "edge",
+    "language": "{{LANG}}",
+    "voice": "{{VOICE}}",
+    "english": "en-US-AriaNeural",
+    "rate": {{RATE}},
+    "edge_rate": "+0%",
+    "edge_pitch": "+0Hz"
+  },
+  "gap_phrase": 0.2,
+  "gap_shot": 0.35,
+  "tail": 2.4,
+  "sfx": { "scene_cut": "whoosh", "scene_cut_gain": 0.3 },
+  "music": { "mood": "playful", "level": 0.09 },
+  "cover": { "at": 3.2, "eyebrow": "Stick Man 2", "title": "{{TITLE_COVER}}", "seconds": 0.1 },
+  "sources": [],
+  "ai_disclosure": "เสียงพากย์สร้างด้วย AI"
+}

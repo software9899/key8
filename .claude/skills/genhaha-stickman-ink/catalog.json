@@ -1,0 +1,12 @@
+{
+  "_comment": "Catalog row for scripts/publish-skill.mjs (D1 vids-mcp-db → skills). Not shipped in the zip (pack-skills still includes it; harmless). All text Thai + English. mode: local | connector. access: free | paid | sub.",
+  "name": "สติ๊กแมนเส้นดำหนา",
+  "name_en": "Stickman ink (thick-line gag story)",
+  "summary": "ทำคลิปเรื่องสั้นตลกแนวตั้ง ตัวไม้ขีดเส้นดำหนาบนพื้นเทา มีตัวประกอบน่ารักอย่างก้อนดำตาโตและถังขยะ มุกตรงกับคำพูด ในเครื่องคุณ ฟรี",
+  "summary_en": "Make a vertical short gag story with a thick black-line stickman on a grey vignette and cute props (a big-eyed black blob, a trash can), gags timed to the spoken words, free, on your computer",
+  "kind": "skill",
+  "style": "stickman-ink",
+  "access": "free",
+  "mode": "local",
+  "sort": 61
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- Stick2D "ink" skeleton: a thick-line stickman gag with one narrator. One <section data-shot> per shot in captions.js (`voice` rewrites data-start / data-duration).
+     Gags land on spoken words with atW(key, "word"); S.blob / S.can are the ink extras; S.cam / S.icon / S.shake / S.flash / S.title the camera and gag helpers.
+     Full API: README.md of the skill template (stick2d-kit.js header). Keep every frame a pure function of time (no Math.random / Date.now). -->
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="motion.js"></script>
+    <script src="stick2d-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <link rel="stylesheet" href="stick.css" />
+  </head>
+  <body class="theme-stick ink">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="11" data-track-index="0"></div>
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="5.6" data-track-index="1"></section>
+      <section id="sc-end" class="clip" data-shot="end" data-start="5" data-duration="6" data-track-index="2"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="11" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="11" data-track-index="5"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const S = Stick2D(tl, M, { theme: "ink" });
+      const { at, end, atW, TOTAL } = M, { T, O, add } = S, FLOOR = 1230, L = T.line;
+      // camera that keeps the feet on screen y 1300 at any zoom, so the subtitle (from y 1335) always sits UNDER the feet: cam(t, focusX, zoom ≤ 1.4, dur, ease)
+      const cam = (t, fx, z = 1, d = 0.6, ease) => S.cam(t, fx, FLOOR - (1300 - 960) / z, z, d, ease);
+
+      const man = S.char({ x: 380, y: FLOOR, s: 1.0, face: "neutral" });
+      const blob = S.blob({ x: 760, y: FLOOR - 60, s: 1.1 });          // a cute side character (black round blob with big eyes)
+      man.sway(0, TOTAL, 1.2, 1.4);
+
+      // ---------- shot 1 · hook ----------
+      S.title("หัวข้อ<em>คำเน้น</em>", 0.15, 3.0);
+      cam(0, 540, 1.0, 0.01);
+      man.face(at("h2"), "surprised"); S.icon("bang", 420, 600, atW("h2", "เกิดขึ้น"), 1.0, 1.1);
+      cam(atW("h2", "เกิดขึ้น") - 0.1, 620, 1.2, 0.5);
+      blob.wiggle(atW("h2", "เกิดขึ้น"), 4, 14); blob.look(atW("h2", "เกิดขึ้น") + 0.3, -12, 0);
+
+      // ---------- shot 2 · end ----------
+      cam(at("e1") - 0.15, 560, 1.0, 0.6);
+      man.face(at("e1") + 0.2, "happy"); man.pose("pointUp", at("e1") + 0.2, 0.3);
+      S.icon("heart", 700, 1000, at("e1") + 0.5, 1.3, 1.0);
+
+      window.SUB_GLUE = [];   // Thai words the subtitle must never break across rows
+      M.subtitles();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:381a7fa71147 -->

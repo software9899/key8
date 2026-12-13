@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Twist-story blank 2-shot skeleton. Rewrite captions.js and SCENE. One <section data-shot> per shot id in captions.js (`twist-story voice` retimes them). The picture is SCENE (pure data: set / mood / lights / actors / props / events, keyed by shot id).
+     Never edit engine/*. Vertical 9:16 only (references/twist-story-craft.md). -->
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="engine/motion.js"></script>
+    <script src="engine/ts-rig.js"></script>
+    <script src="engine/packs/thai-house-night.js"></script>
+    <script src="engine/ts-validate.js"></script>
+    <script src="engine/ts-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <style>
+      body { --sub-top: {{SUBTOP}}px; }
+    </style>
+  </head>
+  <body class="theme-twist">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="10" data-track-index="0"></div>
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="5" data-track-index="1"></section>
+      <section id="sc-next" class="clip" data-shot="next" data-start="5" data-duration="5" data-track-index="2"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="10" data-track-index="20" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="10" data-track-index="21"></div>
+      <div id="chrome" class="clip" data-start="0" data-duration="10" data-track-index="22"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const SCENE = { pack: "thai-house-night",
+      cast: {"girl": {"rig": "girl"}},
+      shots: {
+      hook: {
+        set: "gate",
+        mood: "night-cold",
+        cam: {"x": 720, "y": 900, "z": 1.3},
+        drift: {"z": 0.08},
+        lights: [
+          {"id": "win", "type": "glow", "x": 464, "y": 638, "r": 270, "color": "#ffd27a", "a": 0.55}
+        ],
+        events: [
+          {"at": 0.3, "do": "chip", "text": "02:13", "icon": "moon"}
+        ]
+      },
+      next: {
+        set: "bedroom",
+        mood: "night-cold",
+        cam: {"x": 920, "y": 1010, "z": 1.4},
+        drift: {"z": 0.05},
+        lights: [
+          {"id": "glow", "type": "glow", "x": 960, "y": 960, "r": 330, "color": "#9fd0ff", "a": 0.42}
+        ],
+        actors: [
+          {"id": "girl", "cast": "girl", "x": 930, "y": 1236, "s": 1.0, "pose": "phone", "face": "worry", "says": ["n1"], "z": 900}
+        ],
+        events: [
+          {"at": 0, "do": "hold", "who": "girl", "item": "phone", "hand": "B"}
+        ]
+      },
+    } };
+      // ---- engine (do not edit): validate the data, build the shots, draw the subtitles ----
+      (function () {
+        const root = document.querySelector("#root"), total = +root.dataset.duration;
+        const V = (window.__TW_VALIDATION = { errors: [], warnings: [] });
+        const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const showProblems = (list) => {
+          V.errors.push(...list);
+          const d = document.createElement("div"); d.id = "tserr";
+          d.innerHTML = "<b>SCENE data error (" + list.length + ")</b>" + list.slice(0, 4).map((p) => "<p>" + esc(p.length > 520 ? p.slice(0, 520) + " …" : p) + "</p>").join("");
+          document.querySelector("#chrome").appendChild(d);
+          tl.to({}, { duration: total }, 0);
+          console.error("twist-story: " + list.join("\n"));
+        };
+        try {
+          const caps = window.CAPTIONS || [], shotIds = [...document.querySelectorAll("section[data-shot]")].map((s) => s.dataset.shot);
+          const problems = TSV.validate(SCENE, { keys: caps.map((c) => c.key), texts: Object.fromEntries(caps.map((c) => [c.key, c.text])), shotIds });
+          if (problems.length) throw Object.assign(new Error("invalid SCENE"), { problems });
+          window.TS_SCENE = TSV.expand(SCENE, shotIds);
+          TS.build(tl, M, window.TS_SCENE);
+        } catch (e) { showProblems(e.problems || ["engine error: " + (e && e.message ? e.message : e)]); }
+        try { TS.subtitles(tl); } catch (e) { console.error(e); }
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+        window.__TW_READY = true;
+      })();
+    </script>
+  </body>
+</html>
+<!-- genhaha:2af91b8c41e8 -->

@@ -1,0 +1,22 @@
+services:
+  kang:
+    build: .
+    image: kang-video:local
+    ports: ["127.0.0.1:8787:8787"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      COST_USD_THB: ${COST_USD_THB:-35}
+      ADMIN_KEY: ${ADMIN_KEY:-dev-key}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8787}
+      # Mac helper (mac/helper.js, started by `npm run up`): Thai voice Kanya + the Mac's claude login
+      HOST_HELPER_URL: ${HOST_HELPER_URL:-http://host.docker.internal:8788}
+      # office network (Zscaler): trust its root cert for outgoing HTTPS at runtime on this Mac only
+      NODE_EXTRA_CA_CERTS: /certs/zscaler-root.crt
+      # local demo of an orgpert-style Claude sign-in (mock, localhost only)
+      MOCK_CLAUDE_LOGIN: ${MOCK_CLAUDE_LOGIN:-1}
+      CLAUDE_OWNER_EMAIL: ${CLAUDE_OWNER_EMAIL:-}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["./data:/app/data", "./certs:/certs:ro"]
+    restart: unless-stopped

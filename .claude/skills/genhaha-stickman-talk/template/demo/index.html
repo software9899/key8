@@ -1,0 +1,153 @@
+<!doctype html>
+<!-- Demo "น้ำผึ้งไม่มีวันเสีย" — Stick2D theme "talk": two flat-colour big-head characters talk; mouths flap on the real per-character voice timing.
+     data-start / data-duration are rewritten by `voice` (one <section data-shot="id"> per shot in captions.js). -->
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="motion.js"></script>
+    <script src="stick2d-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <link rel="stylesheet" href="stick.css" />
+  </head>
+  <body class="theme-stick talk">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.66" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="29.66" data-track-index="0"></div>
+      <section id="sc-ask" class="clip" data-shot="ask" data-start="0" data-duration="4.62" data-track-index="1"></section>
+      <section id="sc-never" class="clip" data-shot="never" data-start="4.02" data-duration="4.93" data-track-index="2"></section>
+      <section id="sc-tomb" class="clip" data-shot="tomb" data-start="8.35" data-duration="8.27" data-track-index="3"></section>
+      <section id="sc-why" class="clip" data-shot="why" data-start="16.02" data-duration="4.77" data-track-index="4"></section>
+      <section id="sc-baby" class="clip" data-shot="baby" data-start="20.19" data-duration="4.52" data-track-index="6"></section>
+      <section id="sc-end" class="clip" data-shot="end" data-start="24.11" data-duration="5.55" data-track-index="7"></section>
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="29.66" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="29.66" data-track-index="5"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const S = Stick2D(tl, M, { theme: "talk" });
+      const { at, end, atW, TOTAL } = M, { T, O, add, stroke } = S, FLOOR = 1210, L = T.line;
+      const cutAt = (k) => at(k) - 0.12;
+      // camera that keeps the feet on screen y 1210 at any zoom, so the subtitle (from y 1245) always sits UNDER the feet: cam(t, focusX, zoom ≤ 1.4, dur, ease)
+      const cam = (t, fx, z = 1, d = 0.6, ease) => S.cam(t, fx, FLOOR - (1210 - 960) / z, z, d, ease);
+
+      // ---------- layers (behind the characters) ----------
+      const tomb = S.layer("tomb"), micro = S.layer("micro");
+      // tomb: sandstone wall, bricks, glyphs, torches, floor, pedestal + ancient jar
+      add(tomb, `<defs><linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b25a"/><stop offset="1" stop-color="#a8702a"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#fff2a8" stop-opacity="0.95"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs><rect x="-400" y="-400" width="1900" height="2700" fill="url(#sand)"/>`);
+      { let b = ""; for (let r = 0; r < 12; r++) for (let c = -1; c < 8; c++) { const x = c * 170 + (r % 2 ? 85 : 0) - 40, y = 250 + r * 82; b += `<rect x="${x}" y="${y}" width="170" height="82" fill="none" stroke="#8a5a22" stroke-width="3.5" opacity="0.55"/>`; }
+        add(tomb, b);
+        add(tomb, `<g fill="none" stroke="#7a4b17" stroke-width="7" stroke-linecap="round" opacity="0.7"><path d="M150 520 q40 -34 80 0 q-40 34 -80 0 M190 520 m-8 0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 M150 540 q-10 40 -30 52"/><path d="M880 480 m-22 0 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0 M880 504 L880 590 M850 540 L910 540"/><path d="M520 400 l40 0 l0 40 l-40 0 z M520 470 l40 0 M530 500 q20 -30 40 0"/><path d="M120 760 q50 -50 100 0 M250 760 l60 0 M860 720 q40 -40 80 0 M870 760 l60 0"/></g>`); }
+      add(tomb, `<rect x="-400" y="${FLOOR}" width="1900" height="900" fill="#6d4418"/><path d="M-400 ${FLOOR} H1500" stroke="${L}" stroke-width="6"/>`);
+      const flame = (x) => { const f = add(tomb, `<g><rect x="${x - 10}" y="640" width="20" height="70" fill="#5a3a14" stroke="${L}" stroke-width="5"/><path d="M${x} 560 Q${x - 34} 620 ${x} 650 Q${x + 34} 620 ${x} 560Z" fill="#ff9a1f" stroke="${L}" stroke-width="5"/><path d="M${x} 592 Q${x - 14} 626 ${x} 644 Q${x + 14} 626 ${x} 592Z" fill="#ffe27a"/></g>`); tl.fromTo(f, { scaleY: 0.9 }, { scaleY: 1.12, duration: 0.17, yoyo: true, repeat: 80, ease: "sine.inOut", ...O(x, 650) }, 0); };
+      flame(60); flame(1020);
+      add(tomb, `<rect x="480" y="${FLOOR - 130}" width="120" height="130" fill="#c9a36a" stroke="${L}" stroke-width="6"/><path d="M480 ${FLOOR - 130} H600" stroke="${L}" stroke-width="6"/>`);
+      const glow = add(tomb, `<circle cx="540" cy="${FLOOR - 250}" r="190" fill="url(#glow)"/>`); tl.fromTo(glow, { opacity: 0.5, scaleX: 0.9, scaleY: 0.9 }, { opacity: 1, scaleX: 1.08, scaleY: 1.08, duration: 0.8, yoyo: true, repeat: 20, ease: "sine.inOut", ...O(540, FLOOR - 250) }, 0);
+      add(tomb, `<g transform="translate(540 ${FLOOR - 128}) scale(1.05)"><path d="M-46 -8 Q-62 -70 -30 -112 L-22 -134 L22 -134 L30 -112 Q62 -70 46 -8 Q40 6 0 6 Q-40 6 -46 -8Z" fill="#b8733a" stroke="${L}" stroke-width="6" stroke-linejoin="round"/><path d="M-26 -134 Q0 -150 26 -134" fill="#f2b21a" stroke="${L}" stroke-width="6"/><path d="M-40 -70 H40 M-44 -40 H44" stroke="${L}" stroke-width="5" opacity="0.7"/><path d="M-60 -90 q-26 6 -14 40 M60 -90 q26 6 14 40" fill="none" stroke="${L}" stroke-width="7" stroke-linecap="round"/></g>`);
+      [[470, 960], [610, 940], [520, 880], [590, 1000]].forEach(([x, y], i) => { const st = add(tomb, `<path d="M0 -20 L6 -6 L20 0 L6 6 L0 20 L-6 6 L-20 0 L-6 -6Z" fill="#fff6c8" stroke="${L}" stroke-width="3"/>`); gsap.set(st, { x, y }); tl.fromTo(st, { scaleX: 0.3, scaleY: 0.3, opacity: 0.4 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: 0.5 + i * 0.1, yoyo: true, repeat: 20, ease: "sine.inOut", ...O(x, y) }, 0.1 * i); });
+
+      // micro: big honey jar + germs that cannot live in it
+      const jarSVG = (lid) => `<path d="M-44 -6 Q-48 -62 -34 -78 L34 -78 Q48 -62 44 -6 Q44 10 26 10 L-26 10 Q-44 10 -44 -6Z" fill="#f4b81d" stroke="${L}" stroke-width="6" stroke-linejoin="round"/><path d="M-30 -66 Q-36 -30 -30 -2" fill="none" stroke="#fff3b0" stroke-width="8" stroke-linecap="round" opacity="0.75"/><path d="M0 -50 l14 8 v16 l-14 8 l-14 -8 v-16z" fill="#ffd96a" stroke="${L}" stroke-width="4"/><rect x="-36" y="-104" width="72" height="28" rx="7" fill="${lid}" stroke="${L}" stroke-width="6"/>`;
+      add(micro, `<rect x="-400" y="-400" width="1900" height="2700" fill="#fff4cf"/><circle cx="540" cy="860" r="520" fill="#ffe6a1"/><circle cx="540" cy="860" r="360" fill="#ffd96a" opacity="0.55"/>`);
+      const bigJar = add(micro, `<g transform="translate(540 960) scale(3.4)">${jarSVG("#c0392b")}</g>`);
+      const germ = (x, y, k) => { const g = add(micro, `<g><ellipse cx="0" cy="0" rx="34" ry="30" fill="#7ac943" stroke="${L}" stroke-width="5"/><g class="ee"><circle cx="-12" cy="-4" r="7" fill="#fff" stroke="${L}" stroke-width="3"/><circle cx="12" cy="-4" r="7" fill="#fff" stroke="${L}" stroke-width="3"/><circle cx="-11" cy="-3" r="3" fill="${L}"/><circle cx="13" cy="-3" r="3" fill="${L}"/><path d="M-20 -16 L-6 -10 M20 -16 L6 -10" stroke="${L}" stroke-width="4" stroke-linecap="round"/></g><g class="xx"><path d="M-17 -10 l10 10 M-7 -10 l-10 10 M7 -10 l10 10 M17 -10 l-10 10" stroke="${L}" stroke-width="4" stroke-linecap="round"/><path d="M-10 14 q10 -8 20 0" fill="none" stroke="${L}" stroke-width="4" stroke-linecap="round"/></g><path d="M-30 14 l-12 12 M30 14 l12 12" stroke="${L}" stroke-width="5" stroke-linecap="round"/></g>`);
+        gsap.set(g.querySelector(".xx"), { opacity: 0 }); gsap.set(g, { x, y, opacity: 0 }); return g; };
+      const germs = [germ(60, 700, 0), germ(1020, 760, 1), germ(80, 1220, 2), germ(1000, 1240, 3)];
+      const dryDrop = add(micro, `<g transform="translate(540 420)"><path d="M0 -50 Q-38 6 0 40 Q38 6 0 -50Z" fill="#8fd3ff" stroke="${L}" stroke-width="6"/><circle cx="0" cy="-4" r="66" fill="none" stroke="#e5352b" stroke-width="12"/><path d="M-46 -50 L46 42" stroke="#e5352b" stroke-width="12" stroke-linecap="round"/></g>`); gsap.set(dryDrop, { opacity: 0 });
+
+      // ---------- characters ----------
+      // character variables are named like the speaker ids (who: "kid" / "prof" in captions.js, video.json → speakers)
+      const kid = S.char({ x: 310, y: FLOOR, s: 0.95, skin: "#e0a066", shirt: "#f6f6f6", face: "worried" });
+      { const { hy, R } = kid.G;                                   // a bob haircut + bow, drawn into the head group so it turns with the head
+        add(kid.parts.head, `<path d="M${-R * 1.02} ${hy + 6} A${R * 1.02} ${R * 1.02} 0 0 1 ${R * 1.02} ${hy + 6} Q${R * 0.55} ${hy - R * 0.78} 0 ${hy - R * 0.58} Q${-R * 0.55} ${hy - R * 0.78} ${-R * 1.02} ${hy + 6}Z" fill="#3a2418" ${stroke()}/><path d="M${R * 0.42} ${hy - R * 0.98} l-38 -26 v58 z M${R * 0.42} ${hy - R * 0.98} l38 -26 v58 z" fill="#e5464f" ${stroke()}/>`); }
+      const prof = S.char({ x: 780, y: FLOOR, s: 0.95, skin: "#f09a52", shirt: "#4a4a4a", hair: "einstein", glasses: true, mustache: true, brows: "bushy", flip: true, face: "neutral" });
+      kid.sway(0, TOTAL, 1.4, 1.3); prof.sway(0.4, TOTAL, -1.2, 1.7);
+      const jar = kid.hold("R", `<g transform="translate(-6 -16) scale(0.78)">${jarSVG("#c0392b")}</g>`);
+      kid.pose("hold", 0.05, 0.01);
+
+      // ---------- shot 1 · ask ----------
+      S.title("น้ำผึ้ง<em>ไม่มีวันเสีย</em>?!", 0.15, Math.min(3.3, at("n1") - 0.35));   // gone before the camera zooms in
+      kid.say("a1", { gestures: ["hold", "talk2", "hold"], end: "hold" }); kid.face(0.1, "worried"); kid.face(atW("a1", "ยังกิน"), "sad");
+      S.icon("sweat", 420, 560, at("a1") + 1.2, 1.2, 1.1);
+      prof.face(at("a1") + 2.2, "think"); prof.pose({ L: [10, 8], R: [30, 120] }, at("a1") + 2.2, 0.4);
+      cam(0, 540, 1.0, 0.01); cam(1.2, 420, 1.14, Math.max(0.4, at("n1") - 0.25 - 1.2), "sine.inOut");   // ends before the next camera move starts
+
+      // ---------- shot 2 · never ----------
+      kid.pose("hold", end("a1") + 0.05, 0.3);
+      cam(at("n1") - 0.15, 700, 1.28, 0.55);
+      prof.face(at("n1") - 0.1, "smug"); prof.say("n1", { gestures: ["talk1", "talk2"], end: "idle" });
+      prof.pose("pointUp", atW("n1", "ไม่มีวัน"), 0.25); prof.face(atW("n1", "ไม่มีวัน"), "grin");
+      S.icon("bang", 830, 520, atW("n1", "ไม่มีวัน"), 1.0, 1.1); S.shake(atW("n1", "ไม่มีวัน"), 9, 5);
+      cam(at("n2") - 0.1, 360, 1.28, 0.5);
+      kid.face(at("n2") - 0.05, "surprised"); kid.say("n2", { gestures: ["shrug"], end: "hold" }); S.icon("quest", 220, 520, at("n2") + 0.1, 1.2, 1.1);
+      prof.face(end("n1") + 0.15, "happy");
+
+      // ---------- shot 3 · tomb ----------
+      S.cut(cutAt("t1"), null, tomb); cam(cutAt("t1"), 540, 1.0, 0.01);
+      kid.pose("idle", Math.max(cutAt("t1"), end("n2") + 0.22), 0.2);   // after the end pose of say("n2") has finished prof.face(cutAt("t1"), "happy");
+      prof.say("t1", { gestures: ["talk3", "talk1"], end: "idle" });
+      prof.pose("point", atW("t1", "ในสุสาน"), 0.3); prof.face(atW("t1", "ในสุสาน"), "think");
+      kid.face(at("t1") + 0.3, "surprised");
+      prof.say("t1b", { gestures: ["talk1", "talk3"], end: "idle" });
+      cam(atW("t1b", "สามพัน"), 560, 1.35, Math.min(1.2, at("t2") - 0.15 - atW("t1b", "สามพัน")), "sine.inOut");
+      S.icon("bang", 540, 740, atW("t1b", "สามพัน"), 0.9, 1.2);
+      kid.face(at("t2") - 0.05, "shock"); kid.say("t2", { gestures: ["up", "shrug"], end: "hold" });
+      kid.hop(at("t2") + 0.02, 46); S.shake(at("t2") + 0.02, 12, 6); cam(at("t2") - 0.1, 400, 1.25, 0.45);
+      prof.pose("idle", at("t2"), 0.3); prof.face(at("t2") + 0.2, "smug");
+
+      // ---------- shot 4 · why (cutaway: germs vs honey) ----------
+      kid.face(cutAt("w1") + 0.15, "think"); kid.pose("hold", cutAt("w1"), 0.3);
+      cam(cutAt("w1"), 540, 1.0, 0.01);
+      S.cut(cutAt("w1"), tomb, null);
+      kid.say("w1", { gestures: ["talk2"], end: "hold" });
+      prof.say("w2", { gest: false });                      // voice-over during the cutaway (characters hidden): keeps the mouth timing consistent
+      const wStart = at("w2") - 0.15;
+      S.cut(wStart, null, micro); kid.hide(wStart); prof.hide(wStart); tl.set(jar, { opacity: 0 }, wStart);
+      tl.fromTo(bigJar, { scaleX: 0.7, scaleY: 0.7, opacity: 0 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: 0.4, ease: "back.out(2)", ...O(540, 960) }, wStart);
+      S.pop(dryDrop, atW("w2", "น้ำน้อย"), 540, 420);
+      [[0, "เพราะมีน้ำ", 300, 1050], [1, "น้อยมาก", 780, 1050], [2, "เชื้อโรค", 330, 1180], [3, "เลย", 760, 1180]].forEach(([i, tok, tx, ty]) => {
+        const g = germs[i], t0 = Math.max(wStart + 0.15 + i * 0.2, atW("w2", tok) - 0.2), gx = gsap.getProperty(g, "x"), gy = gsap.getProperty(g, "y");
+        tl.set(g, { opacity: 1 }, t0);
+        tl.fromTo(g, { x: gx, y: gy }, { x: tx, y: ty, duration: 0.55, ease: "power1.out" }, t0);
+        tl.to(g, { x: `+=${tx < 540 ? 30 : -30}`, y: `-=18`, duration: 0.12, yoyo: true, repeat: 1 }, t0 + 0.6);
+        tl.set(g.querySelector(".ee"), { opacity: 0 }, t0 + 0.9); tl.set(g.querySelector(".xx"), { opacity: 1 }, t0 + 0.9);
+        tl.to(g, { rotation: tx < 540 ? -80 : 80, y: ty + 90, opacity: 0, duration: 0.55, ease: "power2.in", ...O(tx, ty) }, t0 + 0.9);
+      });
+      S.shake(atW("w2", "อยู่ไม่ได้"), 10, 5);
+
+      // ---------- shot 5 · baby ----------
+      const bStart = cutAt("b1");
+      S.cut(bStart, micro, null); kid.show(bStart); prof.show(bStart); tl.set(jar, { opacity: 1 }, bStart);
+      cam(bStart, 540, 1.05, 0.01);
+      prof.pose("idle", bStart, 0.1); prof.face(bStart, "worried"); prof.say("b1", { gestures: ["talk1", "talk3"], end: "idle" });
+      const ban = add(S.world, `<g><circle cx="0" cy="0" r="86" fill="#fff" stroke="${L}" stroke-width="7"/><circle cx="0" cy="-4" r="38" fill="#f6d5b0" stroke="${L}" stroke-width="5"/><circle cx="-12" cy="-8" r="4" fill="${L}"/><circle cx="12" cy="-8" r="4" fill="${L}"/><circle cx="0" cy="10" r="9" fill="#ff5d8f" stroke="${L}" stroke-width="3"/><path d="M-10 -40 q10 -14 20 0" fill="none" stroke="${L}" stroke-width="4"/><circle cx="0" cy="0" r="86" fill="none" stroke="#e5352b" stroke-width="14"/><path d="M-60 -60 L60 60" stroke="#e5352b" stroke-width="14" stroke-linecap="round"/></g>`); gsap.set(ban, { x: 520, y: 470, opacity: 0 });
+      S.pop(ban, atW("b1", "ห้ามกิน"), 0, 0, 0.3); tl.fromTo(ban, { rotation: 0 }, { rotation: 0, duration: 0.01 }, 0); tl.set(ban, { opacity: 0 }, end("b1") + 0.1);
+      prof.pose("pointUp", atW("b1", "ห้ามกิน"), 0.25); S.shake(atW("b1", "ห้ามกิน"), 8, 4);
+      cam(at("b2") - 0.15, 330, 1.32, 0.5);
+      kid.face(at("b2") - 0.1, "neutral"); kid.say("b2", { gestures: ["idle"], end: "idle" }); kid.pose("idle", at("b2"), 0.3);
+      prof.face(at("b2") + 0.2, "smug"); prof.pose("facepalm", at("b2") + 0.9, 0.3); prof.face(at("b2") + 0.9, "worried");
+
+      // ---------- shot 6 · end ----------
+      cam(end("b2") + 0.1, 540, 1.0, 0.6, "power2.inOut");
+      prof.pose("idle", at("e1") - 0.1, 0.3); prof.face(at("e1") - 0.1, "happy"); prof.say("e1", { gestures: ["talk1"], end: "idle" });
+      kid.face(at("e1") + 0.3, "surprised");
+      kid.face(at("e2") - 0.05, "grin"); kid.say("e2", { gestures: ["up"], end: "up" }); kid.lean(at("e2"), -8, 0.3);
+      kid.hop(at("e2") + 0.3, 40); kid.hop(at("e2") + 1.0, 40);
+      S.icon("heart", 330, 520, at("e2") + 0.2, 1.4, 1.2); S.icon("heart", 450, 470, at("e2") + 0.6, 1.4, 0.9); S.icon("heart", 230, 470, at("e2") + 1.0, 1.4, 0.8);
+      prof.face(at("e2") + 0.4, "grin"); prof.pose("up", at("e2") + 0.5, 0.3);
+      S.flash(at("e2") + 0.05, 0.5);
+      cam(at("e2") + 0.2, 540, 1.12, 2.4, "sine.inOut");
+
+      window.SUB_GLUE = ["น้ำผึ้ง", "นักโบราณคดี", "สามพันปี", "สามปี"];   // words the subtitle must never break across rows
+      M.subtitles();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:a4065275ab64 -->

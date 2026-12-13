@@ -1,0 +1,8 @@
+{
+  "id": "genhaha-sticker-explainer",
+  "var": "XS",
+  "driver": "sticker-explainer",
+  "prefix": "XS",
+  "images": false,
+  "imageWhy": "the picture is drawn from code (self-drawing SVG ink strokes on paper)"
+}

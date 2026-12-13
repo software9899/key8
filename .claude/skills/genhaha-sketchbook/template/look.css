@@ -1,0 +1,11 @@
+/* look.css — fonts + page base for the sketchbook (copied into each project). Mali (SIL OFL, handwritten Thai + Latin) is loaded from assets/fonts.
+   The size follows the aspect: body.wide = 1920x1080 (16:9), body.tall = 1080x1920 (9:16). No emoji, no glass blur. */
+@font-face { font-family: "Mali"; font-weight: 500; src: url("assets/fonts/Mali-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Mali"; font-weight: 600; src: url("assets/fonts/Mali-SemiBold.ttf") format("truetype"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow: hidden; background: #2a1d12; color: #2e1d0e; font-family: "Mali", system-ui, sans-serif; }
+body.wide { width: 1920px; height: 1080px; }
+body.tall { width: 1080px; height: 1920px; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #2a1d12; }
+.clip { position: absolute; inset: 0; }
+/* genhaha:0569d641f1cf */

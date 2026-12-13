@@ -1,0 +1,16 @@
+{
+  "id": "music-0",
+  "type": "music",
+  "group_index": 0,
+  "title": "Sunday Glow",
+  "duration_s": 19.273193,
+  "video": "/showcase/music-0/video.mp4",
+  "poster": "/showcase/music-0/poster.jpg",
+  "captions": "/showcase/music-0/captions.srt",
+  "script": "/showcase/music-0/script.txt",
+  "playable": true,
+  "published": false,
+  "example": true,
+  "production": "original procedural music",
+  "has_vocals": false
+}

@@ -1,0 +1,22 @@
+{
+  "id": "stickman-23",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "รูปที่ถ่ายไม่ทัน",
+  "duration_s": 11.102041,
+  "video": "/production/stickman-23/video.mp4",
+  "poster": "/production/stickman-23/poster.jpg",
+  "captions": "/production/stickman-23/captions.srt",
+  "script": "/production/stickman-23/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "ac0732a30a49113f8b391ae5129b7f551301d0d3e5a552a4123a55d19d5c0238",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

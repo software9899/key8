@@ -1,0 +1,22 @@
+{
+  "id": "stickman-30",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "งานเล็กก่อนนอน",
+  "duration_s": 12.606526,
+  "video": "/production/stickman-30/video.mp4",
+  "poster": "/production/stickman-30/poster.jpg",
+  "captions": "/production/stickman-30/captions.srt",
+  "script": "/production/stickman-30/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "1e4d073c3e1d79ff8b2b23e75d556ecbca67d74200c2770839740266e02e1ad4",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

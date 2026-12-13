@@ -1,0 +1,22 @@
+{
+  "id": "stickman-01",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "โต๊ะที่หากุญแจไม่เจอ",
+  "duration_s": 15.305745,
+  "video": "/production/stickman-01/video.mp4",
+  "poster": "/production/stickman-01/poster.jpg",
+  "captions": "/production/stickman-01/captions.srt",
+  "script": "/production/stickman-01/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "965c3a8e1410fa3f9ccf80354fcc942410ce3d6433215f5c74839d0b31cbc209",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

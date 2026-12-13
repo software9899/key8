@@ -1,0 +1,16 @@
+/* dio.css — diorama-3d theme (ours). Kanit ExtraBold ships in fonts/ (OFL, fonts/OFL-Kanit.txt). */
+@font-face { font-family: "Kanit"; font-weight: 800; src: url("fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit"; font-weight: 700; src: url("fonts/Kanit-Bold.ttf") format("truetype"); }
+body.theme-dio { --accent: #ffd23f; --ink: #16130f; background: #141226; margin: 0; }
+#gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; image-rendering: pixelated; }
+/* subtitles grow UPWARD from y 1500, so a 3-line caption never crosses the phone UI line at y 1520 (zombie POC lesson) */
+body.theme-dio .cap { top: auto; bottom: 420px; left: 110px; right: 130px; }
+body.theme-dio .cap .line { font-size: 66px; font-weight: 800; line-height: 1.22; max-width: 840px; color: #fff7e0; -webkit-text-stroke: 15px var(--ink); paint-order: stroke fill;
+  text-shadow: 0 7px 0 rgba(22, 19, 15, 0.6); }
+/* stamp: a small chapter/time label at the top of the safe area */
+#stamp { position: absolute; left: 0; right: 0; top: 272px; text-align: center; z-index: 45; font-family: Kanit, sans-serif; font-weight: 800; font-size: 54px; letter-spacing: 1px;
+  color: #fff7e0; -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill; pointer-events: none; }
+#stamp .t { color: var(--accent); }
+#stamp .bar { display: block; margin: 10px auto 0; width: 240px; height: 10px; background: repeating-linear-gradient(90deg, var(--accent) 0 20px, var(--ink) 20px 30px); }
+#dip { position: absolute; inset: 0; background: var(--ink); opacity: 0; z-index: 40; pointer-events: none; }
+/* genhaha:75737766697d */

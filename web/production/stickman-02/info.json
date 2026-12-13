@@ -1,0 +1,22 @@
+{
+  "id": "stickman-02",
+  "type": "stickman",
+  "group_index": 0,
+  "title": "นาฬิกาปลุกห้ารอบ",
+  "duration_s": 13.364502,
+  "video": "/production/stickman-02/video.mp4",
+  "poster": "/production/stickman-02/poster.jpg",
+  "captions": "/production/stickman-02/captions.srt",
+  "script": "/production/stickman-02/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "1fe5728b09fc02873ef93c48efb31d510a1cfbe1afb030221ac2b70223f2c245",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

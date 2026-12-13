@@ -1,0 +1,22 @@
+{
+  "id": "english-22",
+  "type": "english",
+  "group_index": 0,
+  "title": "เห็นด้วย",
+  "duration_s": 9.942744,
+  "video": "/production/english-22/video.mp4",
+  "poster": "/production/english-22/poster.jpg",
+  "captions": "/production/english-22/captions.srt",
+  "script": "/production/english-22/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "2da28137e362f3d3e4b2a420df8b7c85a7bc4e2e9ab88d6f484bb554e580f1c2",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

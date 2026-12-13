@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="{{LANG}}" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{TITLE}}</title>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="captions.js"></script>
+    <script src="motion.js"></script>
+    <script src="svg-kit.js"></script>
+    <script src="icons.js"></script>
+    <script src="free-kit.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <style>
+      /* ---- brand tokens: change these first (colours from the user's logo / brand guide) ---- */
+      body.theme-free { --bg: #f6f2ea; --fg: #1b1a17; --muted: #7a756b; --accent: {{ACCENT}}; --card: #fffdf8; --line: #ddd5c4;
+        --font: "IBM Plex Sans Thai", "Kanit", system-ui, sans-serif; --font-head: "Kanit", system-ui, sans-serif; --font-latin: "Fraunces", serif;
+        --sub-top: 1290px; --sub-color: #1b1a17; --sub-shadow: rgba(246,242,234,0.92);
+        background: var(--bg); color: var(--fg); font-family: var(--font); }
+      #root { background: var(--bg); }
+      #svg, #cv, #grain { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #grain { opacity: 0; }
+      /* ---- building blocks (all start hidden; the script reveals them) ---- */
+      .lbl { position: absolute; color: var(--fg); font-family: var(--font-head); font-weight: 700; font-size: 56px; line-height: 1.3; opacity: 0; white-space: nowrap; }
+      .lbl.sm { font-size: 42px; font-weight: 500; color: var(--muted); }
+      .acc { color: var(--accent); }
+      .mk { position: absolute; overflow: hidden; }                      /* text-rise mask: the child slides up from below */
+      .rl { position: relative; white-space: nowrap; font-family: var(--font-head); font-weight: 800; color: var(--fg); letter-spacing: -2px; }
+      .rl.acc, .lbl.acc, .acc { color: var(--accent); }
+      .tag { position: absolute; padding: 8px 28px 12px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 36px var(--font-head); opacity: 0; white-space: nowrap; }
+      .box { position: absolute; background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 30px 38px; opacity: 0; }
+      .rule { position: absolute; height: 6px; background: var(--accent); border-radius: 3px; opacity: 0; }
+      .asset { position: absolute; height: auto; object-fit: contain; opacity: 0; }
+      .nb { position: absolute; font: 400 200px/1 var(--font-latin); color: var(--accent); opacity: 0; letter-spacing: -6px; font-variant-numeric: lining-nums; }
+      .wm { font-family: var(--font-latin); font-weight: 500; font-size: 42px; letter-spacing: -0.5px; }
+      #cup { border-radius: 28px; }
+      .msg .mh { font: 600 30px var(--font); color: var(--muted); letter-spacing: 3px; text-transform: uppercase; }
+      .msg .mr { font: 700 54px/1.35 var(--font-head); color: var(--fg); margin-top: 6px; }
+      .msg .ms { font: 500 36px/1.4 var(--font); color: var(--accent); margin-top: 2px; }
+      #tk { position: absolute; left: 80px; top: 1070px; width: 920px; height: 2px; background: var(--line); opacity: 0; }
+      #dot { position: absolute; left: 80px; top: 1051px; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); opacity: 0; }
+    </style>
+  </head>
+  <body class="theme-free">
+    <!-- data-start / data-duration are rewritten by `bp voice` from the real voice. One <section> per shot in captions.js. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="10" data-track-index="0">
+        <svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        <canvas id="cv" width="1080" height="1920"></canvas>
+        <canvas id="grain" width="540" height="960"></canvas>
+      </div>
+
+      <section id="sc-hook" class="clip" data-shot="hook" data-start="0" data-duration="4" data-track-index="1">
+        <img class="asset" id="logo" src="assets/user/logo.svg" style="left:80px;top:290px;width:92px">
+        <div class="lbl wm" id="wm" style="left:196px;top:304px">Lane Coffee</div>
+        <div class="mk" style="left:80px;top:540px;width:920px;height:210px"><div class="rl" id="h1a" style="font-size:150px;line-height:1.4">กาแฟดีๆ</div></div>
+        <div class="mk" style="left:80px;top:735px;width:920px;height:210px"><div class="rl acc" id="h1b" style="font-size:150px;line-height:1.4">ไม่ต้องรอคิว</div></div>
+        <div class="rule" id="hr" style="left:80px;top:1000px;width:240px"></div>
+      </section>
+
+      <section id="sc-order" class="clip" data-shot="order" data-start="3.4" data-duration="4" data-track-index="2">
+        <div class="nb" id="n1" style="left:80px;top:290px">01</div>
+        <div class="mk" style="left:80px;top:540px;width:920px;height:170px"><div class="rl" id="o-a" style="font-size:112px;line-height:1.4">สั่งล่วงหน้า</div></div>
+        <div class="mk" style="left:80px;top:690px;width:920px;height:170px"><div class="rl acc" id="o-b" style="font-size:112px;line-height:1.4">ทางไลน์</div></div>
+        <div class="box msg" id="oc" style="left:80px;top:910px;width:740px">
+          <div class="mh">Lane Coffee</div><div class="mr">ลาเต้เย็น ×1</div><div class="ms">รับ 08:10 · ช่องเลน</div>
+        </div>
+        <div class="tag" id="ot" style="left:80px;top:1160px">พร้อมรับ ไม่ต้องรอ</div>
+      </section>
+
+      <section id="sc-brew" class="clip" data-shot="brew" data-start="6.8" data-duration="4" data-track-index="1">
+        <img class="asset" id="cup" src="assets/user/cup.svg" style="left:80px;top:300px;width:600px">
+        <div class="nb" id="n2" style="left:730px;top:300px">02</div>
+        <div class="tag" id="bt" style="left:730px;top:560px">คั่วสดทุกเช้า</div>
+        <div class="mk" style="left:80px;top:1050px;width:920px;height:150px"><div class="rl" id="b-a" style="font-size:88px;line-height:1.45">ชงให้พอดี<span class="acc">ตอนคุณถึง</span></div></div>
+      </section>
+
+      <section id="sc-proof" class="clip" data-shot="proof" data-start="10.2" data-duration="4" data-track-index="2">
+        <div class="lbl sm" id="pe" style="left:80px;top:300px">เวลาเฉลี่ย ตั้งแต่สั่งจนได้รับ</div>
+        <div class="lbl acc" id="pc" style="left:80px;top:380px;font-family:var(--font-latin);font-weight:400;font-size:480px;line-height:1.1;letter-spacing:-12px">0</div>
+        <div class="lbl" id="pu" style="left:330px;top:760px;font-size:120px;font-weight:800">นาที</div>
+        <div id="tk"></div><div id="dot"></div>
+      </section>
+
+      <section id="sc-offer" class="clip" data-shot="offer" data-start="13.6" data-duration="4" data-track-index="1">
+        <div class="lbl sm" id="fe" style="left:80px;top:300px">วันนี้ · แก้วแรก</div>
+        <div class="mk" style="left:80px;top:400px;width:920px;height:230px"><div class="rl" id="f-a" style="font-size:140px;line-height:1.4">ลด</div></div>
+        <div class="lbl acc" id="fc" style="left:60px;top:560px;font-family:var(--font-latin);font-weight:400;font-size:420px;line-height:1.1;letter-spacing:-12px">0%</div>
+        <div class="lbl sm" id="fs" style="left:80px;top:1040px;font-size:46px">สั่งครั้งแรก ถึงวันอาทิตย์นี้</div>
+      </section>
+
+      <section id="sc-cta" class="clip" data-shot="cta" data-start="17" data-duration="6" data-track-index="2">
+        <img class="asset" id="logo2" src="assets/user/logo.svg" style="left:80px;top:340px;width:230px">
+        <div class="lbl wm" id="c-wm" style="left:80px;top:610px;font-size:76px">Lane Coffee</div>
+        <div class="lbl" id="c-a" style="left:80px;top:760px;font-size:62px;font-weight:600">เพิ่มเพื่อนไลน์ แล้วสั่งได้เลย</div>
+        <div class="lbl acc" id="c-id" style="left:80px;top:850px;font-family:var(--font-latin);font-weight:500;font-size:132px;letter-spacing:-3px">@lanecoffee</div>
+        <div class="rule" id="c-r" style="left:80px;top:1070px;width:240px"></div>
+        <div class="lbl sm" id="c-h" style="left:80px;top:1110px">เปิดทุกวัน 07:00 – 18:00</div>
+      </section>
+
+      <audio id="vo" src="assets/voice/voiceover.wav" data-start="0" data-duration="10" data-track-index="8" data-volume="1"></audio>
+      <div id="captions" class="clip" data-start="0" data-duration="10" data-track-index="5"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const M = Motion(tl);
+      const { $, CAP, TOTAL, at, end, atW, S, D, reveal } = M;
+      const K = SvgKit("#svg", { grain: "#grain" }), W = 1080, H = 1920;
+      const { ease, clamp, lerp } = K;
+      const F = FreeKit(K, document.getElementById("cv")), X = F.X;
+      const SC = Array.from(document.querySelectorAll("section[data-shot]")).map((el) => ({ id: el.dataset.shot, s: parseFloat(el.dataset.start), d: parseFloat(el.dataset.duration) }));
+      const ACCENT = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#d9532b", DOT = "#d3cbb9";
+      const ramp = (t, a, b) => ease(clamp((t - a) / Math.max(0.001, b - a)));
+      // text rise: the line slides up out of its mask. out(): everything of a scene fades as the next one starts.
+      const rise = (sel, t, d = 0.8) => tl.fromTo(sel, { y: "110%" }, { y: "0%", duration: d, ease: "power3.out" }, t);
+      const grow = (sel, w, t, d = 0.6) => tl.fromTo(sel, { width: 0, opacity: 1 }, { width: w, duration: d, ease: "power3.out" }, t);
+      const out = (id, t) => tl.to(`#sc-${id} > *`, { opacity: 0, duration: 0.3, ease: "power1.inOut" }, t);
+
+      // ---------- 1 hook: benefit first, logo small, a queue of dots that disappears ----------
+      reveal("#logo", 0.1, 0.5); reveal("#wm", 0.2, 0.5);
+      rise("#h1a", 0.25); rise("#h1b", 0.45); grow("#hr", 240, at("h2") - 0.1);
+      out("hook", S("order") + 0.05);
+      // ---------- 2 order ----------
+      reveal("#n1", at("o1"), 0.6); rise("#o-a", at("o1") + 0.05); rise("#o-b", at("o1") + 0.25);
+      tl.fromTo("#oc", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, at("o1") + 0.5);
+      reveal("#ot", at("o2"), 0.5);
+      out("order", S("brew") + 0.05);
+      // ---------- 3 brew: the product, slow push ----------
+      tl.fromTo("#cup", { opacity: 0, y: 40, scale: 1.0 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, at("b1") - 0.1);
+      tl.to("#cup", { scale: 1.06, duration: D("brew"), ease: "none" }, S("brew"));
+      reveal("#n2", at("b1"), 0.6); rise("#b-a", at("b1") + 0.1); reveal("#bt", atW("b2", "คั่วสด"), 0.5);
+      out("brew", S("proof") + 0.05);
+      // ---------- 4 proof: one number ----------
+      reveal("#pe", at("p1") - 0.1, 0.5); tl.fromTo("#pc", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, at("p1") + 0.1);
+      M.count("#pc", 0, 3, at("p1") + 0.3, 1.1, 0, ""); reveal("#pu", at("p1") + 1.2, 0.5);
+      tl.fromTo("#tk", { opacity: 0 }, { opacity: 1, duration: 0.4 }, at("p1") + 0.2);
+      tl.fromTo("#dot", { opacity: 0, x: 0 }, { keyframes: [{ opacity: 1, duration: 0.2 }, { x: 880, duration: 1.0, ease: "power2.inOut" }] }, at("p1") + 0.3);
+      out("proof", S("offer") + 0.05);
+      // ---------- 5 offer ----------
+      reveal("#fe", at("f1") - 0.1, 0.5); rise("#f-a", atW("f1", "ลด") - 0.1);
+      tl.fromTo("#fc", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, atW("f1", "ลด") + 0.05);
+      M.count("#fc", 0, 20, atW("f1", "ลด") + 0.05, 0.8, 0, "%"); reveal("#fs", at("f2"), 0.5);
+      out("offer", S("cta") + 0.05);
+      // ---------- 6 call to action: logo + handle, held to the end ----------
+      reveal("#logo2", at("c1") - 0.15, 0.6); reveal("#c-wm", at("c1") - 0.05, 0.6); reveal("#c-a", at("c1") + 0.05, 0.6);
+      tl.fromTo("#c-id", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, atW("c1", "@lanecoffee") - 0.05);
+      grow("#c-r", 240, at("c2") - 0.1); reveal("#c-h", at("c2") + 0.1, 0.6);
+
+      // ---------- per-frame drawing (canvas): the queue of dots in the hook ----------
+      const SCENE = {
+        hook(t, u) {
+          F.clear();
+          const t2 = at("h2"), y = 1150;
+          for (let i = 0; i < 9; i++) {
+            const x = 108 + i * 104;
+            if (i === 0) { const go = ramp(t, t2 + 0.9, t2 + 1.7); X.fillStyle = ACCENT; X.beginPath(); X.arc(lerp(x, 108 + 8 * 104, go), y, 28, 0, 6.2832); X.fill(); continue; }
+            const a = ramp(t, 0.5 + i * 0.07, 0.8 + i * 0.07) * (1 - ramp(t, t2 + 0.1 + (8 - i) * 0.08, t2 + 0.35 + (8 - i) * 0.08));
+            if (a <= 0.01) continue;
+            X.globalAlpha = a; X.fillStyle = DOT; X.beginPath(); X.arc(x, y, 28, 0, 6.2832); X.fill(); X.globalAlpha = 1;
+          }
+        },
+        order() { F.clear(); }, brew() { F.clear(); }, proof() { F.clear(); }, offer() { F.clear(); }, cta() { F.clear(); },
+      };
+      const CUT = null;
+      SvgKit.clock(tl, TOTAL, (t) => {
+        let k = SC.length - 1; while (k > 0 && t < SC[k].s) k--;
+        const sc = SC[k], u = t - sc.s;
+        if (SCENE[sc.id]) SCENE[sc.id](t, u);
+        K.fx(t);
+      });
+      window.SUB_GLUE = ["ต่อคิว"];   // words the subtitle line must not split across lines
+      M.subtitles({ avTop: null });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+<!-- genhaha:5d28f9f8c6b9 -->

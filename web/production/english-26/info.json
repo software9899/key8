@@ -1,0 +1,22 @@
+{
+  "id": "english-26",
+  "type": "english",
+  "group_index": 0,
+  "title": "ของหาย",
+  "duration_s": 10.196207,
+  "video": "/production/english-26/video.mp4",
+  "poster": "/production/english-26/poster.jpg",
+  "captions": "/production/english-26/captions.srt",
+  "script": "/production/english-26/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "c423df4bb39eef9113432a19110b7af1de72d9e72e335c0e8b693697f43abcb0",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

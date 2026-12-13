@@ -1,0 +1,22 @@
+{
+  "id": "chat-30",
+  "type": "chat",
+  "group_index": 0,
+  "title": "งานเล็กก่อนนอน · คุยกับเพื่อน",
+  "duration_s": 14.356526,
+  "video": "/production/chat-30/video.mp4",
+  "poster": "/production/chat-30/poster.jpg",
+  "captions": "/production/chat-30/captions.srt",
+  "script": "/production/chat-30/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "97a38704ee8944fe43ac057ab89e79cd846646ad07f7fa8ad55102c922b626ff",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}

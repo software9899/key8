@@ -1,0 +1,22 @@
+{
+  "id": "illustration-11",
+  "type": "illustration",
+  "group_index": 0,
+  "title": "รองเท้าคนละคู่ · มุมเล็กของวัน",
+  "duration_s": 12.512902,
+  "video": "/production/illustration-11/video.mp4",
+  "poster": "/production/illustration-11/poster.jpg",
+  "captions": "/production/illustration-11/captions.srt",
+  "script": "/production/illustration-11/script.txt",
+  "playable": true,
+  "published": false,
+  "example": false,
+  "production": "authored scenes and macOS speech",
+  "has_vocals": null,
+  "script_hash": "769fec3bc8e31991fa3598482671b118ccd012b7bf986580da3296901f1402da",
+  "cost": {
+    "api_tokens": 0,
+    "api_thb": 0,
+    "note": "Local rendering and macOS speech; excludes electricity and equipment"
+  }
+}
