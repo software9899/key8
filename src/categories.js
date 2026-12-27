@@ -63,13 +63,14 @@ export function groupClips(user, key) {
   const jobIds = new Set(jobs.map((j) => j.id));
   const engagement = summaries(user.id);
   const posts = db.list('social_posts', (p) => p.owner === user.id && (jobIds.has(p.source_job) || ids.has(p.channel)) && !['cancelled', 'failed'].includes(p.state));
+  const assets=db.list('social_assets',a=>a.owner===user.id&&ids.has(a.channel)).sort((a,b)=>(b.created||0)-(a.created||0)).map(a=>({id:a.id,title:a.title||'วิดีโอในคลัง',duration:a.duration||null,created:a.created||0,asset_url:`/api/social/assets/${encodeURIComponent(a.id)}/video`,local_asset:true}));
   const first = mine[0], lp = latestPerProject(jobs), cache = new Map();
   return {
     group: { key, name: db.get('social_groups', first.group_id)?.name || first.name, category: first.genre_id || first.category || 'uncategorized', channel: first.id,
       accounts: mine.map((c) => ({ id: c.id, platform: c.platform, name: c.name, connected: !!c.credentials })) },
     clips: lp.visible.map((j) => ({ id: j.id, ai_providers:aiProviders(j), news_origin:newsOrigin(j.owner,j), title: j.title, created: j.created, duration: j.duration || null, poster_url: j.files?.poster ? `/f/${j.token}/${j.files.poster}` : null, page_url: `/v/${j.token}`,
       postable: fs.existsSync(path.join(config.dataDir, 'files', 'j', j.id, 'video.mp4')),
-      posts: posts.filter((p) => postJob(p, lp, cache) === j.id).map((p) => ({ id:p.id, engagement:engagement(p.id), platform: p.platform, state: p.state, url: p.url || null })) })),
+      posts: posts.filter((p) => postJob(p, lp, cache) === j.id).map((p) => ({ id:p.id, engagement:engagement(p.id), platform: p.platform, state: p.state, url: p.url || null })) })), assets,
   };
 }
 
@@ -104,6 +105,7 @@ export function page(user, id, genre = null) {
   const allJobs = db.list('jobs', (j) => j.owner === user?.id && ids.has(j.channel) && j.state === 'done' && !j.deleted && !j.purged).sort((a, b) => b.created - a.created);
   // Sidebar totals cover every clip, independent of the 60-item library preview.
   const clipTotals=new Map();for(const j of latestPerProject(allJobs).visible)clipTotals.set(j.channel,(clipTotals.get(j.channel)||0)+1);
+  for(const a of db.list('social_assets',a=>a.owner===user?.id&&ids.has(a.channel)))clipTotals.set(a.channel,(clipTotals.get(a.channel)||0)+1);
   let jobs = allJobs.slice(0, 60)
     .map((j) => ({ id: j.id, ai_providers:aiProviders(j), news_origin:newsOrigin(j.owner,j), title: j.title, channel: j.channel, created: j.created, video_url: `/f/${j.token}/${j.files?.video || 'video.mp4'}`, poster_url: j.files?.poster ? `/f/${j.token}/${j.files.poster}` : null, page_url: `/v/${j.token}`, style: j.skill || ('legacy:' + (j.visual_style || 'stickman')), duration: j.duration || null, project: j.project || null,
       postable: fs.existsSync(path.join(config.dataDir, 'files', 'j', j.id, 'video.mp4')) })); // file still kept: can be posted
@@ -124,6 +126,7 @@ export function page(user, id, genre = null) {
     .map((p) => ({ id: p.id, news_origin:newsOrigin(p.owner,p), engagement:engagement(p.id), published_at:p.published_at, job: postJob(p, lp, cache), channel: p.channel, platform: p.platform, state: p.state, scheduled_at: p.scheduled_at, url: p.url || null, error: p.error || null }));
   const skills = skillCatalog().skills.map(({ id, name, group, best_for, runner, landscape }) => ({ id, name, group, best_for, runner, landscape }));
   const seen = workerSeen(user?.id);
-  return { news_ideas:autoStore.list('news_ideas',user.id).filter(i=>ids.has(i.channel)&&i.state==='needs_owner_review').slice(-20),mac_worker: { last_seen: seen, online: !!seen && Date.now() - seen < 45000 }, draft_list: draftList, category: cat, groups: [...groups.values()].map((g) => ({ ...g, style_name: styleName(g.style), clips: g.accounts.reduce((n,a)=>n+(clipTotals.get(a.id)||0),0) })), clips: jobs, posts, drafts,
+  const assets=db.list('social_assets',a=>a.owner===user?.id).map(a=>({id:a.id,title:a.title||'วิดีโออัปโหลด',duration:a.duration||null,created:a.created||0,channel:a.channel||null}));
+  return { news_ideas:autoStore.list('news_ideas',user.id).filter(i=>ids.has(i.channel)&&i.state==='needs_owner_review').slice(-20),mac_worker: { last_seen: seen, online: !!seen && Date.now() - seen < 45000 }, draft_list: draftList, category: cat, groups: [...groups.values()].map((g) => ({ ...g, clips: g.accounts.reduce((n,a)=>n+(clipTotals.get(a.id)||0),0) })), clips: jobs, assets, posts, drafts,
     skills, skill_groups: skillCatalog().groups, legacy_styles: taxonomy().legacy_styles, all_categories: taxonomy().categories.map(({ id, name }) => ({ id, name })), sources: taxonomy().sources };
 }

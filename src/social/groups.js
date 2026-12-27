@@ -34,6 +34,20 @@ function groupChannels(user,key){const list=ownChannels(user).filter(c=>groupKey
 
 export const groupClips=(user,key)=>({clips:clipCount(user,groupChannels(user,key).map(c=>c.id))});
 
+/** Attach an existing local video asset to a channel group as a library draft. */
+export function attachAsset(user,key,assetId){
+ const channels=groupChannels(user,key),asset=db.get('social_assets',assetId);
+ if(!asset||asset.owner!==user.id)throw fail(404,'ไม่พบไฟล์ในคลัง');
+ if(asset.channel&&!channels.some(c=>c.id===asset.channel))throw fail(409,'ไฟล์นี้ผูกกับช่องอื่นอยู่แล้ว');
+ if(asset.channel===channels[0].id)return {attached:true};
+ db.put('social_assets',{...asset,channel:channels[0].id});return {attached:true};
+}
+export function detachAsset(user,key,assetId){
+ const channels=groupChannels(user,key),asset=db.get('social_assets',assetId);
+ if(!asset||asset.owner!==user.id||!channels.some(c=>c.id===asset.channel))throw fail(404,'ไม่พบไฟล์ในช่องนี้');
+ const {channel,...unbound}=asset;db.put('social_assets',unbound);return {detached:true};
+}
+
 export function renameGroup(user,key,body){
  const name=String(body?.name||'').trim();if(!name||name.length>100)throw fail(400,'ระบุชื่อช่องไม่เกิน 100 ตัวอักษร');
  const channels=groupChannels(user,key),group=db.get('social_groups',key);
