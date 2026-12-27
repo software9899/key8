@@ -68,7 +68,7 @@ export function groupClips(user, key) {
   return {
     group: { key, name: db.get('social_groups', first.group_id)?.name || first.name, category: first.genre_id || first.category || 'uncategorized', channel: first.id,
       accounts: mine.map((c) => ({ id: c.id, platform: c.platform, name: c.name, connected: !!c.credentials })) },
-    clips: lp.visible.map((j) => ({ id: j.id, ai_providers:aiProviders(j), news_origin:newsOrigin(j.owner,j), title: j.title, created: j.created, duration: j.duration || null, poster_url: j.files?.poster ? `/f/${j.token}/${j.files.poster}` : null, page_url: `/v/${j.token}`,
+    clips: lp.visible.map((j) => ({ id: j.id, ai_providers:aiProviders(j), ai_switched_from:j.ai_switched_from||null, news_origin:newsOrigin(j.owner,j), title: j.title, created: j.created, duration: j.duration || null, poster_url: j.files?.poster ? `/f/${j.token}/${j.files.poster}` : null, page_url: `/v/${j.token}`,
       postable: fs.existsSync(path.join(config.dataDir, 'files', 'j', j.id, 'video.mp4')),
       posts: posts.filter((p) => postJob(p, lp, cache) === j.id).map((p) => ({ id:p.id, engagement:engagement(p.id), platform: p.platform, state: p.state, url: p.url || null })) })), assets,
   };
@@ -107,7 +107,7 @@ export function page(user, id, genre = null) {
   const clipTotals=new Map();for(const j of latestPerProject(allJobs).visible)clipTotals.set(j.channel,(clipTotals.get(j.channel)||0)+1);
   for(const a of db.list('social_assets',a=>a.owner===user?.id&&ids.has(a.channel)))clipTotals.set(a.channel,(clipTotals.get(a.channel)||0)+1);
   let jobs = allJobs.slice(0, 60)
-    .map((j) => ({ id: j.id, ai_providers:aiProviders(j), news_origin:newsOrigin(j.owner,j), title: j.title, channel: j.channel, created: j.created, video_url: `/f/${j.token}/${j.files?.video || 'video.mp4'}`, poster_url: j.files?.poster ? `/f/${j.token}/${j.files.poster}` : null, page_url: `/v/${j.token}`, style: j.skill || ('legacy:' + (j.visual_style || 'stickman')), duration: j.duration || null, project: j.project || null,
+    .map((j) => ({ id: j.id, ai_providers:aiProviders(j), ai_switched_from:j.ai_switched_from||null, news_origin:newsOrigin(j.owner,j), title: j.title, channel: j.channel, created: j.created, video_url: `/f/${j.token}/${j.files?.video || 'video.mp4'}`, poster_url: j.files?.poster ? `/f/${j.token}/${j.files.poster}` : null, page_url: `/v/${j.token}`, style: j.skill || ('legacy:' + (j.visual_style || 'stickman')), duration: j.duration || null, project: j.project || null,
       postable: fs.existsSync(path.join(config.dataDir, 'files', 'j', j.id, 'video.mp4')) })); // file still kept: can be posted
   const sk = db.list('skill_jobs', (j) => j.owner === user?.id && j.replaces_project);
   // studio renders of each project (the newest one wins): a finished video takes the project off the draft list

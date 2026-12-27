@@ -48,8 +48,9 @@ function renderSide(){
 function providerBadge(v){
  const ids=v.ai_providers||(v.ai_provider?[v.ai_provider]:[]),labels={claude:'Claude',anthropic:'Claude',chatgpt:'ChatGPT',openai:'OpenAI'};
  const name=ids.length?ids.map(id=>labels[String(id).toLowerCase()]||String(id)).join(' + '):v.state==='queued'?'รอเลือกค่าย':'ไม่ทราบค่าย';
+ const from=v.state!=='queued'&&v.ai_switched_from,note=from?`สลับเพราะโควตา ${labels[from]||from} หมด`:'';
  const tone=ids.length===1&&['claude','chatgpt'].includes(ids[0])?ids[0]:'other';
- return `${v.news_origin?`<span class="news-origin-badge" title="ใช้ข่าวเป็นแนวคิด ไม่ใช่การรับรองเนื้อหา">หัวข้อจากข่าว${v.news_origin.publication_paused?' · รอปรับเนื้อหา / พักโพสต์':''}</span>`:''}<span class="ai-provider-badge ai-provider-${tone}" title="ค่าย AI ที่ใช้ผลิตคลิปนี้">AI · ${esc(name)}</span>`;
+ return `${v.news_origin?`<span class="news-origin-badge" title="ใช้ข่าวเป็นแนวคิด ไม่ใช่การรับรองเนื้อหา">หัวข้อจากข่าว${v.news_origin.publication_paused?' · รอปรับเนื้อหา / พักโพสต์':''}</span>`:''}<span class="ai-provider-badge ai-provider-${tone}" title="${esc(note||'ค่าย AI ที่ใช้ผลิตคลิปนี้')}">AI · ${esc(name)}${note?' · '+esc(note):''}</span>`;
 }
 function jobRow(j){const pct=Math.round((j.progress||0)*100),live=j.state==='queued'||j.state==='running';
  return `<article class="skill-job state-${esc(j.state)}"><div>${providerBadge(j)}<b>${esc(j.title||j.topic)}</b><p class="small">${esc(j.skill_name)} · ${j.seconds} วิ</p><p><span class="pill">${STATE[j.state]||j.state}</span> ${live?`<progress max="100" value="${pct}"></progress> <span class="small">${esc(j.step||'')}</span>`:''}</p>${j.error?`<p class="err">${esc(j.error)}</p>`:''}

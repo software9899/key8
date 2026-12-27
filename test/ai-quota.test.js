@@ -59,6 +59,13 @@ test('unknown reset times back off from 15 min to at most 6 h, and a stale reset
  assert.equal((quota.exhausted('u_paid','claude',{paid:true},now).until-now)/MIN,60);assert.equal(quota.exhausted('u_far','claude',{until:now+400*24*HOUR},now).exact,false);
 });
 
+test('the channel page says which AI made the clip and that it switched because of quota',async()=>{
+ const {groupClips}=await import('../src/categories.js'),t=setup(),ch={id:'c_quota',owner:t.owner.id,name:'ช่องทดสอบ',platform:'youtube',created:1};db.put('social_channels',ch);t.order();t.spent(t.claim());const clip=await finish(t,t.claim());db.put('jobs',{...clip,channel:ch.id});
+ const v=groupClips(t.owner,ch.id).clips[0];assert.equal(v.id,clip.id);assert.deepEqual([v.ai_providers,v.ai_switched_from],[['claude'],'chatgpt']);
+ const src=fs.readFileSync(new URL('../web/category.js',import.meta.url),'utf8'),fn=src.slice(src.indexOf('function providerBadge'),src.indexOf('function jobRow')),badge=Function('esc',fn+';return providerBadge')(String);
+ assert.match(badge(v),/AI · Claude · สลับเพราะโควตา ChatGPT หมด/);assert.doesNotMatch(badge({...v,ai_switched_from:null}),/สลับ/);assert.match(badge({state:'queued',ai_switched_from:'chatgpt'}),/รอเลือกค่าย/);
+});
+
 /* ---- what the two CLIs really print (messages copied from past runs) ---- */
 const NOW=Date.parse('2026-12-27T09:00:00Z'),clock=()=>NOW; // 16:00 in Bangkok
 test('reset times are read in the zone the message means',()=>{
