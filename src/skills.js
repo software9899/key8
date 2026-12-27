@@ -3,6 +3,7 @@ import {presenterBrief} from './presenters.js';
 // the owner's Mac worker (worker/skill-runner.js) makes the clip with the real skill in Claude Code and uploads it.
 import fs from 'node:fs';
 import * as chatgpt from './owner-chatgpt.js';
+import * as quota from './ai-quota.js';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pipeline } from 'node:stream/promises';
@@ -36,15 +37,28 @@ const canOrder = (user) => { try { ownerOnly(user); return true; } catch { retur
 const workerSeen = (owner) => db.list(KIND + '_workers', (w) => w.owner === owner).reduce((t, w) => Math.max(t, w.seen || 0), 0);
 fs.mkdirSync(path.join(config.dataDir, KIND + '_workers'), { recursive: true });
 
-function view(j) {
+// Which AI makes this owner's next clip. A worker that does not report its sign-ins (older build) keeps the chosen AI.
+const primaryAi = (owner) => (chatgpt.isOwner(db.get('users', owner)) ? chatgpt.provider() : 'claude');
+function nextAi(owner, ready) {
+  if (!ready) return { provider: primaryAi(owner) };
+  // The ChatGPT plan is personal: only its owner's clips may ever use it.
+  return quota.choose(owner, primaryAi(owner), chatgpt.isOwner(db.get('users', owner)) ? ready : { ...ready, chatgpt: false });
+}
+const lastReady = (owner) => db.list(KIND + '_workers', (w) => w.owner === owner).sort((a, b) => (b.seen || 0) - (a.seen || 0))[0]?.providers || null;
+const queueNote = (owner) => quota.explain(nextAi(owner, lastReady(owner)));
+const switchNote = (j) => `สลับจาก ${quota.NAMES[j.ai_switched_from]} มา ${quota.NAMES[j.ai_provider]} เพราะโควตาหมด`;
+
+function view(j, note = j.state === 'queued' ? queueNote(j.owner) : null) {
   const { lease, ...rest } = j;
+  if (j.state === 'queued' && note) rest.step = note;
+  if (j.ai_switched_from && j.state !== 'queued') { rest.ai_switch_note = switchNote(j); if (j.state === 'running') rest.step = `${rest.ai_switch_note} · ${j.step}`; }
   const done = j.job ? db.get('jobs', j.job) : null;
   return { ...rest, ...(done?.token ? { page_url: `${config.publicUrl}/v/${done.token}`, video_url: `/f/${done.token}/video.mp4`, poster_url: done.files?.poster ? `/f/${done.token}/${done.files.poster}` : null } : {}) };
 }
 
 export function overview(user) {
   const seen = user ? workerSeen(user.id) : 0;
-  return { ...catalog(), can_order: !!user && canOrder(user), worker_online: Date.now() - seen < 90_000, worker_seen: seen || null, max_parallel: MAX_PARALLEL };
+  return { ...catalog(), can_order: !!user && canOrder(user), worker_online: Date.now() - seen < 90_000, worker_seen: seen || null, max_parallel: MAX_PARALLEL, ai_note: user && canOrder(user) ? queueNote(user.id) : null };
 }
 
 export function create(user, b = {}) {
@@ -63,7 +77,10 @@ export function create(user, b = {}) {
     language: /^en-/.test(voice) ? 'en' : 'th', replaces_project: (() => { const p = b.replaces_project ? db.get('projects', String(b.replaces_project)) : null; return p?.owner === user.id ? p.id : undefined; })(), notes: String(b.notes || '').trim().slice(0, 1500), channel, priority: Math.max(0, Math.min(9, Number(b.priority) || 0)), state: 'queued', progress: 0, step: 'รอเครื่องผลิต', created: Date.now() }));
 }
 
-export const list = (user) => db.list(KIND, (j) => j.owner === user.id && !j.dismissed).sort((a, b) => b.created - a.created).slice(0, 100).map(view);
+export function list(user) {
+  const note = queueNote(user.id);
+  return db.list(KIND, (j) => j.owner === user.id && !j.dismissed).sort((a, b) => b.created - a.created).slice(0, 100).map((j) => view(j, j.state === 'queued' ? note : null));
+}
 
 export function cancel(user, id) {
   const j = db.get(KIND, id); must(j?.owner === user.id, 404, 'ไม่พบงาน');
@@ -96,7 +113,8 @@ function leased(w, id, lease) {
 }
 
 export function claim(w, b = {}) {
-  db.put(KIND + '_workers', { id: w.id, owner: w.owner, seen: Date.now(), skills: Array.isArray(b.skills) ? b.skills.slice(0, 100).map(String) : [] });
+  db.put(KIND + '_workers', { id: w.id, owner: w.owner, seen: Date.now(), skills: Array.isArray(b.skills) ? b.skills.slice(0, 100).map(String) : [],
+    ...(b.providers ? { providers: { claude: b.providers.claude === true, chatgpt: b.providers.chatgpt === true } } : {}) });
   const now = Date.now();
   // A job whose worker stopped sending heartbeats goes back to the queue (at most 2 tries).
   for (const j of db.list(KIND, (j) => j.owner === w.owner && j.state === 'running' && j.lease_until < now))
@@ -105,11 +123,13 @@ export function claim(w, b = {}) {
   const have = new Set(b.skills || []);
   const next = db.list(KIND, (j) => j.owner === w.owner && j.state === 'queued' && (j.skill === 'auto' || !have.size || have.has(j.skill))).sort((a, b) => (b.priority || 0) - (a.priority || 0) || a.created - b.created)[0];
   if (!next) return null;
-  const aiProvider=chatgpt.isOwner(db.get('users',w.owner))?chatgpt.provider():'claude';
+  const ai = nextAi(w.owner, b.providers ? { claude: b.providers.claude === true, chatgpt: b.providers.chatgpt === true } : null);
+  if (!ai.provider) return null; // both used up, or not signed in: the job waits in the queue and says why
+  const aiProvider = ai.provider;
   const lease = crypto.randomBytes(24).toString('base64url');
-  const j = db.put(KIND, { ...next, ai_provider:aiProvider, state: 'running', worker: w.id, lease: sha(lease), lease_until: now + LEASE_MS, attempts: (next.attempts || 0) + 1, started: now, step: 'เริ่มงาน', progress: 0.02 });
+  const j = db.put(KIND, { ...next, ai_provider:aiProvider, ai_switched_from: ai.switched_from || null, state: 'running', worker: w.id, lease: sha(lease), lease_until: now + LEASE_MS, attempts: (next.attempts || 0) + 1, started: now, step: 'เริ่มงาน', progress: 0.02 });
   const skill = skillById(j.skill);
-  return { id: j.id, lease, ai_provider:aiProvider, skill: j.skill, skill_dir: skill?.skill || null, topic: j.topic, seconds: j.seconds, aspect: j.aspect, voice: j.voice, language: j.language, notes: j.notes,
+  return { id: j.id, lease, ai_provider:aiProvider, ai_switched_from: j.ai_switched_from, skill: j.skill, skill_dir: skill?.skill || null, topic: j.topic, seconds: j.seconds, aspect: j.aspect, voice: j.voice, language: j.language, notes: j.notes,
     channel: j.channel ? channelBrief(db.get('social_channels', j.channel) || {}) : null };
 }
 
@@ -139,8 +159,10 @@ export function workerFail(w, id, lease, b = {}) {
 
 export function release(w, id, lease, b = {}) {
   const j = leased(w, id, lease);
-  db.put(KIND, { ...j, state: 'queued', lease: null, worker: null, attempts: Math.max(0, (j.attempts || 1) - 1), step: String(b.reason || 'รอเครื่องผลิต').slice(0, 160), progress: 0 });
-  return { ok: true };
+  // The record says which AI ran, so a worker cannot mark the other one as used up.
+  if (b.quota && j.ai_provider) quota.exhausted(j.owner, j.ai_provider, { until: Number(b.quota.until) || null, paid: b.quota.paid === true });
+  db.put(KIND, { ...j, state: 'queued', lease: null, worker: null, ...(b.quota ? { ai_provider: null, ai_switched_from: null } : {}), attempts: Math.max(0, (j.attempts || 1) - 1), step: String(b.reason || 'รอเครื่องผลิต').slice(0, 160), progress: 0 });
+  return { ok: true, ...(b.quota ? { quota_recorded: true } : {}) };
 }
 
 export async function receiveFile(w, id, lease, name, req) {
@@ -169,7 +191,8 @@ export function complete(w, id, lease, b = {}) {
   const now = Date.now(), title = String(b.title || j.topic).slice(0, 120);
   db.put('jobs', { id: jid, project: null, owner: j.owner, title, visual_style: 'skill:' + (skill?.id || j.skill), skill: skill?.id || j.skill, channel: j.channel, state: 'done', progress: 100,
     created: now, finished: now, expires: now + 3650 * 86400_000, token: db.token(), duration: Number(b.duration) || null, files,
-    summary: String(b.summary || '').slice(0, 2000), sources, ai_provider:j.ai_provider||null, skill_job: j.id });
+    summary: String(b.summary || '').slice(0, 2000), sources, ai_provider:j.ai_provider||null, ...(j.ai_switched_from ? { ai_switched_from: j.ai_switched_from, ai_switch_reason: 'quota' } : {}), skill_job: j.id });
+  if (j.ai_provider) quota.succeeded(j.owner, j.ai_provider);
   if (j.replaces_project) { const p = db.get('projects', j.replaces_project); if (p?.owner === j.owner) db.put('projects', { ...p, superseded_by: jid }); }
   db.put(KIND, { ...j, state: 'done', job: jid, skill: skill?.id || j.skill, skill_name: skill?.name || j.skill_name, lease: null, progress: 1, step: 'เสร็จแล้ว', finished: now, title, duration: Number(b.duration) || null, summary: String(b.summary || '').slice(0, 2000), sources, checks: (Array.isArray(b.checks) ? b.checks : []).slice(0, 20).map((c) => String(c).slice(0, 200)) });
   return { ok: true, job: jid };

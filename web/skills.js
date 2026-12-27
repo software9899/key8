@@ -20,7 +20,7 @@ function suggest(topic){
 function card(s){return `<a class="skill-card" href="/create/skill/${esc(s.id)}"><b>${esc(s.name)}</b><span class="small">${esc(s.best_for)}</span><span class="skill-desc">${esc(s.description)}</span><span class="tags">${s.landscape?'<i>9:16 + 16:9</i>':'<i>9:16</i>'}${s.runner!=='local'?'<i class="warn">ใช้เครดิต Genhaha</i>':''}</span></a>`;}
 
 function renderGallery(){
- $('gallery').hidden=false;$('workerState').textContent=workerText();
+ $('gallery').hidden=false;$('workerState').textContent=workerText()+(info.ai_note?' · '+info.ai_note:'');
  const q=$('search').value.trim().toLowerCase();const hit=s=>!q||(s.name+' '+s.best_for+' '+s.description+' '+s.id).toLowerCase().includes(q);
  const shown=info.skills.filter(hit);$('count').textContent=shown.length+' / '+info.skills.length+' สไตล์';
  $('groups').innerHTML=info.groups.map(g=>{const list=shown.filter(s=>s.group===g.id);return list.length?`<section class="skill-group"><h2>${esc(g.name)} <span class="small">${list.length}</span></h2><div class="skill-grid">${list.map(card).join('')}</div></section>`:'';}).join('')||'<p>ไม่พบสไตล์ที่ค้นหา</p>';
@@ -38,7 +38,7 @@ async function renderDetail(){
  document.title=s.name+' · '+(window.businessName||'ก้างวิดีโอ');$('detail').hidden=false;$('skillName').textContent=s.name;$('skillDesc').textContent=s.description;
  $('skillBest').innerHTML=s.best_for.split(/\s+/).map(w=>`<i>${esc(w)}</i>`).join('');
  $('skillRunner').textContent=s.runner==='local'?'Skill บนเครื่อง · ฟรี':'Genhaha Cloud · ใช้เครดิต';
- $('aspectField').hidden=!s.landscape;$('workerState2').textContent=workerText();
+ $('aspectField').hidden=!s.landscape;$('workerState2').textContent=workerText()+(info.ai_note?' · '+info.ai_note:'');
  const form=$('orderForm');for(const el of form.elements)el.disabled=!info.can_order;
  try{const r=await fetch('/api/social');if(r.ok){const {channels=[]}=await r.json();$('channelSelect').innerHTML='<option value="">ยังไม่ระบุช่อง</option>'+channels.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} · ${esc(c.platform)}</option>`).join('');}}catch{}
  form.onsubmit=async e=>{e.preventDefault();const b=Object.fromEntries(new FormData(form));$('orderBtn').disabled=true;$('orderStatus').textContent='กำลังส่ง…';
@@ -54,7 +54,7 @@ function jobRow(j){
  const checks=(j.checks||[]).length?`<details><summary>สิ่งที่ตรวจแล้ว</summary><ul>${j.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></details>`:'';
  return `<article class="skill-job state-${esc(j.state)}">${media}<div><b>${esc(j.title||j.topic)}</b><p class="small">${esc(j.skill_name)} · ${j.seconds} วิ · ${esc(j.aspect)} · ${ago(j.created)}</p>
  <p><span class="pill">${STATE[j.state]||j.state}</span> ${live?`<progress max="100" value="${pct}"></progress> <span class="small">${esc(j.step||'')}</span>`:''}</p>
- ${j.error?`<p class="err">${esc(j.error)}</p>`:''}${j.summary?`<p class="small">${esc(j.summary)}</p>`:''}${sources}${checks}
+ ${j.ai_switch_note&&!live?`<p class="small">${esc(j.ai_switch_note)}</p>`:''}${j.error?`<p class="err">${esc(j.error)}</p>`:''}${j.summary?`<p class="small">${esc(j.summary)}</p>`:''}${sources}${checks}
  <div class="row">${j.page_url?`<a class="btn small" href="${esc(j.page_url)}" target="_blank" rel="noopener">หน้าดู / ดาวน์โหลด</a>`:''}${live?`<button class="btn ghost small" data-cancel="${esc(j.id)}">ยกเลิก</button>`:''}${['error','cancelled'].includes(j.state)?`<button class="btn ghost small" data-retry="${esc(j.id)}">ลองใหม่</button><button class="btn ghost small" data-dismiss-job="${esc(j.id)}">ลบ</button>`:''}</div></div></article>`;
 }
 async function loadJobs(){

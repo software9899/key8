@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { config } from './config.js';
+import { clear as clearQuotaWait } from './ai-quota.js';
 
 const fail = (status, msg) => Object.assign(new Error(msg), { status });
 const ANSI = /\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*\x07|\r/g;
@@ -41,6 +42,7 @@ export function setProvider(user, p) {
  must(user);
  if (!['claude', 'chatgpt'].includes(p)) throw fail(400, 'เลือก claude หรือ chatgpt');
  if (p === 'chatgpt' && !login.ok) throw fail(409, 'เชื่อม ChatGPT ก่อน');
+ clearQuotaWait(user.id, p); // choosing it again (e.g. after a plan upgrade) means: try it now, do not wait for the old reset time
  fs.writeFileSync(prefFile(), JSON.stringify({ provider: p, updated: Date.now() }), { mode: 0o600 });
  return { provider: p };
 }

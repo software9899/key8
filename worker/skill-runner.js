@@ -1,4 +1,5 @@
 import {finalizeCover,stickmanContract} from './cover-contract.js';
+import {NAMES,quotaTracker,readiness,subscriptionEnv} from './ai-provider.js';
 // Skill worker: runs on the owner's Mac. Claims orders from key8 (/api/skills/worker/*), makes each clip with the real
 // genhaha skill inside Claude Code (headless, `claude -p`), checks the MP4 and uploads it. Outbound-only, like worker/start.js.
 //   KANG_SERVER_URL=https://key8.orgpert.com KANG_WORKER_TOKEN_FILE=~/.kang-worker-token npm run skill-worker
@@ -88,18 +89,19 @@ async function run(job) {
   const PHASES = [[/\b(doctor|new|scaffold)\b/, 'ตั้งโปรเจกต์', 0.2], [/\blayers?\b|catalog|image/, 'เตรียมภาพ', 0.3], [/\bvoice\b/, 'ทำเสียงพากย์', 0.45], [/\bcheck\b/, 'ตรวจโครงฉาก', 0.55], [/\bframes?\b|contact|-frames:v/, 'ตรวจภาพทีละฉาก', 0.65], [/\brender\b/, 'เรนเดอร์วิดีโอ', 0.8], [/ffprobe|out\/video/, 'ตรวจไฟล์สุดท้าย', 0.92]];
   const claudeArgs=['-p',prompt(job),'--output-format','stream-json','--verbose','--permission-mode','acceptEdits','--allowedTools','Bash Read Write Edit Glob Grep Skill WebSearch WebFetch TodoWrite',...(MODEL?['--model',MODEL]:[])];
   const codexArgs=['--ask-for-approval','never','exec','--sandbox','workspace-write','--skip-git-repo-check','--ephemeral','--json','--ignore-user-config','--ignore-rules','--disable','apps','-c','sandbox_workspace_write.network_access=true','-'];
-  const childEnv={...process.env,PATH:[path.join(os.homedir(),'Library/Python/3.9/bin'),'/opt/homebrew/bin',process.env.PATH].join(':')};
+  const childEnv={...subscriptionEnv(process.env),PATH:[path.join(os.homedir(),'Library/Python/3.9/bin'),'/opt/homebrew/bin',process.env.PATH].join(':')};
   delete childEnv.KANG_WORKER_TOKEN_FILE;
   const child=spawn(useChatgpt?codexBin:claudeBin,useChatgpt?codexArgs:claudeArgs,{cwd:dir,env:childEnv,stdio:['pipe','pipe','pipe']});
   child.stdin.end(useChatgpt?prompt(job):undefined);
   let spawnError=null;child.on('error',e=>{spawnError=e;});
-  let buf = '';
+  let buf = '';const quota=quotaTracker(useChatgpt?'chatgpt':'claude');
   child.stdout.on('data', (d) => {
     log.write(d); buf += d; let i;
     while ((i = buf.indexOf('\n')) >= 0) {
       const line = buf.slice(0, i); buf = buf.slice(i + 1);
       try {
         const m = JSON.parse(line);
+        quota.feed(m);if(quota.paid&&!killed){killed='paid';child.kill('SIGTERM');} // plan used up: stop before paid credits are spent
         const content=m.message?.content||[];
         if(useChatgpt&&m.type==='item.completed'&&m.item?.type==='command_execution')content.push({type:'tool_use',name:'Bash',input:{command:m.item.command}});
         if(useChatgpt&&m.type==='item.completed'&&m.item?.type==='web_search')content.push({type:'tool_use',name:'WebSearch',input:{}});
@@ -113,7 +115,7 @@ async function run(job) {
       } catch {}
     }
   });
-  child.stderr.on('data', (d) => log.write(d));
+  child.stderr.on('data', (d) => { log.write(d); for (const l of String(d).split('\n')) quota.note(l); });
   const beat = setInterval(async () => {
     try { await api(`/jobs/${encodeURIComponent(job.id)}/heartbeat`, { step:provider+' · '+step, progress, ...(usedSkill ? { skill: usedSkill } : {}) }, job.lease); }
     catch (e) { if ([404, 409].includes(e.status)) { killed = 'ยกเลิกจากหน้าเว็บ'; child.kill('SIGTERM'); } }
@@ -122,9 +124,12 @@ async function run(job) {
   const code = await new Promise((r) => child.on('close', r));
   clearInterval(beat); clearTimeout(limit); log.end();
   if (spawnError) throw Error(provider+' เปิดโปรแกรมไม่ได้: '+spawnError.message);
-  if (killed) throw Error(killed);
-  const tail = fs.readFileSync(path.join(dir, useChatgpt?'codex.log':'claude.log'), 'utf8').slice(-4000);
-  if (/usage_limit_reached|hit your .{0,20}limit|rate_limit_error|usage limit|quota exceeded/i.test(tail)) throw Object.assign(Error('โควตา '+provider+' หมดชั่วคราว'), { quota: (tail.match(/resets ([^"\\]+)/) || [])[1] || 'soon' });
+  const limitHit = quota.result();
+  if (killed && killed !== 'paid') throw Error(killed);
+  // A run that recovered and still delivered its video is a finished clip, not a quota stop.
+  const delivered = code === 0 && fs.existsSync(path.join(dir, 'out', 'video.mp4')) && fs.existsSync(path.join(dir, 'out', 'result.json'));
+  if (limitHit?.exhausted && (killed === 'paid' || !delivered)) throw Object.assign(Error('โควตา ' + provider + ' หมด'), { quota: { until: limitHit.until, paid: limitHit.paid } });
+  if (limitHit?.throttled && !delivered) throw Object.assign(Error(provider + ' จำกัดความถี่ชั่วคราว'), { throttled: true });
 
   const out = (n) => path.join(dir, 'out', n);
   let early = null; try { early = JSON.parse(fs.readFileSync(out('result.json'), 'utf8')); } catch {}
@@ -133,13 +138,13 @@ async function run(job) {
   // also read the voice from the skill's own project file(s), in case result.json leaves it out
   const projVoices = []; try { const vd = path.join(dir, 'work', 'videos'); for (const d of fs.readdirSync(vd)) { try { const v = JSON.parse(fs.readFileSync(path.join(vd, d, 'video.json'), 'utf8')).voice; if (typeof v === 'string') projVoices.push(v); } catch {} } } catch {}
   const usedVoice = projVoices.find((v) => v !== job.voice) || early?.voice || null;
-  if (job.voice && usedVoice && usedVoice !== job.voice) throw Error(`ทำเสียงด้วย ${job.voice} ไม่สำเร็จ (Claude ใช้ ${usedVoice} แทน) · สั่งใหม่หรือเลือกเสียงอื่น`);
+  if (job.voice && usedVoice && usedVoice !== job.voice) throw Error(`ทำเสียงด้วย ${job.voice} ไม่สำเร็จ (${provider} ใช้ ${usedVoice} แทน) · สั่งใหม่หรือเลือกเสียงอื่น`);
   if (!fs.existsSync(out('video.mp4'))) throw Error(`${provider} จบงาน (code ${code}) แต่ไม่มี out/video.mp4 · ดู log ที่ ${path.join(dir, useChatgpt?'codex.log':'claude.log')}`);
   const info = probe(out('video.mp4'));
   if (!info || info.duration < 5) throw Error('ไฟล์วิดีโอเสียหรือสั้นเกิน 5 วินาที');
   if (!info.audio) throw Error('วิดีโอไม่มีเสียง');
   let result = {};
-  try { result = JSON.parse(fs.readFileSync(out('result.json'), 'utf8')); } catch { result = { checks: ['ไม่มี result.json จาก Claude'] }; }
+  try { result = JSON.parse(fs.readFileSync(out('result.json'), 'utf8')); } catch { result = { checks: ['ไม่มี result.json จาก '+provider] }; }
   const resolvedStyle=String(job.skill==='auto'?(result.skill||usedSkill):job.skill).replace(/^genhaha-/,'');
   if(resolvedStyle==='stickman'&&!fs.existsSync(out('video.jpg')))throw Error('สไตล์ stickman ต้องมีปกชื่อเรื่องจากสกิล ไม่ใช้ภาพสุ่มจากวิดีโอแทน');
   if (!fs.existsSync(out('video.jpg'))) spawnSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(Math.min(2, info.duration / 3)), '-i', out('video.mp4'), '-frames:v', '1', '-q:v', '3', out('video.jpg')]);
@@ -156,6 +161,8 @@ const configuredConcurrency = Number(process.env.KANG_SKILL_CONCURRENCY || 2);
 const CONCURRENCY = Number.isInteger(configuredConcurrency) && configuredConcurrency >= 1 && configuredConcurrency <= 4 ? configuredConcurrency : 2;
 let pausedUntil = 0;
 let stopped = false;
+let login = null, loginAt = 0;
+async function signedIn() { if (!login || Date.now() - loginAt > 60000) { login = await readiness({ claudeBin, codexBin }); loginAt = Date.now(); } return login; }
 for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { stopped = true; });
 console.log(`Skill worker ready: parallel=${CONCURRENCY}, ${installed.length} skills, claude=${claudeBin}, codex=${codexBin}, server=${base}`);
 async function lane() {
@@ -163,7 +170,7 @@ let idleSaid = false;
 while (!stopped) {
   if (Date.now() < pausedUntil) { await sleep(Math.min(6000, pausedUntil - Date.now())); continue; }
   let job;
-  try { job = await api('/claim', { skills: installed }); } catch (e) { console.error('claim failed:', e.status || e.message); await sleep(15000); continue; }
+  try { job = await api('/claim', { skills: installed, providers: await signedIn() }); } catch (e) { console.error('claim failed:', e.status || e.message); await sleep(15000); continue; }
   if (!job?.id) { if (!idleSaid) { console.log(new Date().toLocaleTimeString('th-TH'), 'ไม่มีงานในคิว รองานใหม่อยู่…'); idleSaid = true; } await sleep(6000); continue; }
   if (stopped || Date.now() < pausedUntil) {
     try { await api(`/jobs/${encodeURIComponent(job.id)}/release`, { reason: stopped ? 'เปลี่ยนเครื่องผลิต · รอรับงานต่อ' : 'พักรอโควตา AI' }, job.lease); } catch {}
@@ -174,10 +181,18 @@ while (!stopped) {
   try { await run(job); console.log(job.id, 'done'); }
   catch (e) {
     console.error(job.id, e.message);
-    if (e.quota) { // put the job back and pause; every job would fail the same way until the quota resets
+    const name = NAMES[job.ai_provider] || 'Claude';
+    if (e.quota) { // hand the job back; the server remembers the wait per AI and the next claim gets the other one, or nothing
+      let recorded = false;
+      try { recorded = (await api(`/jobs/${encodeURIComponent(job.id)}/release`, { reason: 'โควตา ' + name + ' หมด', quota: e.quota }, job.lease)).quota_recorded === true; } catch (err) { console.error('release failed:', err.status || err.message); }
+      console.log(name, 'quota used up', e.quota.paid ? '(stopped before paid credits)' : '', 'until', e.quota.until ? new Date(e.quota.until).toISOString() : 'unknown');
+      if (!recorded) pausedUntil = Math.max(pausedUntil, Date.now() + 15 * 60000); // older server or lost release: never loop on the same AI
+      continue;
+    }
+    if (e.throttled) { // too many requests is not an empty quota: wait, do not switch
       pausedUntil = Math.max(pausedUntil, Date.now() + 15 * 60000);
-      try { await api(`/jobs/${encodeURIComponent(job.id)}/release`, { reason: 'รอโควตา '+(job.ai_provider==='chatgpt'?'ChatGPT':'Claude')+' (รีเซ็ต ' + e.quota + ')' }, job.lease); } catch {}
-      console.log('quota reached, resets', e.quota, '- pausing all new claims for 15 min'); continue;
+      try { await api(`/jobs/${encodeURIComponent(job.id)}/release`, { reason: name + ' จำกัดความถี่ชั่วคราว ลองใหม่ใน 15 นาที' }, job.lease); } catch {}
+      continue;
     }
     try { await api(`/jobs/${encodeURIComponent(job.id)}/fail`, { error: e.message }, job.lease); } catch {}
   }
